@@ -1,0 +1,102 @@
+{
+  "case_id": "EX01",
+  "EXAMPLE": true,
+  "source_note": "合成夹具（案例编号 EX01，不是官方 P01/C01/C02/C03 原文）；仅用于演示 Word 锚点、字段和判断边界，不得当作官方参考答案。",
+  "author_scope": "只复核候选句；不改写原文，不扩大到候选之外。",
+  "locked_requirements": [
+    "保留方法步骤的先后顺序",
+    "保留适用范围、否定和不确定性限定",
+    "不把观察性结果写成因果结论"
+  ],
+  "research_design": "内部测试集上的受控评测；不是开放网络部署，也不支持跨领域外推。",
+  "paragraphs": [
+    {
+      "paragraph_id": "P001",
+      "text": "1 研究背景与问题",
+      "style": "Heading1",
+      "heading_level": 1
+    },
+    {
+      "paragraph_id": "P002",
+      "text": "近年来，随着大模型技术的快速发展，越来越多的研究关注开放域问答中的证据溯源问题。"
+    },
+    {
+      "paragraph_id": "P003",
+      "text": "检索增强生成是指将外部检索结果与参数化语言模型结合，以降低事实性错误的一类方法。"
+    },
+    {
+      "paragraph_id": "P004",
+      "text": "本文首先构建候选文档集，然后对段落进行重排，最后用引用约束解码生成答案。"
+    },
+    {
+      "paragraph_id": "P005",
+      "text": "值得注意的是，该结果具有重要的理论意义和现实意义。"
+    },
+    {
+      "paragraph_id": "P006",
+      "text": "在内部测试集上，该方法将答案准确率显著提升了12.4个百分点（p<0.05）。"
+    },
+    {
+      "paragraph_id": "P007",
+      "text": "然而，该结论仅适用于同一领域内的闭卷评测，不能直接外推到开放网络环境。"
+    },
+    {
+      "paragraph_id": "P008",
+      "text": "综上所述，本文提出的流程在受控评测中改善了证据可追溯性。"
+    },
+    {
+      "paragraph_id": "P009",
+      "text": "毋庸置疑，本研究填补了开放域问答证据溯源的研究空白。"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "EX01-1",
+      "text": "近年来，随着大模型技术的快速发展",
+      "paragraph_id": "P002",
+      "highlighted": true
+    },
+    {
+      "candidate_id": "EX01-2",
+      "text": "检索增强生成是指将外部检索结果与参数化语言模型结合，以降低事实性错误的一类方法",
+      "paragraph_id": "P003",
+      "highlighted": true
+    },
+    {
+      "candidate_id": "EX01-3",
+      "text": "首先构建候选文档集，然后对段落进行重排，最后用引用约束解码生成答案",
+      "paragraph_id": "P004",
+      "highlighted": true
+    },
+    {
+      "candidate_id": "EX01-4",
+      "text": "值得注意的是",
+      "paragraph_id": "P005",
+      "highlighted": true
+    },
+    {
+      "candidate_id": "EX01-5",
+      "text": "显著提升了12.4个百分点（p<0.05）",
+      "paragraph_id": "P006",
+      "highlighted": true
+    },
+    {
+      "candidate_id": "EX01-6",
+      "text": "仅适用于同一领域内的闭卷评测",
+      "paragraph_id": "P007",
+      "highlighted": true
+    },
+    {
+      "candidate_id": "EX01-7",
+      "text": "综上所述",
+      "paragraph_id": "P008",
+      "highlighted": true
+    },
+    {
+      "candidate_id": "EX01-8",
+      "text": "毋庸置疑，本研究填补了开放域问答证据溯源的研究空白",
+      "paragraph_id": "P009",
+      "highlighted": true
+    }
+  ]
+}

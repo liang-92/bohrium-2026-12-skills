@@ -1,0 +1,94 @@
+{
+  "case_id": "EX02",
+  "paragraphs": [
+    {
+      "paragraph_id": "P001",
+      "text": "1 引言"
+    },
+    {
+      "paragraph_id": "P002",
+      "text": "近年来，随着深度学习技术的快速发展，越来越多的研究关注医学影像分割。"
+    },
+    {
+      "paragraph_id": "P003",
+      "text": "卷积神经网络是指以卷积操作为核心的深层前馈网络。"
+    },
+    {
+      "paragraph_id": "P004",
+      "text": "数据预处理首先去除伪影，然后重采样到1毫米体素，最后归一化。"
+    },
+    {
+      "paragraph_id": "P005",
+      "text": "在外部测试集上，该方法的Dice系数为0.87，较基线提高3.2个百分点（p=0.02）。"
+    },
+    {
+      "paragraph_id": "P006",
+      "text": "该结果仅适用于成人头颅CT，不能直接外推到儿童或MRI。"
+    },
+    {
+      "paragraph_id": "P007",
+      "text": "值得注意的是，该研究具有重要的临床意义和广阔的应用前景。"
+    },
+    {
+      "paragraph_id": "P008",
+      "text": "观察性队列显示，影像组学特征与预后相关，因此必须将影像组学纳入所有患者的常规管理。"
+    },
+    {
+      "paragraph_id": "P009",
+      "text": "综上所述，本文提出的流程在受控评测中改善了分割稳定性。"
+    },
+    {
+      "paragraph_id": "P010",
+      "text": "我们未发现治疗组与对照组之间存在显著差异（p=0.41）。"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "EX02-1",
+      "text": "近年来，随着深度学习技术的快速发展",
+      "paragraph_id": "P002"
+    },
+    {
+      "candidate_id": "EX02-2",
+      "text": "是指以卷积操作为核心的深层前馈网络",
+      "paragraph_id": "P003"
+    },
+    {
+      "candidate_id": "EX02-3",
+      "text": "首先去除伪影，然后重采样到1毫米体素，最后归一化",
+      "paragraph_id": "P004"
+    },
+    {
+      "candidate_id": "EX02-4",
+      "text": "较基线提高3.2个百分点（p=0.02）",
+      "paragraph_id": "P005"
+    },
+    {
+      "candidate_id": "EX02-5",
+      "text": "仅适用于成人头颅CT",
+      "paragraph_id": "P006"
+    },
+    {
+      "candidate_id": "EX02-6",
+      "text": "值得注意的是",
+      "paragraph_id": "P007"
+    },
+    {
+      "candidate_id": "EX02-7",
+      "text": "必须将影像组学纳入所有患者的常规管理",
+      "paragraph_id": "P008"
+    },
+    {
+      "candidate_id": "EX02-8",
+      "text": "综上所述",
+      "paragraph_id": "P009"
+    },
+    {
+      "candidate_id": "EX02-9",
+      "text": "未发现治疗组与对照组之间存在显著差异（p=0.41）",
+      "paragraph_id": "P010"
+    }
+  ],
+  "EXAMPLE": true,
+  "source_note": "合成对照夹具，不是官方案例原文；用于验证定义、方法顺序、统计、边界、评价包装与管理处方的区分。"
+}

@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0",
+  "skill": "ai53-context-judge",
+  "case_id": "EX02",
+  "result": [
+    {
+      "candidate_id": "EX02-1",
+      "observed_feature": "候选用“近年来/随着……快速发展”的趋势句代替具体来源；没有年份、引用或可核对数据",
+      "decision": "revise",
+      "decision_zh": "应修改",
+      "context_function": "无出处的趋势断言；位于“引言”，删除后本段研究问题仍然成立",
+      "basis": "P002：候选“近年来，随着深度学习技术的快速发展”；所在句/段“近年来，随着深度学习技术的快速发展，越来越多的研究关注医学影像分割。”",
+      "action": "删除空泛趋势铺垫或补年份与引用，保留具体研究问题；不把趋势判断写成确定结论。",
+      "anchor": {
+        "source": "contrast_input.json",
+        "paragraph_id": "P002",
+        "char_start": 0,
+        "char_end": 17,
+        "locator": "P002 字符 0-17",
+        "quote": "近年来，随着深度学习技术的快速发展",
+        "context_quote": "近年来，随着深度学习技术的快速发展，越来越多的研究关注医学影像分割。"
+      },
+      "confidence": "medium",
+      "anchor_status": "matched"
+    },
+    {
+      "candidate_id": "EX02-2",
+      "observed_feature": "候选含有术语定义或概念界定（定义词/命名/组成/分类），不是单纯的形式触发",
+      "decision": "keep",
+      "decision_zh": "应保留",
+      "context_function": "术语或概念定义；位于“正文”，是后文论证的语义基准",
+      "basis": "P003：候选“是指以卷积操作为核心的深层前馈网络”；所在句/段“卷积神经网络是指以卷积操作为核心的深层前馈网络。”",
+      "action": "保留定义及其限定语；如只做文字顺滑，不得删除定义词、分类范围或定义对象。",
+      "anchor": {
+        "source": "contrast_input.json",
+        "paragraph_id": "P003",
+        "char_start": 6,
+        "char_end": 23,
+        "locator": "P003 字符 6-23",
+        "quote": "是指以卷积操作为核心的深层前馈网络",
+        "context_quote": "卷积神经网络是指以卷积操作为核心的深层前馈网络。"
+      },
+      "confidence": "high",
+      "anchor_status": "matched"
+    },
+    {
+      "candidate_id": "EX02-3",
+      "observed_feature": "候选处于方法/操作序列中，编号或顺序词承担步骤定位，而非空泛列举",
+      "decision": "keep",
+      "decision_zh": "应保留",
+      "context_function": "方法顺序或操作步骤；位于“方法部分”，删除会改变可复现顺序",
+      "basis": "P004：候选“首先去除伪影，然后重采样到1毫米体素，最后归一化”；所在句/段“数据预处理首先去除伪影，然后重采样到1毫米体素，最后归一化。”",
+      "action": "保留步骤顺序、操作对象和条件；不得把编号外壳或方法动作当作 AI 味删除。",
+      "anchor": {
+        "source": "contrast_input.json",
+        "paragraph_id": "P004",
+        "char_start": 5,
+        "char_end": 29,
+        "locator": "P004 字符 5-29",
+        "quote": "首先去除伪影，然后重采样到1毫米体素，最后归一化",
+        "context_quote": "数据预处理首先去除伪影，然后重采样到1毫米体素，最后归一化。"
+      },
+      "confidence": "high",
+      "anchor_status": "matched"
+    },
+    {
+      "candidate_id": "EX02-4",
+      "observed_feature": "候选句包含可核对的数据、统计量或引用锚点，属于结果/证据陈述",
+      "decision": "keep",
+      "decision_zh": "应保留",
+      "context_function": "结果报告或证据限定；位于“结果部分”，数字和比较对象不可丢失",
+      "basis": "P005：候选“较基线提高3.2个百分点（p=0.02）”；所在句/段“在外部测试集上，该方法的Dice系数为0.87，较基线提高3.2个百分点（p=0.02）。”",
+      "action": "保留数值、比较方向、统计口径和引用；不得为了语气顺滑改写结果强度。",
+      "anchor": {
+        "source": "contrast_input.json",
+        "paragraph_id": "P005",
+        "char_start": 24,
+        "char_end": 44,
+        "locator": "P005 字符 24-44",
+        "quote": "较基线提高3.2个百分点（p=0.02）",
+        "context_quote": "在外部测试集上，该方法的Dice系数为0.87，较基线提高3.2个百分点（p=0.02）。"
+      },
+      "confidence": "high",
+      "anchor_status": "matched"
+    },
+    {
+      "candidate_id": "EX02-5",
+      "observed_feature": "候选含有否定或排除范围，删除会反转命题或扩大结论",
+      "decision": "keep",
+      "decision_zh": "应保留",
+      "context_function": "否定/排除范围；位于“正文”，是论证成立的条件",
+      "basis": "P006：候选“仅适用于成人头颅CT”；所在句/段“该结果仅适用于成人头颅CT，不能直接外推到儿童或MRI。”",
+      "action": "保留否定词及其作用域；不得把“未/不能/并非”改为肯定或弱化排除范围。",
+      "anchor": {
+        "source": "contrast_input.json",
+        "paragraph_id": "P006",
+        "char_start": 3,
+        "char_end": 13,
+        "locator": "P006 字符 3-13",
+        "quote": "仅适用于成人头颅CT",
+        "context_quote": "该结果仅适用于成人头颅CT，不能直接外推到儿童或MRI。"
+      },
+      "confidence": "high",
+      "anchor_status": "matched"
+    },
+    {
+      "candidate_id": "EX02-6",
+      "observed_feature": "候选句用“重要意义/填补空白/广阔前景”等评价替代具体信息，未给出对象、机制、数据或引用",
+      "decision": "revise",
+      "decision_zh": "应修改",
+      "context_function": "空泛价值判断；位于“讨论/结论”，删去评价词后不丢失可核对信息",
+      "basis": "P007：候选“值得注意的是”；所在句/段“值得注意的是，该研究具有重要的临床意义和广阔的应用前景。”",
+      "action": "删除评价性空话，保留同句中具体的结果、对象或条件；若确有价值判断，须补可回查依据。",
+      "anchor": {
+        "source": "contrast_input.json",
+        "paragraph_id": "P007",
+        "char_start": 0,
+        "char_end": 6,
+        "locator": "P007 字符 0-6",
+        "quote": "值得注意的是",
+        "context_quote": "值得注意的是，该研究具有重要的临床意义和广阔的应用前景。"
+      },
+      "confidence": "medium",
+      "anchor_status": "matched"
+    },
+    {
+      "candidate_id": "EX02-7",
+      "observed_feature": "候选把研究结果写成面向患者或人群的管理处方；处方强度超过研究设计能支持的范围",
+      "decision": "revise",
+      "decision_zh": "应修改",
+      "context_function": "管理/临床处方；位于“讨论/结论”，当前证据只能支持条件性建议",
+      "basis": "P008：候选“必须将影像组学纳入所有患者的常规管理”；所在句/段“观察性队列显示，影像组学特征与预后相关，因此必须将影像组学纳入所有患者的常规管理。”",
+      "action": "删除普适处方，改为与设计匹配的条件性建议；保留研究对象、效应方向和不确定性。",
+      "anchor": {
+        "source": "contrast_input.json",
+        "paragraph_id": "P008",
+        "char_start": 22,
+        "char_end": 40,
+        "locator": "P008 字符 22-40",
+        "quote": "必须将影像组学纳入所有患者的常规管理",
+        "context_quote": "观察性队列显示，影像组学特征与预后相关，因此必须将影像组学纳入所有患者的常规管理。"
+      },
+      "confidence": "high",
+      "anchor_status": "matched"
+    },
+    {
+      "candidate_id": "EX02-8",
+      "observed_feature": "候选虽有形式触发，但在当前句中仍承担可识别的学术功能；不能仅凭词形判为应修改",
+      "decision": "keep",
+      "decision_zh": "应保留",
+      "context_function": "段落衔接或一般性陈述；未发现足以支持删除的空泛包装；位于“正文”，删除或弱化会改变原句的信息或语气",
+      "basis": "P009：候选“综上所述”；所在句/段“综上所述，本文提出的流程在受控评测中改善了分割稳定性。”",
+      "action": "保留原句及其段落衔接或一般性陈述；未发现足以支持删除的空泛包装；如确需润色，只调整不影响命题、方法顺序、证据边界和引用锚点的虚词。",
+      "anchor": {
+        "source": "contrast_input.json",
+        "paragraph_id": "P009",
+        "char_start": 0,
+        "char_end": 4,
+        "locator": "P009 字符 0-4",
+        "quote": "综上所述",
+        "context_quote": "综上所述，本文提出的流程在受控评测中改善了分割稳定性。"
+      },
+      "confidence": "medium",
+      "anchor_status": "matched"
+    },
+    {
+      "candidate_id": "EX02-9",
+      "observed_feature": "候选句包含可核对的数据、统计量或引用锚点，属于结果/证据陈述",
+      "decision": "keep",
+      "decision_zh": "应保留",
+      "context_function": "结果报告或证据限定；位于“结果部分”，数字和比较对象不可丢失",
+      "basis": "P010：候选“未发现治疗组与对照组之间存在显著差异（p=0.41）”；所在句/段“我们未发现治疗组与对照组之间存在显著差异（p=0.41）。”",
+      "action": "保留数值、比较方向、统计口径和引用；不得为了语气顺滑改写结果强度。",
+      "anchor": {
+        "source": "contrast_input.json",
+        "paragraph_id": "P010",
+        "char_start": 2,
+        "char_end": 28,
+        "locator": "P010 字符 2-28",
+        "quote": "未发现治疗组与对照组之间存在显著差异（p=0.41）",
+        "context_quote": "我们未发现治疗组与对照组之间存在显著差异（p=0.41）。"
+      },
+      "confidence": "high",
+      "anchor_status": "matched"
+    }
+  ],
+  "evidence": [
+    {
+      "candidate_id": "EX02-1",
+      "source": "contrast_input.json",
+      "locator": "P002 字符 0-17",
+      "quote": "近年来，随着深度学习技术的快速发展",
+      "context_quote": "近年来，随着深度学习技术的快速发展，越来越多的研究关注医学影像分割。",
+      "relation": "candidate_quote"
+    },
+    {
+      "candidate_id": "EX02-2",
+      "source": "contrast_input.json",
+      "locator": "P003 字符 6-23",
+      "quote": "是指以卷积操作为核心的深层前馈网络",
+      "context_quote": "卷积神经网络是指以卷积操作为核心的深层前馈网络。",
+      "relation": "candidate_quote"
+    },
+    {
+      "candidate_id": "EX02-3",
+      "source": "contrast_input.json",
+      "locator": "P004 字符 5-29",
+      "quote": "首先去除伪影，然后重采样到1毫米体素，最后归一化",
+      "context_quote": "数据预处理首先去除伪影，然后重采样到1毫米体素，最后归一化。",
+      "relation": "candidate_quote"
+    },
+    {
+      "candidate_id": "EX02-4",
+      "source": "contrast_input.json",
+      "locator": "P005 字符 24-44",
+      "quote": "较基线提高3.2个百分点（p=0.02）",
+      "context_quote": "在外部测试集上，该方法的Dice系数为0.87，较基线提高3.2个百分点（p=0.02）。",
+      "relation": "candidate_quote"
+    },
+    {
+      "candidate_id": "EX02-5",
+      "source": "contrast_input.json",
+      "locator": "P006 字符 3-13",
+      "quote": "仅适用于成人头颅CT",
+      "context_quote": "该结果仅适用于成人头颅CT，不能直接外推到儿童或MRI。",
+      "relation": "candidate_quote"
+    },
+    {
+      "candidate_id": "EX02-6",
+      "source": "contrast_input.json",
+      "locator": "P007 字符 0-6",
+      "quote": "值得注意的是",
+      "context_quote": "值得注意的是，该研究具有重要的临床意义和广阔的应用前景。",
+      "relation": "candidate_quote"
+    },
+    {
+      "candidate_id": "EX02-7",
+      "source": "contrast_input.json",
+      "locator": "P008 字符 22-40",
+      "quote": "必须将影像组学纳入所有患者的常规管理",
+      "context_quote": "观察性队列显示，影像组学特征与预后相关，因此必须将影像组学纳入所有患者的常规管理。",
+      "relation": "candidate_quote"
+    },
+    {
+      "candidate_id": "EX02-8",
+      "source": "contrast_input.json",
+      "locator": "P009 字符 0-4",
+      "quote": "综上所述",
+      "context_quote": "综上所述，本文提出的流程在受控评测中改善了分割稳定性。",
+      "relation": "candidate_quote"
+    },
+    {
+      "candidate_id": "EX02-9",
+      "source": "contrast_input.json",
+      "locator": "P010 字符 2-28",
+      "quote": "未发现治疗组与对照组之间存在显著差异（p=0.41）",
+      "context_quote": "我们未发现治疗组与对照组之间存在显著差异（p=0.41）。",
+      "relation": "candidate_quote"
+    }
+  ],
+  "status": "partial",
+  "status_reason": "已覆盖 9/9 个候选，但存在锚点、字段或置信度缺口",
+  "uncertainties": [
+    "未提供 .docx，使用输入中的 paragraphs 文本夹具"
+  ],
+  "summary": {
+    "candidates_total": 9,
+    "candidates_reported": 9,
+    "coverage": 1.0,
+    "decisions": {
+      "revise": 3,
+      "keep": 6
+    }
+  },
+  "run": {
+    "mode": "heuristic",
+    "generated_at": "2026-12-05T03:47:45+00:00",
+    "input": "contrast_input.json",
+    "docx": "",
+    "docx_sha256": "",
+    "paragraphs": 10,
+    "candidates": 9,
+    "matched": 9,
+    "network": false
+  },
+  "EXAMPLE": true
+}
