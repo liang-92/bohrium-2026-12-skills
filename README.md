@@ -13,8 +13,9 @@
 | [`challenge-b54a152b/`](challenge-b54a152b/) | `challenge-b54a152b` | 讨论起草 |
 | [`challenge-7817b701/`](challenge-7817b701/) | `challenge-7817b701` | 边界识别 |
 | [`challenge-2dd1f64c/`](challenge-2dd1f64c/) | `challenge-2dd1f64c` | 讨论起草（备用实现） |
+| [`challenge-4ca18f1d/`](challenge-4ca18f1d/) | `challenge-4ca18f1d` | 术语库 |
 
-术语库题 `challenge-4ca18f1d` 的 81 分冻结版本仍保留在上一仓库的固定路径上，以保证该包与评分时的快照逐字节一致，因此本仓库不重复建目录：
+`challenge-4ca18f1d` 是在 81 分冻结快照基础上上传的版本：除 `GITHUB_URL.txt` 改为本仓库单行链接、`NOTES.md` 末尾追加一段恢复记录（+1,472 字节）外，其余 43 个文件与冻结快照逐字节相同。冻结快照另存于上一仓库同一题目的固定路径，供比对：
 
 <https://github.com/liang-92/bohrium-2026-12-academic-skills/tree/main/skills/12-bilingual-termbase>
 
