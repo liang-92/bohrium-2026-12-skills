@@ -1,0 +1,29 @@
+{
+  "case_id": "EXAMPLE-EMPTY-03",
+  "note": "EXAMPLE fixture. The candidate list is empty on purpose: it exercises empty-input handling. Not a formal case.",
+  "research_question": "Does time-restricted eating lower HbA1c in adults with type 2 diabetes?",
+  "criteria": {
+    "inclusion": [
+      "Adults with type 2 diabetes",
+      "Randomised controlled trials",
+      "Published from 2018 to 2025"
+    ],
+    "exclusion": [
+      "Exclude animal or in vitro studies",
+      "Exclude reviews, editorials and conference abstracts"
+    ]
+  },
+  "queries": [
+    {"query_id": "Q1", "query": "time-restricted eating AND type 2 diabetes", "executed": true, "hits": 0}
+  ],
+  "errors": [
+    "The example database returned no records for Q1; permissions for the full-text index were not granted in this fixture."
+  ],
+  "output_contract": {
+    "result_json": {
+      "required_fields": ["case_id", "status", "main_result", "evidence", "uncertainty", "change_log"],
+      "status_enum": ["success", "partial", "unable"]
+    }
+  },
+  "candidates": []
+}

@@ -1,0 +1,156 @@
+{
+  "case_id": "EXAMPLE-MESSY-02",
+  "note": "EXAMPLE fixture. Synthetic records with duplicate exports, a version pair, a same-study companion, missing year, missing abstract, editorial/erratum/conference records and conflicting reviewer opinions. All papers, authors and DOIs are invented.",
+  "case": {
+    "input": {
+      "research_question": "Does time-restricted eating lower HbA1c in adults with type 2 diabetes?",
+      "records": [
+        {
+          "paper_id": "m001",
+          "title": "Time-restricted eating in type 2 diabetes: a randomised trial",
+          "abstract": "We randomised 96 adults with type 2 diabetes to a 10-hour eating window or usual care for 16 weeks. HbA1c decreased by 0.55 percentage points with time-restricted eating versus 0.12 with usual care (difference -0.43; 95% CI -0.71 to -0.15; p=0.003).",
+          "publication_year": 2022,
+          "journal": "Example Diabetes Trials",
+          "authors": [{"family": "Example", "given": "A"}, {"family": "Sample", "given": "B"}],
+          "doi": "10.5555/ex.m01",
+          "type": "journal-article"
+        },
+        {
+          "paper_id": "m002",
+          "title": "Time-restricted eating in type 2 diabetes: a randomised trial",
+          "abstract": "We randomised 96 adults with type 2 diabetes to a 10-hour eating window or usual care for 16 weeks. HbA1c decreased by 0.55 percentage points versus 0.12 (difference -0.43; 95% CI -0.71 to -0.15).",
+          "publication_year": 2021,
+          "journal": "medRxiv",
+          "authors": [{"family": "Example", "given": "A"}, {"family": "Sample", "given": "B"}],
+          "doi": "10.1101/2021.02.02.000002",
+          "type": "preprint"
+        },
+        {
+          "paper_id": "m003",
+          "title": "Secondary analysis of a randomised trial of time-restricted eating in type 2 diabetes",
+          "abstract": "This secondary analysis of a 16-week randomised trial examined body weight and HbA1c in 96 adults with type 2 diabetes. The between-group HbA1c difference was -0.41 percentage points (95% CI -0.70 to -0.12).",
+          "publication_year": 2023,
+          "journal": "Example Diabetes Trials",
+          "authors": [{"family": "Example", "given": "A"}, {"family": "Other", "given": "C"}],
+          "doi": "10.5555/ex.m03",
+          "type": "journal-article"
+        },
+        {
+          "paper_id": "m004",
+          "title": "Effect of a 10-hour eating window on HbA1c: a randomised controlled trial",
+          "abstract": "In this randomised controlled trial, 120 adults with type 2 diabetes followed a 10-hour eating window or a 14-hour window for 12 weeks. HbA1c fell 0.6 percentage points in the 10-hour arm and 0.2 in the 14-hour arm (p=0.01).",
+          "publication_year": 2020,
+          "journal": "Example Nutrition Trials",
+          "authors": [{"family": "Example", "given": "C"}],
+          "doi": "10.5555/ex.m04",
+          "type": "journal-article"
+        },
+        {
+          "paper_id": "m005",
+          "title": "Time-restricted eating and insulin sensitivity: a randomised crossover trial",
+          "abstract": "Twelve adults with type 2 diabetes completed a randomised crossover trial of a 9-hour eating window versus habitual timing. HbA1c was a secondary outcome and did not differ between periods (mean difference -0.1; 95% CI -0.3 to 0.1).",
+          "journal": "Example Metabolic Trials",
+          "authors": [{"family": "Example", "given": "D"}],
+          "doi": "10.5555/ex.m05",
+          "type": "journal-article"
+        },
+        {
+          "paper_id": "m006",
+          "title": "Time-restricted eating in type 2 diabetes: a randomised feasibility trial",
+          "publication_year": 2019,
+          "journal": "Example Pilot Trials",
+          "authors": [{"family": "Example", "given": "E"}],
+          "doi": "10.5555/ex.m06",
+          "type": "journal-article"
+        },
+        {
+          "paper_id": "m007",
+          "title": "Time-restricted eating: hype or hope?",
+          "abstract": "This editorial argues that time-restricted eating remains unproven in type 2 diabetes and calls for larger trials with HbA1c outcomes.",
+          "publication_year": 2023,
+          "journal": "Example Opinion",
+          "authors": [{"family": "Example", "given": "F"}],
+          "doi": "10.5555/ex.m07",
+          "type": "editorial"
+        },
+        {
+          "paper_id": "m008",
+          "title": "Erratum: Time-restricted eating in type 2 diabetes: a randomised trial",
+          "abstract": "Correction to Table 2 of the original trial; the HbA1c difference remains unchanged.",
+          "publication_year": 2022,
+          "journal": "Example Diabetes Trials",
+          "authors": [{"family": "Example", "given": "A"}],
+          "doi": "10.5555/ex.m08",
+          "type": "erratum"
+        },
+        {
+          "paper_id": "m009",
+          "title": "Time-restricted eating and glycaemic control in type 2 diabetes: conference abstract",
+          "abstract": "In a randomised trial of 60 adults with type 2 diabetes, a 10-hour eating window reduced HbA1c by 0.4 percentage points versus control (p=0.04).",
+          "publication_year": 2021,
+          "journal": "Example Conference Proceedings",
+          "authors": [{"family": "Example", "given": "G"}],
+          "doi": "10.5555/ex.m09",
+          "type": "conference-abstract"
+        },
+        {
+          "paper_id": "m010",
+          "title": "Meal timing and glycaemic control in type 2 diabetes: a prospective cohort study",
+          "abstract": "In a prospective cohort of 540 adults with type 2 diabetes, a shorter daily eating window was associated with lower HbA1c at two years (beta -0.18; 95% CI -0.30 to -0.06).",
+          "publication_year": 2016,
+          "journal": "Example Cohort Studies",
+          "authors": [{"family": "Example", "given": "H"}],
+          "doi": "10.5555/ex.m10",
+          "type": "journal-article"
+        },
+        {
+          "paper_id": "m011",
+          "title": "Eating window duration and HbA1c in adults with type 2 diabetes: a cohort study",
+          "abstract": "We followed 880 adults with type 2 diabetes for three years. Each additional hour of daily eating window was associated with a 0.05 percentage point higher HbA1c (95% CI 0.02 to 0.08).",
+          "publication_year": 2021,
+          "journal": "Example Cohort Studies",
+          "authors": [{"family": "Example", "given": "I"}],
+          "doi": "10.5555/ex.m11",
+          "type": "journal-article"
+        },
+        {
+          "paper_id": "m012",
+          "title": "Effect of a 10-hour eating window on HbA1c: a randomised controlled trial",
+          "abstract": "In this randomised controlled trial, 120 adults with type 2 diabetes followed a 10-hour eating window or a 14-hour window for 12 weeks. HbA1c fell 0.6 percentage points in the 10-hour arm and 0.2 in the 14-hour arm (p=0.01).",
+          "publication_year": 2020,
+          "journal": "Example Nutrition Trials",
+          "authors": [{"family": "Example", "given": "C"}],
+          "doi": "10.5555/ex.m04",
+          "type": "journal-article"
+        }
+      ]
+    }
+  },
+  "screening": {
+    "inclusion": [
+      "Adults with type 2 diabetes",
+      "Randomised controlled trials",
+      "Published from 2018 to 2025",
+      "HbA1c reported"
+    ],
+    "exclusion": [
+      "Exclude animal or in vitro studies",
+      "Exclude reviews, editorials, errata and conference abstracts"
+    ]
+  },
+  "review_opinions": [
+    {"paper_id": "m001", "reviewer": "r1", "label": "include"},
+    {"paper_id": "m001", "reviewer": "r2", "label": "include"},
+    {"paper_id": "m004", "reviewer": "r1", "label": "include"},
+    {"paper_id": "m011", "reviewer": "r1", "label": "include"},
+    {"paper_id": "m011", "reviewer": "r2", "label": "exclude"},
+    {"paper_id": "m011", "reviewer": "r3", "label": "maybe"},
+    {"paper_id": "m009", "reviewer": "r1", "label": "exclude"}
+  ],
+  "output_contract": {
+    "result_json": {
+      "required_fields": ["case_id", "status", "main_result", "screening_table", "ranked_ids", "notes", "evidence", "uncertainty", "change_log"],
+      "status_enum": ["success", "partial", "unable"]
+    }
+  }
+}

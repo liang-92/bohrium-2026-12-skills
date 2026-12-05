@@ -1,0 +1,16 @@
+{
+  "note": "EXAMPLE expectation for the synthetic clean fixture. Tiers are what the documented decision table should produce; they are not platform scores.",
+  "tiers": {
+    "c001": "keep",
+    "c002": "keep",
+    "c003": "pending",
+    "c004": "exclude",
+    "c005": "exclude",
+    "c006": "exclude",
+    "c007": "exclude",
+    "c008": "pending",
+    "c009": "exclude"
+  },
+  "suppressed": ["c002"],
+  "ranked_first": "c001"
+}

@@ -1,0 +1,123 @@
+{
+  "case_id": "EXAMPLE-CLEAN-01",
+  "note": "EXAMPLE fixture. Synthetic records, invented authors, DOIs under 10.5555/ex.*. Not a real paper, not a formal case, not an answer key.",
+  "topic": "literature screening",
+  "research_question": "Does time-restricted eating improve glycaemic control in adults with type 2 diabetes?",
+  "criteria": {
+    "inclusion": [
+      "Human studies in adults with type 2 diabetes",
+      "Randomized controlled trials or prospective cohort studies",
+      "Published between 2018 and 2025",
+      "Reports HbA1c or fasting glucose as an outcome"
+    ],
+    "exclusion": [
+      "Exclude animal studies and in vitro experiments",
+      "Exclude reviews, editorials and conference abstracts"
+    ]
+  },
+  "queries": [
+    {"query_id": "Q1", "query": "time-restricted eating AND type 2 diabetes", "source": "EXAMPLE database", "executed": true, "hits": 9}
+  ],
+  "annotations": {
+    "c001": {"reviewer_1": "include", "reviewer_2": "include"},
+    "c003": {"reviewer_1": "include", "reviewer_2": "exclude"},
+    "c004": {"reviewer_1": "exclude"}
+  },
+  "output_contract": {
+    "result_json": {
+      "required_fields": ["case_id", "status", "main_result", "evidence", "uncertainty", "change_log"],
+      "status_enum": ["success", "partial", "unable"]
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "c001",
+      "title": "Time-restricted eating and glycaemic control in adults with type 2 diabetes: a randomised controlled trial",
+      "abstract": "In this randomised controlled trial, 84 adults with type 2 diabetes were assigned to a 10-hour time-restricted eating window or usual care for 12 weeks. HbA1c fell by 0.6 percentage points in the intervention group compared with 0.1 in usual care (difference -0.5, 95% CI -0.8 to -0.2; p=0.002). Fasting glucose also decreased. The trial was conducted at a single example clinic.",
+      "year": 2021,
+      "venue": "Example Journal of Metabolic Research",
+      "authors": ["Example A", "Sample B"],
+      "doi": "10.5555/ex.001",
+      "publication_type": "journal_article"
+    },
+    {
+      "candidate_id": "c002",
+      "title": "Time-restricted eating and glycaemic control in adults with type 2 diabetes: a randomised controlled trial",
+      "abstract": "In this randomised controlled trial, 84 adults with type 2 diabetes were assigned to a 10-hour time-restricted eating window or usual care for 12 weeks. HbA1c fell by 0.6 percentage points in the intervention group compared with 0.1 in usual care (difference -0.5, 95% CI -0.8 to -0.2). Fasting glucose also decreased.",
+      "year": 2020,
+      "venue": "bioRxiv",
+      "authors": ["Example A", "Sample B"],
+      "doi": "10.1101/2020.01.01.000001",
+      "publication_type": "preprint"
+    },
+    {
+      "candidate_id": "c003",
+      "title": "Time-restricted eating patterns and HbA1c in a prospective cohort of adults with type 2 diabetes",
+      "abstract": "We followed 1,204 adults with type 2 diabetes in a prospective cohort for four years. Participants reporting a daily eating window of 10 hours or less had a lower HbA1c at follow-up than those reporting 14 hours or more (difference -0.3 percentage points; 95% CI -0.5 to -0.1).",
+      "year": 2020,
+      "venue": "Example Cohort Studies",
+      "authors": ["Example C"],
+      "doi": "10.5555/ex.003",
+      "publication_type": "journal_article"
+    },
+    {
+      "candidate_id": "c004",
+      "title": "Eating windows and metabolic markers in adults with type 2 diabetes: a cross-sectional survey",
+      "abstract": "In a cross-sectional survey of 320 adults with type 2 diabetes, we measured a single HbA1c and a self-reported eating window. Shorter windows were associated with lower HbA1c (r=-0.18, p=0.001).",
+      "year": 2019,
+      "venue": "Example Survey Reports",
+      "authors": ["Example D"],
+      "doi": "10.5555/ex.004",
+      "publication_type": "journal_article"
+    },
+    {
+      "candidate_id": "c005",
+      "title": "Time-restricted feeding improves glucose tolerance in db/db mice",
+      "abstract": "Male db/db mice were randomised to time-restricted feeding or ad libitum access for eight weeks. Fasting glucose was lower in the restricted group (p=0.01) and glucose tolerance improved.",
+      "year": 2022,
+      "venue": "Example Animal Models",
+      "authors": ["Example E"],
+      "doi": "10.5555/ex.005",
+      "publication_type": "journal_article"
+    },
+    {
+      "candidate_id": "c006",
+      "title": "Time-restricted eating for type 2 diabetes: a systematic review and meta-analysis",
+      "abstract": "We systematically reviewed 14 randomised trials of time-restricted eating in adults with type 2 diabetes. Pooled HbA1c reduction was -0.4 percentage points (95% CI -0.6 to -0.2) with moderate heterogeneity.",
+      "year": 2023,
+      "venue": "Example Reviews",
+      "authors": ["Example F"],
+      "doi": "10.5555/ex.006",
+      "publication_type": "review"
+    },
+    {
+      "candidate_id": "c007",
+      "title": "Protocol for a randomised trial of time-restricted eating in type 2 diabetes",
+      "abstract": "This paper reports the protocol for a two-arm randomised controlled trial that will enrol 120 adults with type 2 diabetes. The primary outcome will be HbA1c at 24 weeks; recruitment has not started.",
+      "year": 2024,
+      "venue": "Example Trial Protocols",
+      "authors": ["Example G"],
+      "doi": "10.5555/ex.007",
+      "publication_type": "protocol"
+    },
+    {
+      "candidate_id": "c008",
+      "title": "Time-restricted eating and glycaemic control: a pilot study",
+      "year": 2022,
+      "venue": "Example Pilot Reports",
+      "authors": ["Example H"],
+      "doi": "10.5555/ex.008",
+      "publication_type": "journal_article"
+    },
+    {
+      "candidate_id": "c009",
+      "title": "Meal timing and glycaemic control in type 2 diabetes: a prospective cohort study",
+      "abstract": "In a prospective cohort of 640 adults with type 2 diabetes, later meal timing was associated with higher HbA1c (beta 0.21; 95% CI 0.08 to 0.34).",
+      "year": 2015,
+      "venue": "Example Nutrition",
+      "authors": ["Example I"],
+      "doi": "10.5555/ex.009",
+      "publication_type": "journal_article"
+    }
+  ]
+}

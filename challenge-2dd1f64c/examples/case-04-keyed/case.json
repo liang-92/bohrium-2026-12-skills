@@ -1,0 +1,41 @@
+{
+  "case_id": "EXAMPLE-KEYED-04",
+  "research_question": "In adults with type 2 diabetes, does metformin lower HbA1c compared with placebo?",
+  "criteria": {
+    "inclusion": [
+      "Adults with type 2 diabetes",
+      "Randomized controlled trial"
+    ],
+    "exclusion": [
+      "Animal or cell studies",
+      "Study protocols without results"
+    ]
+  },
+  "search": {
+    "database": "example-index",
+    "hits": {
+      "k001": {
+        "title": "Metformin versus placebo in adults with type 2 diabetes: a randomized trial",
+        "abstract": "Adults with type 2 diabetes were randomized to metformin or placebo. HbA1c was lower in the metformin arm at 24 weeks.",
+        "published-print": {"date-parts": [[2021, 4, 1]]},
+        "authors": [{"family": "Chen", "given": "L."}],
+        "journal": "Example Journal of Diabetes",
+        "doi": "10.5555/ex.keyed.001",
+        "publication_type": "journal article"
+      },
+      "k002": {
+        "title": "Metformin lowers HbA1c in mice",
+        "abstract": "Mice received metformin for eight weeks. HbA1c was measured at the end of the study.",
+        "year": 2020,
+        "authors": [{"family": "Sample"}],
+        "doi": "10.5555/ex.keyed.002"
+      },
+      "k003": {
+        "title": "Metformin in type 2 diabetes: study protocol for a randomized trial",
+        "abstract": "This protocol describes a planned randomized trial in adults with type 2 diabetes. No results are reported.",
+        "year": 2022,
+        "doi": "10.5555/ex.keyed.003"
+      }
+    }
+  }
+}

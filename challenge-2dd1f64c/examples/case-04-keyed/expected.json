@@ -1,0 +1,9 @@
+{
+  "note": "Synthetic fixture. Tiers are expectations, not official labels.",
+  "tiers": {
+    "k001": "keep",
+    "k002": "exclude",
+    "k003": "exclude"
+  },
+  "ranked_first": "k001"
+}
