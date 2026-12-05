@@ -1,0 +1,90 @@
+{
+  "case_id": "C02",
+  "research_record": {
+    "research_question": "间歇性禁食能否降低非酒精性脂肪肝患者的肝脂肪含量？",
+    "design": "24周开放标签随机对照试验",
+    "population": "60名非酒精性脂肪肝成人",
+    "sample_size": "60",
+    "setting": "单中心",
+    "intervention": "5:2间歇性禁食",
+    "comparator": "常规饮食建议",
+    "duration": "24周",
+    "outcomes": "主要终点为MRI-PDFF肝脂肪含量，次要终点为ALT和HOMA-IR",
+    "findings": [
+      {
+        "outcome": "MRI-PDFF肝脂肪含量",
+        "direction": "decrease",
+        "value": "−18.2% vs −7.9%",
+        "p_value": "0.02",
+        "text": "MRI-PDFF下降−18.2% vs −7.9%，p=0.02"
+      },
+      {
+        "outcome": "ALT",
+        "direction": "decrease",
+        "value": "−12 U/L vs −4 U/L",
+        "p_value": "0.03",
+        "text": "ALT下降−12 U/L vs −4 U/L，p=0.03"
+      }
+    ],
+    "negative_findings": [
+      {
+        "outcome": "HOMA-IR",
+        "p_value": "0.18",
+        "text": "HOMA-IR变化−0.4 vs −0.2，p=0.18"
+      }
+    ],
+    "limitations": [
+      "开放标签设计",
+      "单中心",
+      "样本量60例",
+      "随访24周",
+      "未进行肝活检"
+    ]
+  },
+  "outline": [
+    {
+      "point": "间歇性禁食降低肝脂肪含量",
+      "source_status": "verified",
+      "evidence": "MRI-PDFF下降−18.2% vs −7.9%"
+    },
+    {
+      "point": "机制可能与自噬增强有关",
+      "source_status": "author_speculation"
+    },
+    {
+      "point": "有媒体报道间歇性禁食可逆转脂肪肝",
+      "source_status": "external_report"
+    },
+    {
+      "point": "长期纤维化结局是否改善，尚待核实",
+      "source_status": "to_verify",
+      "question": "长期纤维化结局是否改善"
+    },
+    {
+      "point": "后续可结合肝活检验证",
+      "source_status": "future"
+    }
+  ],
+  "locked_text": [
+    "本研究经示例伦理委员会批准（批号2023-017），所有受试者签署知情同意书。"
+  ],
+  "style": {
+    "language": "zh",
+    "genre": "discussion",
+    "word_min": 600,
+    "word_max": 950
+  },
+  "output_contract": {
+    "result_json": {
+      "required_fields": [
+        "case_id",
+        "status",
+        "draft",
+        "word_count",
+        "source_map",
+        "limitations",
+        "uncertainty"
+      ]
+    }
+  }
+}

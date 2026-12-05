@@ -1,0 +1,77 @@
+{
+  "case_id": "C01",
+  "research_record": {
+    "research_question": "限时进食能否改善2型糖尿病患者的血糖控制？",
+    "design": "12周随机对照试验",
+    "population": "84名成年2型糖尿病患者",
+    "sample_size": "84",
+    "setting": "单中心",
+    "intervention": "8小时限时进食",
+    "comparator": "常规进食模式",
+    "duration": "12周",
+    "outcomes": "主要终点为HbA1c，次要终点为体重和空腹血糖",
+    "findings": [
+      {
+        "outcome": "HbA1c",
+        "direction": "decrease",
+        "value": "组间差−0.31%（95% CI −0.52至−0.10）",
+        "p_value": "0.004",
+        "text": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+      },
+      {
+        "outcome": "体重",
+        "direction": "decrease",
+        "value": "−2.1 kg vs −0.6 kg",
+        "p_value": "0.010",
+        "text": "体重下降−2.1 kg vs −0.6 kg，p=0.010"
+      }
+    ],
+    "negative_findings": [
+      {
+        "outcome": "空腹血糖",
+        "p_value": "0.42",
+        "text": "空腹血糖变化−0.3 mmol/L vs −0.2 mmol/L，p=0.42"
+      }
+    ],
+    "limitations": [
+      "单中心设计",
+      "样本量84例",
+      "随访12周",
+      "饮食依从性依赖自我报告"
+    ]
+  },
+  "outline": [
+    {
+      "point": "限时进食可改善HbA1c",
+      "source_status": "verified",
+      "evidence": "HbA1c组间差−0.31%"
+    },
+    {
+      "point": "长期心血管结局是否改善，尚待核实",
+      "source_status": "to_verify",
+      "question": "长期心血管结局是否改善"
+    },
+    {
+      "point": "后续可开展多中心试验",
+      "source_status": "future"
+    }
+  ],
+  "style": {
+    "language": "zh",
+    "genre": "discussion",
+    "word_min": 480,
+    "word_max": 780
+  },
+  "output_contract": {
+    "result_json": {
+      "required_fields": [
+        "case_id",
+        "status",
+        "discussion",
+        "word_count",
+        "source_map",
+        "uncertainty"
+      ]
+    }
+  }
+}
