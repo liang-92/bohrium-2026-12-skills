@@ -1,0 +1,254 @@
+{
+  "case_id": "C01",
+  "targets": [
+    {
+      "target_id": "E01",
+      "paragraph_id": "P0003",
+      "original": "E01 值得注意的是，本方案拟在三个风场部署声发射传感器，计划采集 12 个月数据，尚未开展现场验证。",
+      "replacement": "E01 值得注意的是，本方案拟在三个风场部署声发射传感器，计划采集 12 个月数据，尚未开展现场验证。",
+      "reason": "原文已把拟部署、12 个月计划和“尚未验证”说清；仅删“值得注意的是”省四字，不改更稳，故原样保留。",
+      "unchanged_justified": true,
+      "unchanged_reason_code": "already_accurate_plan_status",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留三个风场、12 个月、声发射传感器；未新增风场数或时长"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留拟部署、计划采集、尚未验证三个阶段"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "原文无引文标记，未新增或迁移"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "未新增现场证据，也未把计划写成结果"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "保留方案阶段的计划语气，不升级为已验证"
+        }
+      }
+    },
+    {
+      "target_id": "E02",
+      "paragraph_id": "P0004",
+      "original": "E02 预试验纳入 42 台机组，采集 36 个特征，结果显示裂纹识别率为 0.82，但样本仅来自单一风场。",
+      "replacement": "E02 预试验纳入 42 台机组，提取 36 个特征；裂纹识别率为 0.82，但样本仅来自单一风场。",
+      "reason": "删“结果显示”转述壳，把识别率与样本限制分成两句；42 台、36 个特征、0.82 和单一风场均保留。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留 42 台机组、36 个特征、识别率 0.82；未改分母或阈值"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留“预试验”和“单一风场”的范围限制"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E02 段内无引文标记，未新增文献编号"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "识别率仍是预试验结果，未写成多风场验证"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "保留 0.82 的数值力度，不外推"
+        }
+      }
+    },
+    {
+      "target_id": "E03",
+      "paragraph_id": "P0005",
+      "original": "E03 与振动监测相比，声发射对早期裂纹更敏感，然而在 8 m/s 以下风速时误报率升高。",
+      "replacement": "E03 声发射对早期裂纹比振动监测更敏感，但在 8 m/s 以下风速，误报率会升高。",
+      "reason": "把“与……相比”的比较对象移到“比”字结构，保留 8 m/s 条件、误报率升高和“更敏感”的比较力度。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留 8 m/s 阈值、声发射与振动监测的比较对象"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留“8 m/s 以下”的适用条件"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E03 段内无引文标记，未新增文献编号"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "敏感性比较和误报限制仍在同一段"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "保留“更敏感”的比较级，不写成因果优势"
+        }
+      }
+    },
+    {
+      "target_id": "E04",
+      "paragraph_id": "P0006",
+      "original": "E04 既有研究[1]报告了类似趋势，但该研究为单中心、非随机设计，不能据此推断因果关系。",
+      "replacement": "E04 文献[1]报告了相近趋势，但该研究只覆盖单中心、非随机样本，尚不能支持因果推断。",
+      "reason": "把“既有研究”落到文献[1]，将设计限制改成“只覆盖……样本”的限定从句；[1]、单中心、非随机和不能推断因果均保留。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留单中心、非随机设计两项事实"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留该设计的适用边界"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "[1] 仍在文献[1]对相近趋势的转述句"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "相近趋势与不能因果同段保留"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "保留“不能推断因果”，未升级为因果"
+        }
+      }
+    },
+    {
+      "target_id": "E05",
+      "paragraph_id": "P0007",
+      "original": "E05 为检验阈值稳健性，拟比较 3 种阈值和 2 种噪声模型，相关结果待补充。",
+      "replacement": "E05 阈值稳健性检验拟比较 3 种阈值与 2 种噪声模型；相关结果待补充。",
+      "reason": "把“为检验……”的目的状语改成主语结构，3 种、2 种和“待补充”不动。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留 3 种阈值、2 种噪声模型"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留“拟比较”和“待补充”的计划状态"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E05 段内无引文标记，未新增文献编号"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "未补造稳健性结果"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "仍是计划，不写成已完成"
+        }
+      }
+    },
+    {
+      "target_id": "E06",
+      "paragraph_id": "P0008",
+      "original": "E06 初步分析显示，叶片长度与裂纹密度呈正相关（r=0.46，p=0.03），但相关不等于因果。",
+      "replacement": "E06 叶片长度与裂纹密度的正相关（r=0.46，p=0.03）来自初步分析；这一关联仍不等于因果。",
+      "reason": "删“显示”转述壳，把“初步分析”移到来源位置；r=0.46、p=0.03、正相关方向和“不等于因果”均保留。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留 r=0.46、p=0.03 和正相关方向"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留“初步分析”的阶段性限定"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E06 段内无引文标记，未新增文献编号"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "相关强度与显著性数值不变"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "保留“不等于因果”的边界"
+        }
+      }
+    },
+    {
+      "target_id": "E07",
+      "paragraph_id": "P0009",
+      "original": "E07 现场噪声方面，雨滴撞击叶片会产生宽频信号，可能淹没早期裂纹的弱发射，需在预处理阶段加以区分。",
+      "replacement": "E07 雨滴撞击叶片会产生宽频信号，可能淹没早期裂纹的弱发射；预处理阶段需把两者区分开。",
+      "reason": "删“方面”这类范围壳，把“可能淹没”和预处理要求拆开；未把可能写成必然。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留雨滴撞击、宽频信号、弱发射三项对象"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留“可能淹没”的概率限定和预处理阶段"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E07 段内无引文标记，未新增文献编号"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "机制解释仍是可能性，不是实测结论"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "不把“可能”升级为“会”"
+        }
+      }
+    },
+    {
+      "target_id": "E08",
+      "paragraph_id": "P0010",
+      "original": "E08 综上，本方案在技术上具有可行性，但尚需现场验证；建议下一阶段完成 3 个风场的基线采集。",
+      "replacement": "E08 本方案在技术上可行，但尚需现场验证；下一阶段建议完成 3 个风场的基线采集。",
+      "reason": "删“综上”和“具有可行性”的套壳，保留“尚需验证”、3 个风场和建议语气。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留 3 个风场和基线采集对象"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留“尚需现场验证”的前置条件"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E08 段内无引文标记，未新增文献编号"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "可行性判断仍受前文预试验限制"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "保留建议/计划语气，不写成已获批"
+        }
+      }
+    }
+  ],
+  "uncertainties": []
+}

@@ -1,0 +1,73 @@
+{
+  "case_id": "C02",
+  "source": "synthetic_C02.docx",
+  "source_sha256": "",
+  "paragraphs": [
+    {
+      "paragraph_id": "P0001",
+      "target_id": null,
+      "text": "种子质量与幼苗存活的关系（C02 合成夹具）",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0002",
+      "target_id": null,
+      "text": "本文件为研究论文片段；未编号段落为只读背景，不得改写。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0003",
+      "target_id": "E01",
+      "text": "E01 值得注意的是，种子质量对幼苗存活的作用在低竞争条件下较为明显，但高竞争条件下该优势消失。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0004",
+      "target_id": "E02",
+      "text": "E02 本研究共设置 4 个竞争水平，每水平 30 盆，每盆 12 粒种子，出苗后保留 6 株。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0005",
+      "target_id": "E03",
+      "text": "E03 结果显示，种子质量与出苗率呈正相关（r=0.31，p=0.04），但相关不等于因果。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0006",
+      "target_id": "E04",
+      "text": "E04 既有研究[2]报告了类似方向，但该研究为单点观测，不能据此推断普遍机制。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0007",
+      "target_id": "E05",
+      "text": "E05 为检验竞争水平的稳健性，拟比较 3 种零模型和 2 种先验设定，相关结果待补充。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0008",
+      "target_id": "E06",
+      "text": "E06 零模型比较不支持普遍效应，提示种子质量优势可能依赖局部环境。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0009",
+      "target_id": "E07",
+      "text": "E07 需要指出的是，机制解释仍不充分，现有数据只能说明相关方向，不能识别中介路径。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0010",
+      "target_id": "E08",
+      "text": "E08 综上，本研究为种子质量与存活的关系提供了新的证据，但仍需多站点验证。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0011",
+      "target_id": null,
+      "text": "本案例为合成夹具；真实案例以组织方 Word 原文和编号为准。",
+      "edited": false
+    }
+  ]
+}

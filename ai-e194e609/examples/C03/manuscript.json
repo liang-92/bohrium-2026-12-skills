@@ -1,0 +1,73 @@
+{
+  "case_id": "C03",
+  "source": "synthetic_C03.docx",
+  "source_sha256": "",
+  "paragraphs": [
+    {
+      "paragraph_id": "P0001",
+      "target_id": null,
+      "text": "Code-switching in bilingual STEM seminars (C03 synthetic fixture)",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0002",
+      "target_id": null,
+      "text": "This file is a manuscript excerpt; unnumbered paragraphs are read-only context.",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0003",
+      "target_id": "E01",
+      "text": "E01 It is worth noting that the study was conducted in three seminar rooms, with 18 hours of video recorded, and the analysis is still ongoing.",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0004",
+      "target_id": "E02",
+      "text": "E02 Participants reported that they were “more comfortable discussing in two languages”, but the interactional sequences show that switching clustered around terminology explanations.",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0005",
+      "target_id": "E03",
+      "text": "E03 The analysis included 24 participants, 96 turns, and 3 coding passes, with an intercoder agreement of 0.81.",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0006",
+      "target_id": "E04",
+      "text": "E04 Previous work[3] reported a similar pattern, but that study was single-site and non-randomized, so causal inference is not warranted.",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0007",
+      "target_id": "E05",
+      "text": "E05 To test the robustness of the coding scheme, we plan to compare 2 alternative codebooks and 3 segmentation rules; results are pending.",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0008",
+      "target_id": "E06",
+      "text": "E06 The self-report and the interactional record should not be treated as interchangeable evidence, because they answer different questions.",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0009",
+      "target_id": "E07",
+      "text": "E07 The findings suggest that switching may serve as a resource for explaining terminology, but they do not establish that switching causes better learning.",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0010",
+      "target_id": "E08",
+      "text": "E08 In sum, the study offers a new perspective on bilingual seminar talk, but further work is needed to test its generality.",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0011",
+      "target_id": null,
+      "text": "Synthetic fixture; the real case follows the organizer's Word file and numbering.",
+      "edited": false
+    }
+  ]
+}

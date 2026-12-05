@@ -1,0 +1,73 @@
+{
+  "case_id": "P01",
+  "role": "public_development_case",
+  "m02_status": "blocked_missing_official_dataset",
+  "status": "cannot_determine",
+  "result": null,
+  "evidence": [
+    "challenge.json（22 KB）与 task.md（20,298 bytes）下载成功；datasets/ 为空",
+    "P01 期望 SHA-256 a82d8c8c997433c4412b75629ae0f5e670176261899b09e1a215f74537dc939f；未获得原稿，无法核对",
+    "bohr auth status: logged_in=false, vouch_session.status=missing；bohr dataset get paper2arm-task-ai-e194e609-34be03f4 返回 401 AccessKey is required",
+    "playground data pull --dataset paper2arm-task-ai-e194e609-34be03f4 --version 1 返回 400 COMMAND_FAILED：no SDK Vouch session at ~/.vouch/state.json"
+  ],
+  "uncertainties": [
+    "官方 P01 docx 未获得，无法确认实际目标数是否正好 9",
+    "未运行 extract/diagnose/rewrite/assemble，不能给出替换稿或 result.json",
+    "playground task download 与 playground data pull 都需要 SDK Vouch 登录；当前环境未登录"
+  ],
+  "missing": [
+    "P01_公开开发案例.docx",
+    "environment/cases/P01/input.json（若平台以该形式提供）"
+  ],
+  "completion": "blocked_before_extract",
+  "input": {
+    "expected_file": "P01_公开开发案例.docx",
+    "case_type": "education_journal",
+    "dataset_id": "paper2arm-task-ai-e194e609-34be03f4",
+    "challenge_url": "https://play.bohrium.com/challenge/ai-e194e609",
+    "sha256": "a82d8c8c997433c4412b75629ae0f5e670176261899b09e1a215f74537dc939f",
+    "expected_targets": 9,
+    "obtained": false
+  },
+  "config": {
+    "language": "auto",
+    "genre": "academic",
+    "target_pattern": "(?m)^\\s*([Ee]\\d{1,2})(?=\\s|[:：、.．,，;；]|$)",
+    "max_targets": 9,
+    "expected_targets": 9,
+    "allow_unchanged_max": 1,
+    "strict_units": true,
+    "require_citation_anchor": true
+  },
+  "runtime": {
+    "python": "3.13",
+    "dependencies": "Python standard library only",
+    "model": "official DeepSeek Harness (not invoked; P01 was not run)",
+    "random_seed": null
+  },
+  "commands": [
+    {
+      "cmd": "playground task download --challenge-id ai-e194e609 --out task-ai",
+      "rc": 1,
+      "result": "challenge.json 和 task.md 下载成功；datasets/ 为空",
+      "stderr": "no SDK Vouch session at ~/.vouch/state.json; run bohr --profile 'default' auth login"
+    },
+    {
+      "cmd": "playground data pull --dataset paper2arm-task-ai-e194e609-34be03f4 --version 1 --out material_pull",
+      "rc": 1,
+      "result": "未产生任何 dataset 文件",
+      "stderr": "COMMAND_FAILED http=400: no SDK Vouch session at ~/.vouch/state.json; run bohr --profile 'default' auth login"
+    }
+  ],
+  "outputs": [],
+  "not_run": [
+    "extract_docx.py",
+    "diagnose.py",
+    "rewrite",
+    "assemble.py",
+    "selfcheck.py"
+  ],
+  "reason": "平台数据资源需要 SDK Vouch 登录会话，当前环境未登录；datasets 目录为空，未获得 P01 的 .docx 或 input.json。没有原稿时生成 9 段替换稿或 result.json 会伪造运行记录。",
+  "next": "把 P01_公开开发案例.docx（或含该文件的 environment/cases/P01/input.json）放入一个目录，运行 python scripts/run.py --input <P01目录> --work <work> --out <out>，再运行 selfcheck.py；按实际提取目标数记录，不凑 9 段。",
+  "recorded_at": "2026-12-05"
+}

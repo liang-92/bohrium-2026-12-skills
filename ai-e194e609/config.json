@@ -1,0 +1,14 @@
+{
+  "language": "auto",
+  "genre": "academic",
+  "target_pattern": "(?m)^\\s*([Ee]\\d{1,2})(?=\\s|[:：、.．,，;；]|$)",
+  "locked_scope": "unnumbered_paragraphs",
+  "tone_requirements": "academic, concise, no hype",
+  "max_targets": 9,
+  "expected_targets": 8,
+  "allow_unchanged_max": 1,
+  "strict_units": true,
+  "require_citation_anchor": true,
+  "fidelity_fields": ["facts", "conditions", "citations", "evidence", "claim_strength"],
+  "status_values": ["success", "partial", "cannot_determine", "refused", "failed"]
+}

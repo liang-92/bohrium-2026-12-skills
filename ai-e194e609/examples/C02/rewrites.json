@@ -1,0 +1,254 @@
+{
+  "case_id": "C02",
+  "targets": [
+    {
+      "target_id": "E01",
+      "paragraph_id": "P0003",
+      "original": "E01 值得注意的是，种子质量对幼苗存活的作用在低竞争条件下较为明显，但高竞争条件下该优势消失。",
+      "replacement": "E01 低竞争条件下，种子质量对幼苗存活的作用较明显；高竞争条件下，该优势消失。",
+      "reason": "删“值得注意的是”，把低/高竞争两个条件拆成对举分句；优势消失的结论不变。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留种子质量、幼苗存活、低/高竞争三项对象"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留“低竞争”和“高竞争”的条件对比"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E01 段内无引文标记，未新增文献编号"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "未新增观测，只重排条件与结论"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "保留“较明显”和“消失”的力度"
+        }
+      }
+    },
+    {
+      "target_id": "E02",
+      "paragraph_id": "P0004",
+      "original": "E02 本研究共设置 4 个竞争水平，每水平 30 盆，每盆 12 粒种子，出苗后保留 6 株。",
+      "replacement": "E02 本研究设 4 个竞争水平；每水平 30 盆、每盆 12 粒种子，出苗后每盆定苗 6 株。",
+      "reason": "删去“共设置”和重复的“每盆”，把设计参数改成两组并列清单；4 个水平、30 盆、12 粒、6 株均保留。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留 4 个竞争水平、30 盆、12 粒种子、6 株"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留“出苗后”的时间条件"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E02 段内无引文标记，未新增文献编号"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "设计描述未增删处理组"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "保留方法学陈述，不写成结果"
+        }
+      }
+    },
+    {
+      "target_id": "E03",
+      "paragraph_id": "P0005",
+      "original": "E03 结果显示，种子质量与出苗率呈正相关（r=0.31，p=0.04），但相关不等于因果。",
+      "replacement": "E03 种子质量与出苗率呈正相关（r=0.31，p=0.04）；相关不等于因果。",
+      "reason": "删“结果显示”转述壳，保留 r=0.31、p=0.04 和“不等于因果”。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留 r=0.31、p=0.04 和正相关方向"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留相关分析的适用边界"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E03 段内无引文标记，未新增文献编号"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "统计量与原句一致"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "保留“不等于因果”的限度"
+        }
+      }
+    },
+    {
+      "target_id": "E04",
+      "paragraph_id": "P0006",
+      "original": "E04 既有研究[2]报告了类似方向，但该研究为单点观测，不能据此推断普遍机制。",
+      "replacement": "E04 文献[2]报告了相近方向，但该研究只做单点观测，尚不能推断普遍机制。",
+      "reason": "把“既有研究”落到文献[2]，用“只做单点观测”保留设计边界；[2]、单点观测和不能推断普遍机制均保留。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留单点观测这一设计事实"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留“不能推断普遍机制”的范围"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "[2] 仍在文献[2]对相近方向的转述句"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "相近方向与普遍机制限制同段保留"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "保留“不能推断”的否定力度"
+        }
+      }
+    },
+    {
+      "target_id": "E05",
+      "paragraph_id": "P0007",
+      "original": "E05 为检验竞争水平的稳健性，拟比较 3 种零模型和 2 种先验设定，相关结果待补充。",
+      "replacement": "E05 竞争水平稳健性检验拟比较 3 种零模型与 2 种先验设定；相关结果待补充。",
+      "reason": "把目的状语改成主语结构，3 种零模型、2 种先验和“待补充”保留。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留 3 种零模型、2 种先验设定"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留“拟比较”和“待补充”的计划状态"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E05 段内无引文标记，未新增文献编号"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "未补造稳健性结果"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "仍是计划，不写成已完成"
+        }
+      }
+    },
+    {
+      "target_id": "E06",
+      "paragraph_id": "P0008",
+      "original": "E06 零模型比较不支持普遍效应，提示种子质量优势可能依赖局部环境。",
+      "replacement": "E06 零模型比较不支持普遍效应；种子质量优势可能只存在于局部环境。",
+      "reason": "保留零模型比较的阴性结果，把“提示依赖”改成“可能只存在于”，不把局部关联升级为普遍效应。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留零模型比较和普遍效应两项对象"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留“可能依赖局部环境”的概率限定"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E06 段内无引文标记，未新增文献编号"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "零模型结果仍是阴性，不改为阳性"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "保留“未支持”的否定，不升级为支持"
+        }
+      }
+    },
+    {
+      "target_id": "E07",
+      "paragraph_id": "P0009",
+      "original": "E07 需要指出的是，机制解释仍不充分，现有数据只能说明相关方向，不能识别中介路径。",
+      "replacement": "E07 机制解释仍不充分：现有数据只能说明相关方向，不能识别中介路径。",
+      "reason": "删“需要指出的是”，用冒号承接机制不足与数据边界；不能识别中介路径不变。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留机制解释、相关方向、中介路径三项对象"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留“现有数据只能”的证据范围"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E07 段内无引文标记，未新增文献编号"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "未新增中介分析结果"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "保留“不能识别”的否定边界"
+        }
+      }
+    },
+    {
+      "target_id": "E08",
+      "paragraph_id": "P0010",
+      "original": "E08 综上，本研究为种子质量与存活的关系提供了新的证据，但仍需多站点验证。",
+      "replacement": "E08 本研究为种子质量与存活的关系补充了新的证据，但仍需多站点验证。",
+      "reason": "删“综上”，把“提供了”改为“补充了”以匹配证据增量；仍需多站点验证保留。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "保留种子质量、存活、多站点验证三项对象"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "保留“仍需多站点验证”的外推限制"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E08 段内无引文标记，未新增文献编号"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "证据增量表述不夸大"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "保留“补充”而非“证实”的力度"
+        }
+      }
+    }
+  ],
+  "uncertainties": []
+}

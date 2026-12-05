@@ -1,0 +1,73 @@
+{
+  "case_id": "C01",
+  "source": "synthetic_C01.docx",
+  "source_sha256": "",
+  "paragraphs": [
+    {
+      "paragraph_id": "P0001",
+      "target_id": null,
+      "text": "风机叶片裂纹声发射监测方案（C01 合成夹具）",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0002",
+      "target_id": null,
+      "text": "本文件用于可行性论证；未编号段落为只读背景，不得改写。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0003",
+      "target_id": "E01",
+      "text": "E01 值得注意的是，本方案拟在三个风场部署声发射传感器，计划采集 12 个月数据，尚未开展现场验证。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0004",
+      "target_id": "E02",
+      "text": "E02 预试验纳入 42 台机组，采集 36 个特征，结果显示裂纹识别率为 0.82，但样本仅来自单一风场。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0005",
+      "target_id": "E03",
+      "text": "E03 与振动监测相比，声发射对早期裂纹更敏感，然而在 8 m/s 以下风速时误报率升高。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0006",
+      "target_id": "E04",
+      "text": "E04 既有研究[1]报告了类似趋势，但该研究为单中心、非随机设计，不能据此推断因果关系。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0007",
+      "target_id": "E05",
+      "text": "E05 为检验阈值稳健性，拟比较 3 种阈值和 2 种噪声模型，相关结果待补充。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0008",
+      "target_id": "E06",
+      "text": "E06 初步分析显示，叶片长度与裂纹密度呈正相关（r=0.46，p=0.03），但相关不等于因果。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0009",
+      "target_id": "E07",
+      "text": "E07 现场噪声方面，雨滴撞击叶片会产生宽频信号，可能淹没早期裂纹的弱发射，需在预处理阶段加以区分。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0010",
+      "target_id": "E08",
+      "text": "E08 综上，本方案在技术上具有可行性，但尚需现场验证；建议下一阶段完成 3 个风场的基线采集。",
+      "edited": false
+    },
+    {
+      "paragraph_id": "P0011",
+      "target_id": null,
+      "text": "本案例为合成夹具；真实案例以组织方 Word 原文和编号为准。",
+      "edited": false
+    }
+  ]
+}

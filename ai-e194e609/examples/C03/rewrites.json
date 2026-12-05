@@ -1,0 +1,254 @@
+{
+  "case_id": "C03",
+  "targets": [
+    {
+      "target_id": "E01",
+      "paragraph_id": "P0003",
+      "original": "E01 It is worth noting that the study was conducted in three seminar rooms, with 18 hours of video recorded, and the analysis is still ongoing.",
+      "replacement": "E01 The study was conducted in three seminar rooms and recorded 18 hours of video; the analysis is still ongoing.",
+      "reason": "Remove the empty metadiscourse and split the setting from the analysis status; three rooms, 18 hours and ongoing are kept.",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "Keeps three seminar rooms and 18 hours of video"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "Keeps the analysis status as ongoing"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E01 has no citation marker; no new reference was inserted"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "No new data or completed result is claimed"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "Keeps the study at the ongoing stage"
+        }
+      }
+    },
+    {
+      "target_id": "E02",
+      "paragraph_id": "P0004",
+      "original": "E02 Participants reported that they were “more comfortable discussing in two languages”, but the interactional sequences show that switching clustered around terminology explanations.",
+      "replacement": "E02 Participants reported being “more comfortable discussing in two languages”; the interactional sequences, however, show that switching clustered around terminology explanations.",
+      "reason": "Keep the direct quotation and the contrast between self-report and interactional evidence; only the clause shape changes.",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "Keeps the direct quotation and the terminology-explanation pattern"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "Keeps self-report and interactional sequences as different evidence"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E02 has no citation marker; no new reference was inserted"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "The interactional finding remains a finding, not a causal claim"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "Keeps the contrast, not a causal upgrade"
+        }
+      }
+    },
+    {
+      "target_id": "E03",
+      "paragraph_id": "P0005",
+      "original": "E03 The analysis included 24 participants, 96 turns, and 3 coding passes, with an intercoder agreement of 0.81.",
+      "replacement": "E03 The analysis included 24 participants and 96 turns across 3 coding passes; intercoder agreement was 0.81.",
+      "reason": "Turn the list into a compact design statement; 24, 96, 3 and 0.81 stay attached to their objects.",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "Keeps 24 participants, 96 turns, 3 coding passes and 0.81"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "Keeps the analysis scope unchanged"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E03 has no citation marker; no new reference was inserted"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "No additional reliability figure is introduced"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "Keeps the methodological report, not a result claim"
+        }
+      }
+    },
+    {
+      "target_id": "E04",
+      "paragraph_id": "P0006",
+      "original": "E04 Previous work[3] reported a similar pattern, but that study was single-site and non-randomized, so causal inference is not warranted.",
+      "replacement": "E04 Although prior work[3] described a comparable pattern, that study used a single site and a non-randomized design; it therefore does not warrant causal inference.",
+      "reason": "Recast the literature report as a concessive clause and keep [3] with prior work; single-site, non-randomized and the no-causal-inference limit stay in the same claim.",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "Keeps single-site and non-randomized design facts"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "Keeps the causal-inference boundary"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "[3] still sits with “previous work”"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "The comparable pattern and the limit stay together"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "Keeps “not warranted”, not a causal upgrade"
+        }
+      }
+    },
+    {
+      "target_id": "E05",
+      "paragraph_id": "P0007",
+      "original": "E05 To test the robustness of the coding scheme, we plan to compare 2 alternative codebooks and 3 segmentation rules; results are pending.",
+      "replacement": "E05 We plan to compare 2 alternative codebooks with 3 segmentation rules to test the robustness of the coding scheme; results are pending.",
+      "reason": "Move the purpose clause to the end; 2 codebooks, 3 rules, plan and pending are unchanged.",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "Keeps 2 alternative codebooks and 3 segmentation rules"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "Keeps the plan and pending status"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E05 has no citation marker; no new reference was inserted"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "No robustness result is invented"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "Remains a plan, not a completed test"
+        }
+      }
+    },
+    {
+      "target_id": "E06",
+      "paragraph_id": "P0008",
+      "original": "E06 The self-report and the interactional record should not be treated as interchangeable evidence, because they answer different questions.",
+      "replacement": "E06 Because the self-report and the interactional record answer different questions, they should not be treated as interchangeable evidence.",
+      "reason": "Reverse the because-clause for flow; the non-interchangeability and the reason are both kept.",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "Keeps self-report and interactional record as distinct sources"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "Keeps the because-clause explaining different questions"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E06 has no citation marker; no new reference was inserted"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "No new evidence type is introduced"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "Keeps “should not”, not a weaker permission"
+        }
+      }
+    },
+    {
+      "target_id": "E07",
+      "paragraph_id": "P0009",
+      "original": "E07 The findings suggest that switching may serve as a resource for explaining terminology, but they do not establish that switching causes better learning.",
+      "replacement": "E07 The findings suggest that switching may help explain terminology; they do not show that it produces better learning.",
+      "reason": "Recast the two claims as a semicolon-linked contrast; may and do not show preserve the suggestive finding and the causal limit.",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "Keeps switching as a resource for terminology explanations"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "Keeps the “may” probability and the causal limit"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E07 has no citation marker; no new reference was inserted"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "The suggestive finding is not turned into a demonstrated effect"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "Keeps “do not establish”, not a causal claim"
+        }
+      }
+    },
+    {
+      "target_id": "E08",
+      "paragraph_id": "P0010",
+      "original": "E08 In sum, the study offers a new perspective on bilingual seminar talk, but further work is needed to test its generality.",
+      "replacement": "E08 The study contributes a new perspective on bilingual seminar talk; testing its generality requires further work.",
+      "reason": "Remove “In sum”; keep the contribution claim and the generality limit verbatim.",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
+      "fidelity": {
+        "facts": {
+          "status": "kept",
+          "note": "Keeps the new-perspective contribution and bilingual seminar talk"
+        },
+        "conditions": {
+          "status": "kept",
+          "note": "Keeps the need for further generality testing"
+        },
+        "citations": {
+          "status": "kept",
+          "note": "E08 has no citation marker; no new reference was inserted"
+        },
+        "evidence": {
+          "status": "kept",
+          "note": "No new evidence is added to support the perspective"
+        },
+        "claim_strength": {
+          "status": "kept",
+          "note": "Keeps the contribution as a perspective, not a proven effect"
+        }
+      }
+    }
+  ],
+  "uncertainties": []
+}

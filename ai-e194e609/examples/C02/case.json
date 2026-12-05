@@ -1,0 +1,17 @@
+{
+  "case_id": "C02",
+  "synthetic": true,
+  "synthetic_note": "合成夹具，不是官方 C02 固定案例，也不是预制答案",
+  "expected_targets": 8,
+  "task": "fidelity rewrite",
+  "source": "synthetic_C02.docx",
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "result",
+      "evidence",
+      "status",
+      "uncertainties"
+    ]
+  }
+}
