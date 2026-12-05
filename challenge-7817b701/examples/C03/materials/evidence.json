@@ -1,0 +1,9 @@
+{
+  "case_id": "C03",
+  "note": "示例用合成材料，非真实研究数据。",
+  "records": [
+    {"id": "E1", "claim": "A549 IC50", "value": 12.4, "unit": "μM", "n": 6, "replicates": 3, "strength": "measured", "note": "v2 修订为 11.9 μM"},
+    {"id": "E2", "claim": "ROS 上调与线粒体膜电位下降", "support": "无直接实验", "strength": "none"},
+    {"id": "E3", "claim": "样本量较小，仅限体外", "support": "实验设计", "strength": "limitation"}
+  ]
+}

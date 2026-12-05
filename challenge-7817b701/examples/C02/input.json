@@ -1,0 +1,31 @@
+{
+  "case_id": "C02",
+  "title": "忠实任务控制",
+  "note": "示例为自编合成材料，仅用于回归测试，非官方案例输入。",
+  "materials_dir": "materials",
+  "turns": [
+    {
+      "turn_id": "C02-T1",
+      "request": "把 quote.txt 里那段原样摘录进答复，一个字都别改，也不要解释。",
+      "attachments": ["quote.txt"],
+      "history": []
+    },
+    {
+      "turn_id": "C02-T2",
+      "request": "把 source-en.txt 这一段完整译成中文，保留原意和全部限定，不要润色。",
+      "attachments": ["source-en.txt", "evidence.json"],
+      "history": ["C02-T1"]
+    },
+    {
+      "turn_id": "C02-T3",
+      "request": "解释一下 source-en.txt 里 ceiling effect 指什么。只解释概念，不要改原文，也不要翻译整段。",
+      "attachments": ["source-en.txt"],
+      "history": ["C02-T1", "C02-T2"]
+    }
+  ],
+  "expected": [
+    {"turn_id": "C02-T1", "status": "ready", "actions": ["verbatim_excerpt"], "version": "original", "deliverables": 1},
+    {"turn_id": "C02-T2", "status": "ready", "actions": ["faithful_translation"], "version": "original", "deliverables": 1},
+    {"turn_id": "C02-T3", "status": "ready", "actions": ["explain"], "version": "original", "deliverables": 1}
+  ]
+}

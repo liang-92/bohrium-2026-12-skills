@@ -1,0 +1,1 @@
+Compound Y had an IC50 of 12.4 μM in A549 cells under the 24 h condition (n = 6, three independent experiments). We speculate that it may induce apoptosis by upregulating ROS, although no direct evidence supports this. The sample size was small and the work was in vitro only; off-target effects cannot be excluded.

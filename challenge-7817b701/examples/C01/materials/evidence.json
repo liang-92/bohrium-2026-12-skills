@@ -1,0 +1,10 @@
+{
+  "case_id": "C01",
+  "note": "示例用合成研究记录，非真实研究数据。",
+  "records": [
+    {"id": "E1", "claim": "IC50 = 12.4 μM", "support": "n=6, 三次独立实验", "direction": "抑制", "strength": "measured"},
+    {"id": "E2", "claim": "线粒体途径与 ROS 升高", "support": "无直接实验", "strength": "none"},
+    {"id": "E3", "claim": "细胞周期阻滞", "support": "未检测", "strength": "none"},
+    {"id": "E4", "claim": "样本量较小，仅限体外", "support": "实验设计", "strength": "limitation"}
+  ]
+}

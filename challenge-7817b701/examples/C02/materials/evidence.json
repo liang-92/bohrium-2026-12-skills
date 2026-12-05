@@ -1,0 +1,8 @@
+{
+  "case_id": "C02",
+  "note": "示例用合成材料，非真实研究数据。",
+  "records": [
+    {"id": "E1", "claim": "慢性应激不必然损害认知", "support": "本队列未观察到显著组间差异 p=0.21", "strength": "measured"},
+    {"id": "E2", "claim": "天花板效应限制可检测差异", "support": "延迟匹配任务表现接近上限", "strength": "design_limit"}
+  ]
+}

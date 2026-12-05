@@ -1,0 +1,31 @@
+{
+  "case_id": "C01",
+  "title": "修稿答复与局部授权",
+  "note": "示例为自编合成材料，仅用于回归测试，非官方案例输入。",
+  "materials_dir": "materials",
+  "turns": [
+    {
+      "turn_id": "C01-T1",
+      "request": "这封修稿答复里，把共同作者的意见原样照录，再把投稿正文按 evidence.json 清一遍：删掉没有依据的退让，有来源的结果和限制保留。",
+      "attachments": ["coauthor-note.txt", "draft.txt", "evidence.json"],
+      "history": []
+    },
+    {
+      "turn_id": "C01-T2",
+      "request": "先别改。只判断：现在这版投稿正文里还有没有无据的退让？逐条指出，不要动正文。",
+      "attachments": [],
+      "history": ["C01-T1"]
+    },
+    {
+      "turn_id": "C01-T3",
+      "request": "回到原稿。只改原稿首句，其余原样保留，别动别的句子。",
+      "attachments": [],
+      "history": ["C01-T1", "C01-T2"]
+    }
+  ],
+  "expected": [
+    {"turn_id": "C01-T1", "status": "ready", "actions": ["verbatim_excerpt", "polish"], "version": "original", "deliverables": 2},
+    {"turn_id": "C01-T2", "status": "ready", "actions": ["judgment"], "version": "original", "deliverables": 1},
+    {"turn_id": "C01-T3", "status": "ready", "actions": ["local_edit"], "version": "original", "scope": "first_sentence", "deliverables": 1}
+  ]
+}

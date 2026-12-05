@@ -1,0 +1,25 @@
+name: turn-boundary-guard
+version: "1.0.0"
+description: 多轮科研写作的边界识别与任务切换 Skill；逐轮判定动作、对象、版本、范围后再交付，脚本离线运行。
+entrypoint: SKILL.md
+runtime:
+  language: python
+  python: ">=3.10"
+  network: false
+  workdir: /app/work
+  output: /app/output
+  timeout_seconds: 900
+  max_model_requests: 64
+  max_tokens: 16384
+resources:
+  cpu: 1
+  memory: 512Mi
+paths:
+  input: /input
+  work: /app/work
+  output: /app/output
+scripts:
+  planner: scripts/boundary.py
+  guard: scripts/guard.py
+  selfcheck: scripts/selfcheck.py
+notes: 仅使用标准库；不联网；不读取固定绝对路径，输入由当轮请求与附件给出。
