@@ -13,6 +13,8 @@ import math
 import os
 import sys
 
+sys.dont_write_bytecode = True
+
 import parse_case
 from common import contains_abs_path, quote_in
 

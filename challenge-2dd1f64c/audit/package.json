@@ -3,7 +3,7 @@
   "scope": "all package files except audit/package.json itself; tree hashes cover raw bytes",
   "file_count_excluding_this_file": 48,
   "file_count_including_this_file": 49,
-  "total_bytes_excluding_this_file": 369106,
+  "total_bytes_excluding_this_file": 369137,
   "largest_file": {
     "path": "examples/example_result.json",
     "bytes": 76661
@@ -20,7 +20,7 @@
   "json_errors": [],
   "nonstandard_json_constants": [],
   "absolute_path_hits": [],
-  "skill_tree_sha256": "982449011b677f5e1434204b8c1cc4c609b4385740cb36e3ca6cbef6a1a38c5c",
+  "skill_tree_sha256": "a572243a8e19dab8448a5fb7937cd6e8aa0e2dc6f552dcd5a8c042dcbe23c29d",
   "skill_tree_files": 43,
   "tree_hash_method": "sha256 over sorted '<relpath>\\t<sha256(file)>\\n', raw bytes; excludes audit/ and EVIDENCE.md"
 }
