@@ -87,7 +87,7 @@ python scripts/replay_platform.py
 ### 5. 包体合规（本机实测）
 
 ```text
-files=49  total≈360.7 KiB (精确字节数见 audit/package.json)  max=74.9 KB (76,661 bytes)
+files=49  total≈361 KiB (精确字节数见 audit/package.json)  max=74.9 KB (76,661 bytes)
 blocked extensions (.docx/.pdf/.zip): none
 absolute path hits in .py/.md/.json: none
 ```
@@ -137,7 +137,7 @@ absolute path hits in .py/.md/.json: none
 
 - [x] `SKILL.md` 有合法 YAML frontmatter（`name` / `description` / `version` / `license`）
 - [x] 只用标准库，无 pip、无网络、无绝对路径、无符号链接
-- [x] 文件数 49 ≤ 50；单文件 74.9KB ≤ 500KB；整包约 360.7KB ≤ 2MB
+- [x] 文件数 49 ≤ 50；单文件 74.9KB ≤ 500KB；整包约 361KB ≤ 2MB
 - [x] 包内无 `.docx/.pdf/.zip`
 - [x] 五个基础 fixture 均产出完整 `result.json`，`selfcheck.py` exit 0；case-05/case-06 全同分与逐级破平两遍一致
 - [x] `selftest.py` PASS，两次运行字节一致
