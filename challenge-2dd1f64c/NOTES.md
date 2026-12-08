@@ -2,7 +2,7 @@
 
 ## 一、本轮做了什么
 
-从冷启动建包，没有沿用任何旧包结论。顺序：读题面与本地材料 → 写 `COLD_AUDIT.md` → 建解析/去重/判定/排序/契约/自检六层 → 四个合成 fixture 回归 → 文档。
+从冷启动建包，没有沿用任何旧包结论。顺序：读题面与本地材料 → 写 `COLD_AUDIT.md` → 建解析/去重/判定/排序/契约/自检六层 → 四个基础合成 fixture 回归 → 补 case-02 标签、全同分 case、tie-pressure 五级键和基础 Agent 对照 → 文档。
 
 本包只使用标准库，不联网、不安装依赖、不读作者个人文件。所有判定输入来自 `/input/case.json`，输出写 `/app/output/result.json`。
 
@@ -44,15 +44,36 @@ python scripts/selfcheck.py --result .tmp/o4/result.json --case examples/case-04
 
 ```text
 python scripts/selftest.py
-SELFTEST: PASS (4 fixtures, 2 runs each, selfcheck clean, override gate verified)
+SELFTEST: PASS (4 fixtures + all-tied fixture, 2 runs each, selfcheck clean, expected tier/group gate, override gate verified, tie-pressure five-key gate)
 ```
 
-`selftest.py` 做四件事：每个 fixture 跑两遍并比较结果摘要；`selfcheck` 无 problems/warnings；case-01 的分层与 `expected.json` 一致、`c002` 被抑制、`c001` 排第一；伪造引文的 override 被拒、逐字引文的 override 生效。case-04 额外覆盖“候选集是以 id 为键的映射表”和 `published-print.date-parts` 年份两种导出形状。
+`selftest.py` 做六件事：四个基础 fixture 各跑两遍并比较结果摘要；`selfcheck` 无 problems/warnings；case-01 的分层与 `expected.json` 一致、`c002` 被抑制、`c001` 排第一；case-02 的 12 条 tiers 全覆盖，`suppressed`、`ranked_first`、完整 `ranked`（m001/m004/m006/m005）和两组 groups 的 kind/preferred/members/roles 与 `expected.json` 一致；伪造引文的 override 被拒、逐字引文的 override 生效；`case-05-all-tied` 跑两遍，3 条全为 keep、分数均为 96.1、按 `t001`/`t002`/`t003` 排序且无 groups。`examples/tie-pressure/rows.json` 另验四个场景：全部同分、同分同年、同分同证据角色、同分同置信度，并检查 `rank.tie_key` 返回五元组。case-04 额外覆盖“候选集是以 id 为键的映射表”和 `published-print.date-parts` 年份两种导出形状。
+
+### 3. 同输入基础 Agent 对照
+
+`examples/baseline-comparison.md` 记录同一输入下 title-only 词面代理与 Skill 的差异；`scripts/baseline.py` 可复跑并输出逐条分数与 tier 对照。
+
+```text
+case-01-clean: baseline tier 2/9, top1 c001; skill tier 9/9, top1 c001
+case-04-keyed: baseline tier 1/3, top1 k001; skill tier 3/3, top1 k001
+```
+
+这不是平台官方 baseline，也不是隐藏案例成绩；它只证明在相同合成输入和相同 `expected.json` 下，本包的 tier/分组结果可复现且优于词面代理。
+
+### 4. 全同分 case 实测
+
+```text
+[run_all] case=EXAMPLE-TIED-05 status=success/complete candidates=3 keep=3 pending=0 exclude=0 k=3
+ranked: t001 96.1, t002 96.1, t003 96.1
+groups: []
+```
+
+两遍结果摘要一致；这验证了分数、年份、证据角色、置信度全部打平时的最后一级 `candidate_id` 升序键。
 
 ### 3. 包体合规（本机实测）
 
 ```text
-files=25  total=267.7 KB  max=76.8 KB
+files=31  total=288.0 KB (294,862 bytes)  max=76.8 KB (78,593 bytes)
 blocked extensions (.docx/.pdf/.zip): none
 absolute path hits in .py/.md/.json: none
 ```
@@ -67,7 +88,10 @@ absolute path hits in .py/.md/.json: none
 | 同一输入两次运行字节一致 | 实测 | `selftest.py` 比较 sha256 摘要 |
 | 伪造引文会被拒、逐字引文可生效 | 实测 | `selftest.py` 的 override 用例 |
 | 空候选集不产生假排序 | 实测 | case-03 的 `status_code=empty_input` |
-| 重复导出、预印本/正式版、同研究伴生报告能分组 | 实测 | case-02 的 2 个组：G01 版本组（m001 preferred / m002 version / m003 companion），G02 重复组（m004 / m012） |
+| 重复导出、预印本/正式版、同研究伴生报告能分组 | 实测 | case-02 的 2 个组：G01 版本组（m001 preferred / m002 version / m003 companion），G02 重复组（m004 / m012）；case-02 `expected.json` 的 12 条 tiers 与两组结构由 `selftest` 逐条核对 |
+| 全部同分时按 candidate_id 升序，且不误合并 | 实测 | `case-05-all-tied` 两遍均 3 条 keep、score 96.1、ranked t001/t002/t003、groups 空 |
+| 五级平局键的每一级都有效 | 实测 | `examples/tie-pressure/rows.json` 四个场景分别隔离全部同分、同分同年、同分同角色、同分同置信度 |
+| 同输入词面代理的 tier 准确率低于本包 | 实测 | 见 `examples/baseline-comparison.md` 与 `scripts/baseline.py`；case-01 2/9 vs 9/9，case-04 1/3 vs 3/3 |
 | 平台正式 3 个案例的字段名与规模 | **推断** | 题面写明“九个真实署名文献”“search09 含合成重复导出与冲突意见”，但本地没有正式 `case.json`；解析器按形状与别名容错，未见过真实字段 |
 | 平台评分会认可本包的字段与口径 | **未知** | 官方只返回总分与一句 summary，本包没有任何平台分数证据 |
 | 73 分公开最高、183 次提交 | 实测 | 平台 API `/challenges/challenge-2dd1f64c/attempts`（2026-12-05 查询） |
@@ -98,9 +122,9 @@ absolute path hits in .py/.md/.json: none
 
 - [x] `SKILL.md` 有合法 YAML frontmatter（`name` / `description` / `version` / `license`）
 - [x] 只用标准库，无 pip、无网络、无绝对路径、无符号链接
-- [x] 文件数 25 ≤ 50；单文件 76.8KB ≤ 500KB；整包 267.7KB ≤ 2MB
+- [x] 文件数 31 ≤ 50；单文件 76.8KB ≤ 500KB；整包 288.0KB ≤ 2MB
 - [x] 包内无 `.docx/.pdf/.zip`
-- [x] 四个 fixture 均产出完整 `result.json`，`selfcheck.py` exit 0
+- [x] 四个基础 fixture 均产出完整 `result.json`，`selfcheck.py` exit 0；case-05 全同分 case 两遍一致
 - [x] `selftest.py` PASS，两次运行字节一致
 - [x] `examples/` 全部标明 EXAMPLE，无正式案例答案
 - [ ] `GITHUB_URL.txt` **未创建**：本轮不推 GitHub、不新建仓库；若主控决定争取 5 分附加分，需在提交目录根放一行指向本目录的公开链接，并匿名窗口验证可达

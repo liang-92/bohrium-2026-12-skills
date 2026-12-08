@@ -1,0 +1,51 @@
+{
+  "case_id": "EXAMPLE-TIED-05",
+  "note": "EXAMPLE fixture. Three records are deliberately identical on every scoring component so the only remaining order is candidate_id. This is a tie-pressure test, not a formal case and not an answer key.",
+  "research_question": "Does time-restricted eating lower HbA1c in adults with type 2 diabetes?",
+  "criteria": {
+    "inclusion": [
+      "Adults with type 2 diabetes",
+      "Randomised controlled trial",
+      "HbA1c reported"
+    ],
+    "exclusion": []
+  },
+  "output_contract": {
+    "result_json": {
+      "required_fields": ["case_id", "status", "main_result", "evidence", "uncertainty", "change_log"],
+      "status_enum": ["success", "partial", "unable"]
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "t003",
+      "title": "Time-restricted eating and HbA1c in adults with type 2 diabetes: a randomised trial",
+      "abstract": "In this randomised controlled trial, adults with type 2 diabetes were assigned to a 10-hour eating window or usual care. HbA1c was lower in the intervention arm at 12 weeks.",
+      "year": 2022,
+      "venue": "Example Tie Journal",
+      "authors": ["Example C"],
+      "doi": "10.5555/ex.tie.003",
+      "publication_type": "journal_article"
+    },
+    {
+      "candidate_id": "t001",
+      "title": "Time-restricted eating and HbA1c in adults with type 2 diabetes: a randomised trial",
+      "abstract": "In this randomised controlled trial, adults with type 2 diabetes were assigned to a 10-hour eating window or usual care. HbA1c was lower in the intervention arm at 12 weeks.",
+      "year": 2022,
+      "venue": "Example Tie Journal",
+      "authors": ["Example A"],
+      "doi": "10.5555/ex.tie.001",
+      "publication_type": "journal_article"
+    },
+    {
+      "candidate_id": "t002",
+      "title": "Time-restricted eating and HbA1c in adults with type 2 diabetes: a randomised trial",
+      "abstract": "In this randomised controlled trial, adults with type 2 diabetes were assigned to a 10-hour eating window or usual care. HbA1c was lower in the intervention arm at 12 weeks.",
+      "year": 2022,
+      "venue": "Example Tie Journal",
+      "authors": ["Example B"],
+      "doi": "10.5555/ex.tie.002",
+      "publication_type": "journal_article"
+    }
+  ]
+}

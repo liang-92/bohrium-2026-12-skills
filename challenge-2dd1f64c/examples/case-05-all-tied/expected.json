@@ -1,0 +1,10 @@
+{
+  "note": "EXAMPLE tie fixture expectation. All scoring components are equal, so the ranked order must be candidate_id ascending.",
+  "tiers": {
+    "t001": "keep",
+    "t002": "keep",
+    "t003": "keep"
+  },
+  "ranked": ["t001", "t002", "t003"],
+  "groups": []
+}

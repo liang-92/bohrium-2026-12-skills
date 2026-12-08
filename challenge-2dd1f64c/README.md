@@ -15,7 +15,7 @@ python3 scripts/run_all.py --input /input --work /app/work --out /app/output
 # 交付门：必须 exit 0
 python3 scripts/selfcheck.py --result /app/output/result.json --case /input/case.json
 
-# 回归：四个 fixture，各跑两遍，验证规则与确定性
+# 回归：四个基础 fixture 各跑两遍，另跑全同分 case 和 tie-pressure 五级键
 python3 scripts/selftest.py
 ```
 
@@ -51,12 +51,16 @@ scripts/
   compose.py                契约映射与结果组装
   run_all.py                一键入口（含骨架落盘）
   selfcheck.py              交付前结构/覆盖/引文/排序检查
-  selftest.py               四 fixture × 两遍回归
+  selftest.py               四 fixture × 两遍回归 + 全同分 case + tie-pressure 五级键
+  baseline.py               title-only 基础 Agent 代理，生成同输入对照记录
 examples/
   case-01-clean/            合成案例 + expected.json（干净集，9 条）
-  case-02-messy/            合成案例（重复导出、版本、同研究、缺年份、缺摘要、标注冲突，12 条）
+  case-02-messy/            合成案例 + expected.json（12 条 tiers/groups 标签）
   case-03-empty/            合成案例（空候选集）
-  case-04-keyed/            合成案例（以 id 为键的候选表，3 条）
+  case-04-keyed/            合成案例 + expected.json（以 id 为键的候选表，3 条）
+  case-05-all-tied/         全同分 case + expected.json（验证候选 id 平局键）
+  tie-pressure/rows.json    全部同分 / 同分同年 / 同分同角色 / 同分同置信度
+  baseline-comparison.md    同输入基础 Agent 代理对照记录（可复跑）
   example_result.json       case-01 的示例输出，标明 EXAMPLE
   example_screening_report.md  case-01 的人读版示例报告
 ```
@@ -82,4 +86,4 @@ examples/
 
 - 版本：`schema_version=1.0.0`，与 `SKILL.md` frontmatter 的 `version` 同步。
 - 改规则时同步改 `references/label-rules.md` 与 `references/scoring.md`，并跑 `selftest.py`。
-- 新增 fixture 时在 `selftest.py` 的 `FIXTURES` 里登记，并写 `expected.json`。
+- 新增基础 fixture 时在 `selftest.py` 的 `FIXTURES` 里登记，并写 `expected.json`；专用同分 fixture 在 `selftest.py` 的 tie gate 中显式调用。

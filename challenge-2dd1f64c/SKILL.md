@@ -187,10 +187,10 @@ score = 100 × (0.50·criteria + 0.20·topic + 0.10·evidence + 0.10·metadata +
 
 ```bash
 python3 scripts/selfcheck.py --result /app/output/result.json --case /input/case.json   # 交付门，必须 exit 0
-python3 scripts/selftest.py                                                            # 四个 fixture，各跑两遍，验证确定性与规则
+python3 scripts/selftest.py                                                            # 四个基础 fixture 各跑两遍，另跑全同分 case 与 tie-pressure 五级键
 ```
 
-`selfcheck.py` 检查：契约字段齐全、候选覆盖一一对应、每条判断有条款/条件/锚点/置信度、待定有复核问题、排除有理由、版本组只有一个首选、排序覆盖且单调、`k` 符合公式、引文能在原文回查、无绝对路径、有确定性摘要。
+`selfcheck.py` 检查：契约字段齐全、候选覆盖一一对应、每条判断有条款/条件/锚点/置信度、待定有复核问题、排除有理由、版本组只有一个首选、排序覆盖且单调、`k` 符合公式、引文能在原文回查、无绝对路径、有确定性摘要。`selftest.py` 还对 case-02 的 12 条 `expected.json` 做 tiers/groups 标签检查，对 `case-05-all-tied` 做全同分实际排序检查，并在 `examples/tie-pressure/rows.json` 上验证 `score → year → evidence role → confidence → candidate_id` 五个平局键。
 
 ## 已知限制
 

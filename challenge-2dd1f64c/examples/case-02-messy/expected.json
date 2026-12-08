@@ -1,0 +1,34 @@
+{
+  "note": "EXAMPLE expectation for the synthetic messy fixture. Tiers and group roles are expectations from the documented rules; they are not platform scores.",
+  "tiers": {
+    "m001": "keep",
+    "m002": "keep",
+    "m003": "keep",
+    "m004": "keep",
+    "m005": "pending",
+    "m006": "pending",
+    "m007": "exclude",
+    "m008": "exclude",
+    "m009": "exclude",
+    "m010": "exclude",
+    "m011": "exclude",
+    "m012": "keep"
+  },
+  "suppressed": ["m002", "m003", "m012"],
+  "ranked_first": "m001",
+  "ranked": ["m001", "m004", "m006", "m005"],
+  "groups": [
+    {
+      "kind": "version",
+      "preferred": "m001",
+      "members": ["m001", "m002", "m003"],
+      "roles": {"m001": "preferred", "m002": "version", "m003": "companion"}
+    },
+    {
+      "kind": "duplicate",
+      "preferred": "m004",
+      "members": ["m004", "m012"],
+      "roles": {"m004": "preferred", "m012": "duplicate"}
+    }
+  ]
+}

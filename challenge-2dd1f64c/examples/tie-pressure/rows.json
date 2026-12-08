@@ -1,0 +1,42 @@
+{
+  "note": "Synthetic tie-pressure fixture for rank.tie_key. Each scenario isolates one level of the fixed five-part key: score, year, evidence role, confidence, candidate id. This is a test fixture, not a screening result.",
+  "scenarios": [
+    {
+      "name": "all_tied",
+      "description": "Every key component is identical; candidate_id ascending must decide.",
+      "rows": [
+        {"candidate_id": "t003", "score": 90.0, "year": 2022, "evidence_role": "journal_article", "confidence": 0.8},
+        {"candidate_id": "t001", "score": 90.0, "year": 2022, "evidence_role": "journal_article", "confidence": 0.8},
+        {"candidate_id": "t002", "score": 90.0, "year": 2022, "evidence_role": "journal_article", "confidence": 0.8}
+      ],
+      "expected": ["t001", "t002", "t003"]
+    },
+    {
+      "name": "tied_year",
+      "description": "Score, role and confidence tie, but years differ; newer year must come first.",
+      "rows": [
+        {"candidate_id": "t002", "score": 90.0, "year": 2020, "evidence_role": "journal_article", "confidence": 0.8},
+        {"candidate_id": "t001", "score": 90.0, "year": 2024, "evidence_role": "journal_article", "confidence": 0.8}
+      ],
+      "expected": ["t001", "t002"]
+    },
+    {
+      "name": "tied_role",
+      "description": "Score, year and confidence tie, but evidence roles differ; original research must precede review.",
+      "rows": [
+        {"candidate_id": "t001", "score": 90.0, "year": 2022, "evidence_role": "review", "confidence": 0.8},
+        {"candidate_id": "t002", "score": 90.0, "year": 2022, "evidence_role": "journal_article", "confidence": 0.8}
+      ],
+      "expected": ["t002", "t001"]
+    },
+    {
+      "name": "tied_confidence",
+      "description": "Score, year and role tie, but confidence differs; higher confidence must come first.",
+      "rows": [
+        {"candidate_id": "t001", "score": 90.0, "year": 2022, "evidence_role": "journal_article", "confidence": 0.70},
+        {"candidate_id": "t002", "score": 90.0, "year": 2022, "evidence_role": "journal_article", "confidence": 0.90}
+      ],
+      "expected": ["t002", "t001"]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Regression suite: four fixtures, two runs each, byte-identical output.
+"""Regression suite: four base fixtures, two runs each, plus all-tied/tie gates.
 
 Usage:
     python3 scripts/selftest.py
@@ -13,6 +13,7 @@ import sys
 import tempfile
 
 import judgment
+import rank
 import parse_case
 import run_all
 import selfcheck
@@ -68,6 +69,9 @@ def main():
             if os.path.exists(expected_path):
                 expected = read_json(expected_path)
                 tiers = {row["candidate_id"]: row["tier"] for row in first["candidates"]}
+                if len(expected.get("tiers", {})) != len(first["candidates"]):
+                    failures.append("%s: expected tiers cover %d of %d candidates" % (
+                        name, len(expected.get("tiers", {})), len(first["candidates"])))
                 for cid, tier in expected.get("tiers", {}).items():
                     if tiers.get(cid) != tier:
                         failures.append("%s: %s tier %s, expected %s" % (name, cid, tiers.get(cid), tier))
@@ -78,6 +82,34 @@ def main():
                 ranked = [row["candidate_id"] for row in first["main_result"]["ranked"]]
                 if expected.get("ranked_first") and ranked and ranked[0] != expected["ranked_first"]:
                     failures.append("%s: first ranked %s, expected %s" % (name, ranked[0], expected["ranked_first"]))
+                if expected.get("ranked") and ranked != expected["ranked"]:
+                    failures.append("%s: ranked %s, expected %s" % (name, ranked, expected["ranked"]))
+                expected_groups = expected.get("groups")
+                if expected_groups is not None:
+                    actual_groups = first["main_result"].get("groups", [])
+                    if len(actual_groups) != len(expected_groups):
+                        failures.append("%s: %d groups, expected %d" % (
+                            name, len(actual_groups), len(expected_groups)))
+                    for expected_group in expected_groups:
+                        matches = [
+                            group for group in actual_groups
+                            if group.get("kind") == expected_group.get("kind")
+                            and group.get("preferred") == expected_group.get("preferred")
+                        ]
+                        if not matches:
+                            failures.append("%s: missing %s group preferred at %s" % (
+                                name, expected_group.get("kind"), expected_group.get("preferred")))
+                            continue
+                        group = matches[0]
+                        member_ids = [member["candidate_id"] for member in group.get("members", [])]
+                        if set(member_ids) != set(expected_group.get("members", [])):
+                            failures.append("%s: %s group members %s, expected %s" % (
+                                name, expected_group.get("kind"), member_ids, expected_group.get("members")))
+                        roles = {member["candidate_id"]: member.get("role") for member in group.get("members", [])}
+                        for cid, role in expected_group.get("roles", {}).items():
+                            if roles.get(cid) != role:
+                                failures.append("%s: %s group role %s, expected %s" % (
+                                    name, cid, roles.get(cid), role))
 
         # Override gate: a fabricated quote must be rejected, a real one applied.
         case = parse_case.load_case(os.path.join(EXAMPLES, "case-01-clean"))
@@ -96,6 +128,41 @@ def main():
             failures.append("override with a verbatim title was rejected: %s" % good)
         if rows[7]["tier"] != "keep":
             failures.append("accepted override did not change the tier")
+
+        # Tie-pressure gate: exercise all five keys in rank.tie_key directly.
+        tie_path = os.path.join(EXAMPLES, "tie-pressure", "rows.json")
+        tie_fixture = read_json(tie_path)
+        for scenario in tie_fixture.get("scenarios", []):
+            ordered = sorted(scenario.get("rows", []), key=rank.tie_key)
+            actual = [row.get("candidate_id") for row in ordered]
+            if actual != scenario.get("expected"):
+                failures.append("tie-pressure %s: %s, expected %s" % (
+                    scenario.get("name"), actual, scenario.get("expected")))
+            if any(len(rank.tie_key(row)) != 5 for row in scenario.get("rows", [])):
+                failures.append("tie-pressure %s: tie key is not five-part" % scenario.get("name"))
+
+        # End-to-end all-tied fixture: identical scoring inputs must fall back
+        # to candidate_id ascending, without dedupe suppressing any row.
+        tie_name = "case-05-all-tied"
+        tie_first, _tie_path = run_once(tie_name, tmp)
+        tie_second_dir = os.path.join(tmp, tie_name, "second")
+        run_all.run(os.path.join(EXAMPLES, tie_name), os.path.join(tie_second_dir, "work"),
+                    os.path.join(tie_second_dir, "out"), None)
+        with open(os.path.join(tie_second_dir, "out", "result.json"), "r", encoding="utf-8") as handle:
+            tie_second = json.load(handle)
+        if digest(tie_first) != digest(tie_second):
+            failures.append("%s: two runs are not identical" % tie_name)
+        tie_ranked = [row["candidate_id"] for row in tie_first["main_result"]["ranked"]]
+        if tie_ranked != ["t001", "t002", "t003"]:
+            failures.append("%s: ranked %s, expected ['t001', 't002', 't003']" % (tie_name, tie_ranked))
+        if tie_first["main_result"].get("groups"):
+            failures.append("%s: identical records should not be grouped" % tie_name)
+        tie_case = parse_case.load_case(os.path.join(EXAMPLES, tie_name))
+        tie_problems, tie_warnings = selfcheck.check(tie_first, tie_case)
+        if tie_problems:
+            failures.append("%s: selfcheck problems: %s" % (tie_name, tie_problems[:3]))
+        if tie_warnings:
+            failures.append("%s: unexpected selfcheck warnings: %s" % (tie_name, tie_warnings[:3]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -104,7 +171,7 @@ def main():
         for line in failures:
             print(" - " + line)
         return 1
-    print("SELFTEST: PASS (%d fixtures, 2 runs each, selfcheck clean, override gate verified)" % len(FIXTURES))
+    print("SELFTEST: PASS (4 fixtures + all-tied fixture, 2 runs each, selfcheck clean, expected tier/group gate, override gate verified, tie-pressure five-key gate)")
     return 0
 
 
