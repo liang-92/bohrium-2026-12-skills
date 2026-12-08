@@ -21,6 +21,10 @@ ALLOWED_CONDITIONS = ("met", "not_met", "unknown")
 ALLOWED_RULES = ("R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "M1")
 
 
+def _reject_nonstandard_json(value):
+    raise ValueError("non-standard JSON constant: %s" % value)
+
+
 def _walk_strings(node, path=""):
     if isinstance(node, str):
         yield path, node
@@ -196,10 +200,29 @@ def main(argv=None):
     parser.add_argument("--case", default=None)
     args = parser.parse_args(argv)
 
-    with open(args.result, "r", encoding="utf-8") as handle:
-        result = json.load(handle)
-    case = _load_case(args.case) if args.case else None
+    try:
+        with open(args.result, "r", encoding="utf-8") as handle:
+            result = json.load(handle, parse_constant=_reject_nonstandard_json)
+    except Exception as exc:  # noqa: BLE001 - always return a parseable verdict
+        print(json.dumps({
+            "result": os.path.basename(args.result),
+            "ok": False,
+            "problems": ["result.json unreadable: %s: %s" % (type(exc).__name__, exc)],
+            "warnings": [],
+        }, ensure_ascii=False, indent=2))
+        return 2
+
+    try:
+        case = _load_case(args.case) if args.case else None
+    except Exception as exc:  # noqa: BLE001 - a broken case must not hide the result
+        case = None
+        case_error = "case unreadable: %s: %s" % (type(exc).__name__, exc)
+    else:
+        case_error = None
+
     problems, warnings = check(result, case)
+    if case_error:
+        problems.append(case_error)
 
     print(json.dumps({
         "result": os.path.basename(args.result),

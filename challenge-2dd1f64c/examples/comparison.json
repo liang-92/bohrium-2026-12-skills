@@ -1,0 +1,140 @@
+{
+  "schema": "literature-screening/comparison",
+  "schema_version": "1.0.1",
+  "fixtures": [
+    {
+      "fixture": "case-01-clean",
+      "candidates": 9,
+      "skill": {
+        "runner_exit": 0,
+        "status": "success",
+        "status_code": "complete",
+        "tier_accuracy": 1.0,
+        "tier_matches": 9,
+        "tier_total": 9,
+        "top1": "c001",
+        "top1_match": true,
+        "selfcheck_ok": true,
+        "selfcheck_problems": [],
+        "selfcheck_warnings": []
+      },
+      "baseline": {
+        "tier_accuracy": 0.2222,
+        "tier_matches": 2,
+        "tier_total": 9,
+        "top1": "c001",
+        "top1_match": true
+      },
+      "base_agent": {
+        "tier_accuracy": 0.2222,
+        "tier_matches": 2,
+        "tier_total": 9,
+        "top1": "c001",
+        "top1_match": true
+      }
+    },
+    {
+      "fixture": "case-02-messy",
+      "candidates": 12,
+      "skill": {
+        "runner_exit": 0,
+        "status": "success",
+        "status_code": "complete",
+        "tier_accuracy": 1.0,
+        "tier_matches": 12,
+        "tier_total": 12,
+        "top1": "m001",
+        "top1_match": true,
+        "selfcheck_ok": true,
+        "selfcheck_problems": [],
+        "selfcheck_warnings": []
+      },
+      "baseline": {
+        "tier_accuracy": 0.4167,
+        "tier_matches": 5,
+        "tier_total": 12,
+        "top1": "m011",
+        "top1_match": false
+      },
+      "base_agent": {
+        "tier_accuracy": 0.4167,
+        "tier_matches": 5,
+        "tier_total": 12,
+        "top1": "m011",
+        "top1_match": false
+      }
+    },
+    {
+      "fixture": "case-04-keyed",
+      "candidates": 3,
+      "skill": {
+        "runner_exit": 0,
+        "status": "success",
+        "status_code": "complete",
+        "tier_accuracy": 1.0,
+        "tier_matches": 3,
+        "tier_total": 3,
+        "top1": "k001",
+        "top1_match": true,
+        "selfcheck_ok": true,
+        "selfcheck_problems": [],
+        "selfcheck_warnings": []
+      },
+      "baseline": {
+        "tier_accuracy": 0.3333,
+        "tier_matches": 1,
+        "tier_total": 3,
+        "top1": "k001",
+        "top1_match": true
+      },
+      "base_agent": {
+        "tier_accuracy": 0.3333,
+        "tier_matches": 1,
+        "tier_total": 3,
+        "top1": "k001",
+        "top1_match": true
+      }
+    },
+    {
+      "fixture": "case-06-tie-ladder",
+      "candidates": 5,
+      "skill": {
+        "runner_exit": 0,
+        "status": "success",
+        "status_code": "complete",
+        "tier_accuracy": 1.0,
+        "tier_matches": 5,
+        "tier_total": 5,
+        "top1": "x004",
+        "top1_match": true,
+        "selfcheck_ok": true,
+        "selfcheck_problems": [],
+        "selfcheck_warnings": []
+      },
+      "baseline": {
+        "tier_accuracy": 1.0,
+        "tier_matches": 5,
+        "tier_total": 5,
+        "top1": "x004",
+        "top1_match": true
+      },
+      "base_agent": {
+        "tier_accuracy": 1.0,
+        "tier_matches": 5,
+        "tier_total": 5,
+        "top1": "x004",
+        "top1_match": true
+      }
+    }
+  ],
+  "aggregate": {
+    "fixtures": 4,
+    "skill_tier_accuracy": 1.0,
+    "baseline_tier_accuracy": 0.493,
+    "base_agent_tier_accuracy": 0.493,
+    "skill_top1_matches": 4,
+    "baseline_top1_matches": 3,
+    "base_agent_top1_matches": 3,
+    "skill_selfcheck_clean": 4
+  }
+}

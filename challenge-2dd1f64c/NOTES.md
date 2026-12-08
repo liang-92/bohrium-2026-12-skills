@@ -2,15 +2,15 @@
 
 ## 一、本轮做了什么
 
-从冷启动建包，没有沿用任何旧包结论。顺序：读题面与本地材料 → 写 `COLD_AUDIT.md` → 建解析/去重/判定/排序/契约/自检六层 → 四个基础合成 fixture 回归 → 补 case-02 标签、全同分 case、tie-pressure 五级键和基础 Agent 对照 → 文档。
+从冷启动建包，没有沿用任何旧包结论。顺序：读题面与本地材料 → 写 `COLD_AUDIT.md` → 建解析/去重/判定/排序/契约/自检六层 → 五个基础合成 fixture 回归 → 补 case-02 标签、全同分 case、五级平局夹具、基线同分夹具和基础 Agent 三方对照 → 文档。
 
-本包只使用标准库，不联网、不安装依赖、不读作者个人文件。所有判定输入来自 `/input/case.json`，输出写 `/app/output/result.json`。
+本包只使用标准库，不联网、不安装依赖、不读作者个人文件。所有判定输入来自 `/input/case.json`，输出写 `/app/output/result.json`、`/app/output/judge_packet.json` 与 `/app/output/screening_report.md`。
 
 ## 二、测试命令与实测输出
 
 环境：Windows 11，Python 3.13.18；命令在包根目录执行。
 
-### 1. 四个 fixture 全流程
+### 1. 五个 fixture 全流程
 
 ```text
 python scripts/run_all.py --input examples/case-01-clean --work .tmp/w1 --out .tmp/o1
@@ -44,21 +44,26 @@ python scripts/selfcheck.py --result .tmp/o4/result.json --case examples/case-04
 
 ```text
 python scripts/selftest.py
-SELFTEST: PASS (4 fixtures + all-tied fixture, 2 runs each, selfcheck clean, expected tier/group gate, override gate verified, tie-pressure five-key gate)
+SELFTEST: PASS (5 fixtures + all-tied fixture, 2 runs each, selfcheck clean, expected tier/group gate, override gate verified, tie-pressure five-key gate, baseline tie gate)
+{"checks":["deterministic_twice","selfcheck_clean","expected_tiers","judge_packet_under_20kb","override_quote_gate","tie_pressure_five_keys","baseline_tie_order"],"event":"selftest","fixtures":["case-01-clean","case-02-messy","case-03-empty","case-04-keyed","case-06-tie-ladder","case-05-all-tied","case-07-baseline-tied"],"ok":true}
 ```
 
-`selftest.py` 做六件事：四个基础 fixture 各跑两遍并比较结果摘要；`selfcheck` 无 problems/warnings；case-01 的分层与 `expected.json` 一致、`c002` 被抑制、`c001` 排第一；case-02 的 12 条 tiers 全覆盖，`suppressed`、`ranked_first`、完整 `ranked`（m001/m004/m006/m005）和两组 groups 的 kind/preferred/members/roles 与 `expected.json` 一致；伪造引文的 override 被拒、逐字引文的 override 生效；`case-05-all-tied` 跑两遍，3 条全为 keep、分数均为 96.1、按 `t001`/`t002`/`t003` 排序且无 groups。`examples/tie-pressure/rows.json` 另验四个场景：全部同分、同分同年、同分同证据角色、同分同置信度，并检查 `rank.tie_key` 返回五元组。case-04 额外覆盖“候选集是以 id 为键的映射表”和 `published-print.date-parts` 年份两种导出形状。
+`selftest.py` 做八件事：五个基础 fixture 各跑两遍并比较结果摘要；`selfcheck` 无 problems/warnings；case-01 的分层与 `expected.json` 一致、`c002` 被抑制、`c001` 排第一；case-02 的 12 条 tiers 全覆盖，`suppressed`、`ranked_first`、完整 `ranked`（m001/m004/m006/m005）和两组 groups 的 kind/preferred/members/roles 与 `expected.json` 一致；伪造引文的 override 被拒、逐字引文的 override 生效；`case-05-all-tied` 与 `case-06-tie-ladder` 的真实排序检查；`case-07-baseline-tied` 的基线/基础 Agent 同分裁决；`examples/tie-pressure/rows.json` 四个场景的全部同分、同分同年、同分同证据角色、同分同置信度。每个 fixture 还检查 `judge_packet.json` 存在、字段齐全且小于 20 KB。case-04 额外覆盖“候选集是以 id 为键的映射表”和 `published-print.date-parts` 年份两种导出形状。
 
-### 3. 同输入基础 Agent 对照
+### 3. 同输入基线 / 基础 Agent 对照
 
-`examples/baseline-comparison.md` 记录同一输入下 title-only 词面代理与 Skill 的差异；`scripts/baseline.py` 可复跑并输出逐条分数与 tier 对照。
+`examples/comparison.json` 与 `comparison.md` 记录同一输入下三方差异；`scripts/compare.py` 可复跑。`scripts/baseline.py` 只按标题词面重叠，`scripts/base_agent.py` 用标题+摘要词项覆盖，两者都不使用条款、去重、证据和置信度。
 
 ```text
-case-01-clean: baseline tier 2/9, top1 c001; skill tier 9/9, top1 c001
-case-04-keyed: baseline tier 1/3, top1 k001; skill tier 3/3, top1 k001
+fixture            Skill tier acc.  Baseline tier acc.  Base-Agent tier acc.  Skill top1
+case-01-clean      1.0000           0.2222              0.2222                yes
+case-02-messy      1.0000           0.4167              0.4167                yes
+case-04-keyed      1.0000           0.3333              0.3333                yes
+case-06-tie-ladder 1.0000           1.0000              1.0000                yes
+mean               1.0000           0.4930              0.4930                4/4
 ```
 
-这不是平台官方 baseline，也不是隐藏案例成绩；它只证明在相同合成输入和相同 `expected.json` 下，本包的 tier/分组结果可复现且优于词面代理。
+这不是平台官方 baseline，也不是隐藏案例成绩；它只证明在相同合成输入和相同 `expected.json` 下，本包的 tier/分组结果可复现且优于两个词面代理。基线代理与基础 Agent 在这四个 fixture 上恰好同分，说明单纯加摘要词项并不解决问题，增益来自条款判定、证据锚点与去重。
 
 ### 4. 全同分 case 实测
 
@@ -70,21 +75,30 @@ groups: []
 
 两遍结果摘要一致；这验证了分数、年份、证据角色、置信度全部打平时的最后一级 `candidate_id` 升序键。
 
-### 3. 包体合规（本机实测）
+### 4. 平台入口干净目录重放
 
 ```text
-files=31  total=288.0 KB (294,862 bytes)  max=76.8 KB (78,593 bytes)
+python scripts/replay_platform.py
+{"event":"platform_replay","fixtures":5,"max_packet_bytes":1878,"max_seconds":0.153,"ok":true,"passed":5}
+```
+
+每次重放都把本包复制到临时 `skills/weekly-skill`，按文档入口执行 `run_all.py --input /input --work /app/work --out /app/output`，再跑 `selfcheck.py`。5 个 fixture 全部 exit 0、selfcheck exit 0、`judge_packet.json` 存在且 ≤ 1.9 KB；单次运行最长 0.153 秒，远低于平台 900 秒预算。详细记录见 `replay-20261205/replay-report.json`。
+
+### 5. 包体合规（本机实测）
+
+```text
+files=49  total≈360.7 KiB (精确字节数见 audit/package.json)  max=74.9 KB (76,661 bytes)
 blocked extensions (.docx/.pdf/.zip): none
 absolute path hits in .py/.md/.json: none
 ```
 
-上限是 50 个文件、单文件 500KB、整包 2MB，均有富余。`example_result.json` 是最大文件（76.8KB），因为包含 9 条候选的完整条款命中与 22 条引文。
+上限是 50 个文件、单文件 500KB、整包 2MB，均有富余。`example_result.json` 是最大文件（74.9KB），因为包含 9 条候选的完整条款命中与 22 条引文。
 
 ## 三、证据分级（哪些是实测，哪些是推断）
 
 | 结论 | 等级 | 依据 |
 |---|---|---|
-| 4 个 fixture 能产出完整 `result.json`，selfcheck exit 0 | 实测 | 上面的命令输出 |
+| 5 个 fixture 能产出完整 `result.json`，selfcheck exit 0 | 实测 | 上面的命令输出 |
 | 同一输入两次运行字节一致 | 实测 | `selftest.py` 比较 sha256 摘要 |
 | 伪造引文会被拒、逐字引文可生效 | 实测 | `selftest.py` 的 override 用例 |
 | 空候选集不产生假排序 | 实测 | case-03 的 `status_code=empty_input` |
@@ -94,7 +108,8 @@ absolute path hits in .py/.md/.json: none
 | 同输入词面代理的 tier 准确率低于本包 | 实测 | 见 `examples/baseline-comparison.md` 与 `scripts/baseline.py`；case-01 2/9 vs 9/9，case-04 1/3 vs 3/3 |
 | 平台正式 3 个案例的字段名与规模 | **推断** | 题面写明“九个真实署名文献”“search09 含合成重复导出与冲突意见”，但本地没有正式 `case.json`；解析器按形状与别名容错，未见过真实字段 |
 | 平台评分会认可本包的字段与口径 | **未知** | 官方只返回总分与一句 summary，本包没有任何平台分数证据 |
-| 73 分公开最高、183 次提交 | 实测 | 平台 API `/challenges/challenge-2dd1f64c/attempts`（2026-12-05 查询） |
+| 73.00 分公开最高、188 次提交、2 次 JudgeUnavailable | 平台快照 | `/challenges/challenge-2dd1f64c/attempts`（2026-12-05 查询）；本地只有汇总，未保存原始响应，不能独立复核 API 全量 |
+| 本轮 JudgeUnavailable 是平台 judge 侧问题 | 高置信，非已证实 | attempt 145490 无 traceback、`timed_out=False`；attempt 141369 以 7 文件、不同 harness 报同错。缺少 judge 内部堆栈，不能证明未读取提交包，也不能排除共同平台初始化故障 |
 
 ## 四、本轮修掉的真实缺陷（都是测试暴露的）
 
@@ -122,9 +137,9 @@ absolute path hits in .py/.md/.json: none
 
 - [x] `SKILL.md` 有合法 YAML frontmatter（`name` / `description` / `version` / `license`）
 - [x] 只用标准库，无 pip、无网络、无绝对路径、无符号链接
-- [x] 文件数 31 ≤ 50；单文件 76.8KB ≤ 500KB；整包 288.0KB ≤ 2MB
+- [x] 文件数 49 ≤ 50；单文件 74.9KB ≤ 500KB；整包约 360.7KB ≤ 2MB
 - [x] 包内无 `.docx/.pdf/.zip`
-- [x] 四个基础 fixture 均产出完整 `result.json`，`selfcheck.py` exit 0；case-05 全同分 case 两遍一致
+- [x] 五个基础 fixture 均产出完整 `result.json`，`selfcheck.py` exit 0；case-05/case-06 全同分与逐级破平两遍一致
 - [x] `selftest.py` PASS，两次运行字节一致
 - [x] `examples/` 全部标明 EXAMPLE，无正式案例答案
 - [ ] `GITHUB_URL.txt` **未创建**：本轮不推 GitHub、不新建仓库；若主控决定争取 5 分附加分，需在提交目录根放一行指向本目录的公开链接，并匿名窗口验证可达

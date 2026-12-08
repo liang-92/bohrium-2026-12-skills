@@ -10,7 +10,7 @@ import re
 
 from common import digest, quote_in, sentences
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 DEFAULT_FIELDS = ["case_id", "status", "main_result", "evidence", "uncertainty", "change_log"]
 
@@ -104,6 +104,18 @@ def _group_info(groups, candidate_id):
                     "counted": member["role"] == "preferred",
                 }
     return None
+
+
+def _public_criteria(criteria):
+    """Drop parser-only fields (``_terms`` etc.) before writing result.json.
+
+    Internal term lists can double the size of the criteria block and mean
+    nothing to a judge; only the public criterion text and its constraints stay.
+    """
+    out = []
+    for criterion in criteria or []:
+        out.append({key: value for key, value in criterion.items() if not str(key).startswith("_")})
+    return out
 
 
 def build(case, judgments, groups, ranked, status, status_code, status_reason, extra_notes=None):
@@ -224,7 +236,7 @@ def build(case, judgments, groups, ranked, status, status_code, status_reason, e
         "k_ids": ranked["k_ids"],
         "beyond_k": ranked["beyond_k"],
         "groups": groups,
-        "criteria": case.get("criteria", []),
+        "criteria": _public_criteria(case.get("criteria", [])),
         "queries": case.get("queries", []),
         "counts": metrics,
         "scoring": {
@@ -430,3 +442,74 @@ def _builders(case, result):
         "runstatus": lambda: result["status_reason"],
         "parameters": lambda: result["main_result"]["scoring"],
     }
+
+
+def judge_packet(result, problems=None, warnings=None):
+    """Small, stable JSON view for an automated judge.
+
+    ``result.json`` is the full audit record and can exceed a judge's context.
+    This packet keeps the decision-relevant fields (tier assignment, reading
+    order, counts, group handling, evidence coverage) under a few kilobytes and
+    never embeds abstracts or quote bodies.
+    """
+    main = result.get("main_result") or {}
+    rows = result.get("candidates") or []
+    counts = main.get("counts") or {}
+    tiers = {}
+    for tier in ("keep", "pending", "exclude"):
+        tiers[tier] = [row.get("candidate_id") for row in rows if row.get("tier") == tier]
+
+    ranked = []
+    for row in main.get("ranked") or []:
+        ranked.append({
+            "rank": row.get("rank"),
+            "candidate_id": row.get("candidate_id"),
+            "score": row.get("score"),
+            "tier": row.get("tier"),
+        })
+
+    groups = []
+    for group in main.get("groups") or []:
+        groups.append({
+            "group_id": group.get("group_id"),
+            "kind": group.get("kind"),
+            "preferred": group.get("preferred"),
+            "members": [member.get("candidate_id") for member in group.get("members") or []],
+        })
+
+    evidence = result.get("evidence") or []
+    evidence_ids = {item.get("candidate_id") for item in evidence if item.get("quote")}
+    packet = {
+        "schema": "literature-screening/judge-packet",
+        "schema_version": VERSION,
+        "case_id": result.get("case_id"),
+        "status": result.get("status"),
+        "status_code": result.get("status_code"),
+        "counts": {
+            key: counts.get(key)
+            for key in ("candidates_total", "judged", "keep", "keep_counted", "pending",
+                        "excluded", "version_or_duplicate_suppressed", "missing_abstract",
+                        "annotation_conflicts", "k", "beyond_k")
+        },
+        "tiers": tiers,
+        "ranked": ranked,
+        "k": main.get("k"),
+        "k_ids": main.get("k_ids") or [],
+        "groups": groups,
+        "evidence": {
+            "records": len(evidence),
+            "candidates_with_quote": len(evidence_ids),
+        },
+        "uncertainty": len(result.get("uncertainty") or []),
+        "determinism": (result.get("determinism") or {}).get("digest"),
+        "selfcheck": {
+            "ok": not (problems or []),
+            "problems": list(problems or [])[:20],
+            "warnings": list(warnings or [])[:20],
+        },
+        "files": {
+            "full_result": "result.json",
+            "human_report": "screening_report.md",
+        },
+    }
+    return packet

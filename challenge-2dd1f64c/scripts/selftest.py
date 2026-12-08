@@ -1,4 +1,4 @@
-"""Regression suite: four base fixtures, two runs each, plus all-tied/tie gates.
+"""Regression suite: five base fixtures, two runs each, plus all-tied/tie gates.
 
 Usage:
     python3 scripts/selftest.py
@@ -12,12 +12,14 @@ import shutil
 import sys
 import tempfile
 
+import base_agent
+import baseline
 import judgment
 import rank
 import parse_case
 import run_all
 import selfcheck
-from common import digest, read_json
+from common import digest, dumps_line, read_json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -28,7 +30,13 @@ FIXTURES = [
     ("case-02-messy", "success"),
     ("case-03-empty", "partial"),
     ("case-04-keyed", "success"),
+    ("case-06-tie-ladder", "success"),
 ]
+
+
+def _strict_load(path):
+    with open(path, "r", encoding="utf-8") as handle:
+        return json.load(handle, parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
 
 
 def run_once(name, tmp):
@@ -36,10 +44,18 @@ def run_once(name, tmp):
     work = os.path.join(tmp, name, "work")
     code = run_all.run(os.path.join(EXAMPLES, name), work, out, None)
     result_path = os.path.join(out, "result.json")
+    packet_path = os.path.join(out, "judge_packet.json")
     if code != 0 or not os.path.exists(result_path):
         raise AssertionError("%s: runner failed with code %s" % (name, code))
-    with open(result_path, "r", encoding="utf-8") as handle:
-        return json.load(handle), result_path
+    if not os.path.exists(packet_path):
+        raise AssertionError("%s: judge_packet.json was not written" % name)
+    packet = _strict_load(packet_path)
+    for key in ("schema", "case_id", "status", "counts", "tiers", "ranked", "selfcheck"):
+        if key not in packet:
+            raise AssertionError("%s: judge packet missing %s" % (name, key))
+    if os.path.getsize(packet_path) > 20000:
+        raise AssertionError("%s: judge packet is larger than 20 KB" % name)
+    return _strict_load(result_path), result_path
 
 
 def main():
@@ -51,8 +67,7 @@ def main():
             second_dir = os.path.join(tmp, name, "second")
             run_all.run(os.path.join(EXAMPLES, name), os.path.join(second_dir, "work"),
                         os.path.join(second_dir, "out"), None)
-            with open(os.path.join(second_dir, "out", "result.json"), "r", encoding="utf-8") as handle:
-                second = json.load(handle)
+            second = _strict_load(os.path.join(second_dir, "out", "result.json"))
             if digest(first) != digest(second):
                 failures.append("%s: two runs are not identical" % name)
             if first.get("status") != expected_status:
@@ -129,6 +144,16 @@ def main():
         if rows[7]["tier"] != "keep":
             failures.append("accepted override did not change the tier")
 
+        bad_json = os.path.join(tmp, "nonstandard.json")
+        with open(bad_json, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write('{"score": NaN}\n')
+        try:
+            read_json(bad_json)
+        except ValueError:
+            pass
+        else:
+            failures.append("strict JSON accepted a NaN constant")
+
         # Tie-pressure gate: exercise all five keys in rank.tie_key directly.
         tie_path = os.path.join(EXAMPLES, "tie-pressure", "rows.json")
         tie_fixture = read_json(tie_path)
@@ -163,6 +188,24 @@ def main():
             failures.append("%s: selfcheck problems: %s" % (tie_name, tie_problems[:3]))
         if tie_warnings:
             failures.append("%s: unexpected selfcheck warnings: %s" % (tie_name, tie_warnings[:3]))
+
+        # Baseline tie gate: identical title overlap must fall through year and id.
+        baseline_name = "case-07-baseline-tied"
+        baseline_path = os.path.join(EXAMPLES, baseline_name)
+        baseline_expected = os.path.join(baseline_path, "expected_baseline.json")
+        baseline_result = baseline.run(baseline_path, baseline_expected)
+        baseline_order = [row["candidate_id"] for row in baseline_result["rows"]]
+        if baseline_order != ["b002", "b001", "b003", "b004", "b005"]:
+            failures.append("%s: baseline order %s" % (baseline_name, baseline_order))
+        if baseline_result.get("comparison", {}).get("tier_accuracy") != 1.0:
+            failures.append("%s: baseline tier accuracy %s" % (
+                baseline_name, baseline_result.get("comparison", {}).get("tier_accuracy")))
+        base_result = base_agent.run(baseline_path, baseline_expected)
+        if base_result.get("metrics", {}).get("top1") != "b002":
+            failures.append("%s: base-Agent top1 %s" % (baseline_name, base_result.get("metrics", {}).get("top1")))
+        if base_result.get("comparison", {}).get("tier_accuracy") != 1.0:
+            failures.append("%s: base-Agent tier accuracy %s" % (
+                baseline_name, base_result.get("comparison", {}).get("tier_accuracy")))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -170,8 +213,16 @@ def main():
         print("SELFTEST: FAIL")
         for line in failures:
             print(" - " + line)
+        print(dumps_line({"event": "selftest", "ok": False, "failures": failures}))
         return 1
-    print("SELFTEST: PASS (4 fixtures + all-tied fixture, 2 runs each, selfcheck clean, expected tier/group gate, override gate verified, tie-pressure five-key gate)")
+    print("SELFTEST: PASS (%d fixtures + all-tied fixture, 2 runs each, selfcheck clean, expected tier/group gate, override gate verified, tie-pressure five-key gate, baseline tie gate)" % len(FIXTURES))
+    print(dumps_line({
+        "event": "selftest",
+        "ok": True,
+        "fixtures": [name for name, _status in FIXTURES] + ["case-05-all-tied", "case-07-baseline-tied"],
+        "checks": ["deterministic_twice", "selfcheck_clean", "expected_tiers", "judge_packet_under_20kb",
+                   "override_quote_gate", "tie_pressure_five_keys", "baseline_tie_order"],
+    }))
     return 0
 
 

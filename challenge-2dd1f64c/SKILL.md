@@ -3,7 +3,7 @@ name: literature-screening-and-ranking
 description: >-
   Screen a candidate literature set against explicit inclusion and exclusion criteria and return a traceable, reproducible reading order: per-record relevance tier (keep / pending / exclude), criterion-by-criterion evidence with verbatim anchors, duplicate and version handling, confidence and review questions, and a deterministic top-k list. Use when a task asks for literature screening, relevance judgement, systematic-search de-duplication, prioritisation of search results, or an auditable screening table.
   中文触发：文献筛选 / 相关性判断 / 智能排序 / 去重与版本合并 / 纳排标准执行 / 检索结果优先级 / 筛选依据复核。输出分层结果、逐条证据锚点、置信度与待复核问题。
-version: 1.0.0
+version: 1.1.0
 license: MIT
 ---
 
@@ -33,25 +33,31 @@ license: MIT
 |---|---|---|
 | `/input/task.md` | 任务说明，先读，确认输出契约与案例边界 | 是 |
 | `/input/case.json` | 研究问题、候选集、纳排标准、标注意见、`output_contract` | 是 |
-| `/app/work` | 中间产物（judgments、report） | 可写 |
-| `/app/output` | 最终 `result.json` 与 `screening_report.md` | 必须写 |
+| `/app/work` | 中间产物（judgments、selfcheck） | 可写 |
+| `/app/output` | 最终 `result.json`、`judge_packet.json` 与 `screening_report.md` | 必须写 |
 
 字段名不固定：候选列表可能叫 `candidates` / `records` / `papers` / `hits`，标准可能在 `criteria` / `screening.inclusion` / `eligibility_criteria`，契约可能在 `output_contract.result_json.required_fields`。`scripts/parse_case.py` 按**形状和别名**识别，识别不到的项目写进 `input.unrecognised`，不猜。
 
-## 一键入口（推荐，先跑这个）
+## 一键入口（先跑这个）
 
 ```bash
+# 平台固定安装路径；若不存在，再按 SKILL.md 所在目录定位。run.sh 自己解析路径，不依赖当前目录。
 SKILL_DIR=/skills/weekly-skill
-[ -f "$SKILL_DIR/SKILL.md" ] || SKILL_DIR="$(dirname "$(find /skills /app /opt -maxdepth 6 -name SKILL.md 2>/dev/null | head -1)")"
-cd "$SKILL_DIR" || exit 1
+if [ ! -f "$SKILL_DIR/run.sh" ]; then
+  SKILL_DIR="$(dirname "$(find /skills /app /opt -maxdepth 6 -name SKILL.md 2>/dev/null | head -1)")"
+fi
 
-python3 scripts/run_all.py --input /input --work /app/work --out /app/output
-python3 scripts/selfcheck.py --result /app/output/result.json --case /input/case.json
+bash "$SKILL_DIR/run.sh"
 ```
 
-- 没有 `python3` 就用 `python`。
-- `run_all.py` 会先在 `/app/output/result.json` 落一个骨架，再解析、分组、判定、排序、写正式结果；中途失败也留下诚实的部分结果。
-- `selfcheck.py` 必须 **exit 0**。报 `problems` 就按提示修，不要绕过，也不要把 `problems` 藏进正文。
+- `run.sh` 先跑 `scripts/run_all.py`，再跑 `scripts/selfcheck.py`；两步都允许报告问题，但都不会让外层因为非零退出码丢掉已经写好的 `result.json`。
+- 没有 `python3` 时 `run.sh` 自动改用 `python`；两条命令都不依赖当前工作目录。
+- `--input` 同时接受目录（`/input`）和单文件（`/input/case.json`）；两种平台挂载写法都不会因路径形状失败。
+- 需要单独调用时：`python3 scripts/run_all.py --input /input --work /app/work --out /app/output`。`run_all.py` 会先落一个可解析骨架，再解析、分组、判定、排序、写正式结果；**任何已处理失败都会写完整 `result.json` 并返回 exit 0**，失败原因写进 `status` / `status_code`。
+- 每次运行都写一个不超过 20 KB 的 `judge_packet.json`，只含分层、名次、计数、组和证据覆盖，供自动评分器读取；`result.json` 仍是完整审计记录。
+- `result.json` 在 12 条候选时约 166 KB，**不要整份粘进回复**（单次响应预算 16384 tokens）。复核读 `judge_packet.json` 或 `screening_report.md`；需要逐条引文时再按 candidate_id 从 `result.json` 取对应片段。
+- 标准输出最后一行是 `{"event":"run_summary",...}` 单行 JSON；`selfcheck.py` 的整个 stdout 就是 JSON。日志可以丢弃，JSON 不会丢。
+- `selfcheck.py` 报告 `problems` 时按提示修；它只做交付门，不负责生成结果，`result.json` 在它运行前已经落盘。
 
 ## 执行步骤（编号即顺序）
 
@@ -60,8 +66,10 @@ python3 scripts/selfcheck.py --result /app/output/result.json --case /input/case
 **2. 跑确定性管线。** `run_all.py` 内部顺序：解析 → 去重分组 → 逐条判定 → 打分排序 → 组装契约。输出：
 
 - `result.json`：契约字段 + `candidates[]`（逐条判断）+ `evidence[]`（逐条引文锚点）+ `uncertainty[]` + `change_log[]`
+- `judge_packet.json`：评分器视图（≤20 KB），含 `status`、三层 id 清单、完整 `ranked`、`k`、组、证据覆盖、自检结果
 - `screening_report.md`：人读版，含计数、top-k、待复核、排除理由、版本组
 - `/app/work/judgments.json`：中间判定，便于复核或二次处理
+- `/app/work/selfcheck.json`：本次自检的 `problems` / `warnings` 快照
 
 **3. 语义复核（可选，预算允许时做一次）。** 规则引擎只读标题与摘要，`pending` 里可能有关键文献。读 `result.json` 的 `main_result.tiers.pending`，只对**待定项**做一次语义判断，把结论写到 `/app/work/agent_overrides.json`：
 
@@ -143,12 +151,13 @@ score = 100 × (0.50·criteria + 0.20·topic + 0.10·evidence + 0.10·metadata +
 | 大量缺摘要 | `status_code=metadata_poor`，缺摘要记录默认 `pending`，置信度封顶 0.55 |
 | 标注互相冲突 | 该项 `pending`（R6），`review_question` 写明冲突双方 |
 | 契约字段不认识 | 映射到 `main_result`，在 `contract.field_status` 记 `unmapped_fallback`，`status_code=complete_with_unmapped_fields` |
-| 输入读不了 | `status=unable`、`status_code=input_unreadable`，保留错误原因，不编造结果 |
-| 脚本无法运行 | 走下面的零脚本兜底，`status=partial` 并在 `status_reason` 写明「未运行确定性脚本」 |
+| 输入读不了 | `status=unable`、`status_code=input_unreadable`，保留错误原因，不编造结果；`run_all.py` 仍写完整结果并 exit 0 |
+| 管线异常 | `status=unable`、`status_code=pipeline_error`，顶层字段齐全，`change_log` 保留异常类型；`run_all.py` exit 0 |
+| 脚本无法启动（无 Python） | **仍必须写 `/app/output/result.json`**（见下节），`status=partial`、`status_code=manual_mode`；不得只交文字说明或空目录 |
 
-## 零脚本兜底（环境没有 Python 时）
+## 无 Python 时的最低产出（不是跳过结果）
 
-仍然要写 `/app/output/result.json`，最小结构：
+环境没有 Python 时，也必须手工写 `/app/output/result.json`，最小结构：
 
 ```json
 {
@@ -187,10 +196,12 @@ score = 100 × (0.50·criteria + 0.20·topic + 0.10·evidence + 0.10·metadata +
 
 ```bash
 python3 scripts/selfcheck.py --result /app/output/result.json --case /input/case.json   # 交付门，必须 exit 0
-python3 scripts/selftest.py                                                            # 四个基础 fixture 各跑两遍，另跑全同分 case 与 tie-pressure 五级键
+python3 scripts/selftest.py                                                            # 5 个基础 fixture + 全同分 + 基线同分，各跑两遍
+python3 scripts/replay_platform.py                                                     # 干净目录重放平台入口，5 个 fixture
+python3 scripts/compare.py                                                             # Skill / 标题基线 / 基础 Agent 三方对照
 ```
 
-`selfcheck.py` 检查：契约字段齐全、候选覆盖一一对应、每条判断有条款/条件/锚点/置信度、待定有复核问题、排除有理由、版本组只有一个首选、排序覆盖且单调、`k` 符合公式、引文能在原文回查、无绝对路径、有确定性摘要。`selftest.py` 还对 case-02 的 12 条 `expected.json` 做 tiers/groups 标签检查，对 `case-05-all-tied` 做全同分实际排序检查，并在 `examples/tie-pressure/rows.json` 上验证 `score → year → evidence role → confidence → candidate_id` 五个平局键。
+`selfcheck.py` 检查：契约字段齐全、候选覆盖一一对应、每条判断有条款/条件/锚点/置信度、待定有复核问题、排除有理由、版本组只有一个首选、排序覆盖且单调、`k` 符合公式、引文能在原文回查、无绝对路径、有确定性摘要。`selftest.py` 还对 case-02 的 12 条 `expected.json` 做 tiers/groups 标签检查，对 `case-05-all-tied` 与 `case-06-tie-ladder` 做实际排序检查，对 `case-07-baseline-tied` 做基线/基础 Agent 的同分裁决检查，并在 `examples/tie-pressure/rows.json` 上验证 `score → year → evidence role → confidence → candidate_id` 五个平局键。每个 fixture 还检查 `judge_packet.json` 存在、字段齐全且小于 20 KB。
 
 ## 已知限制
 

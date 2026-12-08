@@ -1,0 +1,43 @@
+{
+  "case_id": "EXAMPLE-BASELINE-TIE-07",
+  "note": "EXAMPLE fixture for the title-only baseline. Four titles tie on query overlap; year and candidate_id must decide the order. One unrelated record has zero overlap.",
+  "research_question": "Does time-restricted eating lower HbA1c in adults with type 2 diabetes?",
+  "criteria": {"inclusion": [], "exclusion": []},
+  "candidates": [
+    {
+      "candidate_id": "b003",
+      "title": "Time-restricted eating and HbA1c in adults with type 2 diabetes",
+      "abstract": "A randomised trial of a 10-hour eating window in adults with type 2 diabetes.",
+      "year": 2022,
+      "publication_type": "journal_article"
+    },
+    {
+      "candidate_id": "b001",
+      "title": "Time-restricted eating and HbA1c in adults with type 2 diabetes",
+      "abstract": "A randomised trial of a 10-hour eating window in adults with type 2 diabetes.",
+      "year": 2022,
+      "publication_type": "journal_article"
+    },
+    {
+      "candidate_id": "b005",
+      "title": "Deep-sea aquaculture of oysters in coastal cages",
+      "abstract": "Growth and mortality of oysters in three coastal farms.",
+      "year": 2024,
+      "publication_type": "journal_article"
+    },
+    {
+      "candidate_id": "b004",
+      "title": "Time-restricted eating and HbA1c in adults with type 2 diabetes",
+      "abstract": "A randomised trial of a 10-hour eating window in adults with type 2 diabetes.",
+      "year": 2022,
+      "publication_type": "journal_article"
+    },
+    {
+      "candidate_id": "b002",
+      "title": "Time-restricted eating and HbA1c in adults with type 2 diabetes",
+      "abstract": "A randomised trial of a 10-hour eating window in adults with type 2 diabetes.",
+      "year": 2024,
+      "publication_type": "journal_article"
+    }
+  ]
+}

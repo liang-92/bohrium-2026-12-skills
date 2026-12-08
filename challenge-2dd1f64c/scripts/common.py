@@ -15,9 +15,13 @@ import unicodedata
 # ---------------------------------------------------------------------------
 
 
+def _reject_nonstandard_json(value):
+    raise ValueError("non-standard JSON constant: %s" % value)
+
+
 def read_json(path):
     with open(path, "r", encoding="utf-8-sig") as fh:
-        return json.load(fh)
+        return json.load(fh, parse_constant=_reject_nonstandard_json)
 
 
 def read_text(path):
@@ -26,12 +30,18 @@ def read_text(path):
 
 
 def write_json(path, obj):
+    """Write strict JSON (no NaN/Infinity) that any judge can parse."""
     directory = os.path.dirname(os.path.abspath(path))
     if directory:
         os.makedirs(directory, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(obj, fh, ensure_ascii=False, indent=2, sort_keys=False)
+        json.dump(obj, fh, ensure_ascii=False, indent=2, sort_keys=False, allow_nan=False)
         fh.write("\n")
+
+
+def dumps_line(obj):
+    """Single-line UTF-8 JSON for stdout hand-off to a harness or judge."""
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
 def write_text(path, text):
@@ -43,7 +53,7 @@ def write_text(path, text):
 
 
 def stable_dumps(obj):
-    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
 def digest(obj):

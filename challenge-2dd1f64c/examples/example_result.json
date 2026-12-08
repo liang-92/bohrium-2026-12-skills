@@ -1,7 +1,6 @@
 {
-  "example_notice": "EXAMPLE output for examples/case-01-clean. Synthetic data; not a formal case result and not an answer key.",
   "schema": "literature-screening/result",
-  "schema_version": "1.0.0",
+  "schema_version": "1.0.1",
   "case_id": "EXAMPLE-CLEAN-01",
   "status": "success",
   "status_code": "complete",
@@ -141,21 +140,7 @@
         "species_terms": [
           "human"
         ],
-        "type_terms": [],
-        "_terms": [
-          {
-            "term": "adult",
-            "weight": 1.2231
-          },
-          {
-            "term": "diabet",
-            "weight": 1.2231
-          },
-          {
-            "term": "type",
-            "weight": 1.2231
-          }
-        ]
+        "type_terms": []
       },
       {
         "criterion_id": "I2",
@@ -172,25 +157,7 @@
           "cohort"
         ],
         "species_terms": [],
-        "type_terms": [],
-        "_terms": [
-          {
-            "term": "cohort",
-            "weight": 2.204
-          },
-          {
-            "term": "prospective",
-            "weight": 2.204
-          },
-          {
-            "term": "controll",
-            "weight": 1.9163
-          },
-          {
-            "term": "trial",
-            "weight": 1.6931
-          }
-        ]
+        "type_terms": []
       },
       {
         "criterion_id": "I3",
@@ -207,21 +174,7 @@
         "sample_threshold": null,
         "design_terms": [],
         "species_terms": [],
-        "type_terms": [],
-        "_terms": [
-          {
-            "term": "2018",
-            "weight": 2.0
-          },
-          {
-            "term": "2025",
-            "weight": 2.0
-          },
-          {
-            "term": "publish",
-            "weight": 2.0
-          }
-        ]
+        "type_terms": []
       },
       {
         "criterion_id": "I4",
@@ -233,29 +186,7 @@
         "sample_threshold": null,
         "design_terms": [],
         "species_terms": [],
-        "type_terms": [],
-        "_terms": [
-          {
-            "term": "fast",
-            "weight": 1.9163
-          },
-          {
-            "term": "glucose",
-            "weight": 1.9163
-          },
-          {
-            "term": "outcome",
-            "weight": 1.5656
-          },
-          {
-            "term": "report",
-            "weight": 1.3224
-          },
-          {
-            "term": "hba1c",
-            "weight": 1.2231
-          }
-        ]
+        "type_terms": []
       },
       {
         "criterion_id": "E1",
@@ -275,25 +206,7 @@
           "animal",
           "cell"
         ],
-        "type_terms": [],
-        "_terms": [
-          {
-            "term": "animal",
-            "weight": 2.0
-          },
-          {
-            "term": "exclude",
-            "weight": 2.0
-          },
-          {
-            "term": "experiment",
-            "weight": 2.0
-          },
-          {
-            "term": "vitro",
-            "weight": 2.0
-          }
-        ]
+        "type_terms": []
       },
       {
         "criterion_id": "E2",
@@ -311,12 +224,6 @@
           "review",
           "editorial",
           "conference_abstract"
-        ],
-        "_terms": [
-          {
-            "term": "review",
-            "weight": 1.5656
-          }
         ]
       }
     ],
@@ -2651,5 +2558,6 @@
         ]
       }
     }
-  }
+  },
+  "example_notice": "EXAMPLE output for examples/case-01-clean. Synthetic data; not a formal case result and not an answer key."
 }

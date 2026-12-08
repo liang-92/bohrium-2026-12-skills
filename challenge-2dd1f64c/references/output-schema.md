@@ -7,7 +7,7 @@
 | 字段 | 类型 | 必需 | 说明 |
 |---|---|---|---|
 | `schema` | string | 是 | 固定 `literature-screening/result` |
-| `schema_version` | string | 是 | 本包为 `1.0.0` |
+| `schema_version` | string | 是 | 本包为 `1.0.1` |
 | `case_id` | string | 是 | 原样保留输入标识 |
 | `status` | string | 是 | 契约枚举内：`success` / `partial` / `unable`（按 case 的 `status_enum` 适配） |
 | `status_code` | string | 是 | 内部状态：`complete`、`complete_with_notes`、`empty_input`、`missing_criteria`、`metadata_poor`、`partial_parse`、`input_unreadable` 等 |
@@ -21,6 +21,25 @@
 | `determinism` | object | 是 | `digest`：case_id + k + (id, tier, score) 的 sha256 |
 | `output_contract` | object/null | 是 | 原样回显 case 的契约 |
 | `contract` | object | 是 | `required_fields`、`status_enum`、`field_status`、`unmapped_fields` |
+
+## judge_packet.json
+
+`result.json` 是完整审计记录；`judge_packet.json` 是给自动评分器的小视图，目标 ≤20 KB，不含摘要正文与引文原文。字段：
+
+| 字段 | 说明 |
+|---|---|
+| `schema` / `schema_version` | 固定 `literature-screening/judge-packet` / `1.0.1` |
+| `case_id` / `status` / `status_code` | 与 `result.json` 一致 |
+| `counts` | 候选总数、三层计数、抑制数、缺摘要数、k、beyond_k |
+| `tiers` | `keep` / `pending` / `exclude` 的 candidate_id 清单 |
+| `ranked` | 完整阅读顺序：`rank`、`candidate_id`、`score`、`tier` |
+| `k` / `k_ids` | 截止位与截止名单 |
+| `groups` | 组 id、kind、preferred、成员 id |
+| `evidence` | 证据条数与有引文的候选数 |
+| `uncertainty` | 待复核条数 |
+| `determinism.digest` | 与 `result.json.determinism.digest` 相同 |
+| `selfcheck` | `ok`、`problems`、`warnings` |
+| `files` | `result.json` 与 `screening_report.md` 的相对文件名 |
 
 ## main_result
 

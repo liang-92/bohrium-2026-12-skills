@@ -853,13 +853,23 @@ def _string_candidates(case):
     return out
 
 
-def load_case(input_dir):
-    case_path = os.path.join(input_dir, "case.json")
-    if not os.path.exists(case_path):
-        alt = [p for p in sorted(os.listdir(input_dir)) if p.lower().endswith(".json")]
-        if not alt:
-            raise FileNotFoundError("case.json not found under %s" % input_dir)
-        case_path = os.path.join(input_dir, alt[0])
+def load_case(input_path):
+    """Load a case from either an input directory or a direct case.json path.
+
+    The platform contract names /input/case.json, while the README passes
+    /input; both must work so a harness cannot fail on a path-shape mismatch.
+    """
+    if os.path.isfile(input_path):
+        case_path = input_path
+        input_dir = os.path.dirname(os.path.abspath(input_path)) or "."
+    else:
+        input_dir = input_path
+        case_path = os.path.join(input_dir, "case.json")
+        if not os.path.exists(case_path):
+            alt = [p for p in sorted(os.listdir(input_dir)) if p.lower().endswith(".json")]
+            if not alt:
+                raise FileNotFoundError("case.json not found under %s" % input_dir)
+            case_path = os.path.join(input_dir, alt[0])
     case = read_json(case_path)
     if not isinstance(case, dict):
         case = {"case": case}

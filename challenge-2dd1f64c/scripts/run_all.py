@@ -6,19 +6,24 @@ Usage:
 
 Every path is optional; the defaults match the platform runtime contract. The
 runner writes a skeleton result before doing any work, so a timeout still leaves
-an honest partial file instead of nothing.
+an honest partial file instead of nothing. Handled failures (unreadable input,
+pipeline exception) still write a complete, parseable result and return exit
+code 0; the failure is recorded in ``status`` / ``status_code`` so a shell
+wrapper never loses the file or stops the harness.
 """
 
 import argparse
 import os
 import sys
 
+sys.dont_write_bytecode = True
+
 import compose
 import dedupe
 import judgment
 import parse_case
 import rank
-from common import read_json, write_json, write_text
+from common import digest, dumps_line, read_json, write_json, write_text
 from facets import criterion_terms, idf_table, topic_terms
 
 
@@ -29,18 +34,113 @@ def _resolve(args):
     return input_dir, work_dir, out_dir
 
 
+def _scrub(text, input_dir):
+    """Remove the input path from a failure reason before it reaches a reviewer."""
+    if not text:
+        return text
+    for variant in (input_dir, os.path.abspath(input_dir)):
+        if variant:
+            text = text.replace(variant, "<input>")
+    return text
+
+
 def _skeleton(case_id):
     return {
+        "schema": "literature-screening/result",
+        "schema_version": compose.VERSION,
         "case_id": case_id,
         "status": "partial",
-        "status_code": "running",
+        "status_code": "runner_incomplete",
         "status_reason": "runner started; full result not written yet",
-        "main_result": {},
+        "main_result": {"counts": {}, "ranked": [], "tiers": {"keep": [], "pending": [], "exclude": []}, "k": 0, "k_ids": [], "beyond_k": 0, "groups": []},
         "candidates": [],
         "evidence": [],
-        "uncertainty": [],
-        "change_log": [],
+        "uncertainty": [{
+            "candidate_id": None,
+            "type": "partial_run",
+            "reason": "the runner did not finish; this file is a skeleton",
+            "question": "Did the process time out or stop before writing the full result?",
+            "action": "rerun scripts/run_all.py; do not treat this skeleton as a screening result",
+        }],
+        "change_log": [{"step": 0, "action": "start runner", "detail": "skeleton written before parsing"}],
+        "input": {"case_keys": [], "task_md_present": False, "candidate_lists": [], "declared_issues": [], "unrecognised": []},
+        "determinism": {"digest": digest({"case_id": case_id, "status_code": "runner_incomplete"}), "method": "sha256 over case_id and skeleton status"},
+        "output_contract": None,
+        "contract": {"required_fields": [], "status_enum": [], "field_status": [], "unmapped_fields": [], "raw": None},
     }
+
+
+def _failure_result(case_id, status_code, reason, detail, input_dir):
+    """Complete fallback record for a handled failure.
+
+    It keeps the same top-level fields as a full result, so a judge that only
+    reads ``result.json`` still sees a parseable object with an honest status.
+    """
+    return {
+        "schema": "literature-screening/result",
+        "schema_version": compose.VERSION,
+        "case_id": case_id,
+        "status": "unable",
+        "status_code": status_code,
+        "status_reason": reason,
+        "main_result": {
+            "counts": {}, "ranked": [], "k": 0, "k_ids": [], "beyond_k": 0,
+            "tiers": {"keep": [], "pending": [], "exclude": []}, "groups": [],
+        },
+        "candidates": [],
+        "evidence": [],
+        "uncertainty": [{
+            "candidate_id": None,
+            "type": status_code,
+            "reason": reason,
+            "question": "Which input or pipeline condition produced this status?",
+            "action": "inspect the change_log and rerun; no judgments are claimed",
+        }],
+        "change_log": [{"step": 1, "action": "read input" if status_code == "input_unreadable" else "run pipeline", "detail": detail}],
+        "input": {
+            "case_keys": [],
+            "task_md_present": False,
+            "candidate_lists": [],
+            "declared_issues": [],
+            "unrecognised": [reason],
+        },
+        "determinism": {
+            "digest": digest({"case_id": case_id, "status_code": status_code, "reason": reason}),
+            "method": "sha256 over case_id, status_code and reason",
+        },
+        "output_contract": None,
+        "contract": {"required_fields": [], "status_enum": [], "field_status": [], "unmapped_fields": [], "raw": None},
+    }
+
+
+def _summary_line(case_id, status, code, metrics, out_dir):
+    return dumps_line({
+        "event": "run_summary",
+        "case_id": case_id,
+        "status": status,
+        "status_code": code,
+        "counts": {
+            "candidates": metrics.get("candidates_total"),
+            "keep": metrics.get("keep_counted"),
+            "pending": metrics.get("pending"),
+            "exclude": metrics.get("excluded"),
+            "k": metrics.get("k"),
+        },
+        "result": os.path.join(out_dir, "result.json"),
+        "judge_packet": os.path.join(out_dir, "judge_packet.json"),
+    })
+
+
+def _write_packet(out_dir, work_dir, result, problems, warnings):
+    packet = compose.judge_packet(result, problems, warnings)
+    write_json(os.path.join(out_dir, "judge_packet.json"), packet)
+    write_json(os.path.join(work_dir, "selfcheck.json"), {
+        "case_id": result.get("case_id"),
+        "ok": not problems,
+        "problems": problems,
+        "warnings": warnings,
+    })
+    return packet
 
 
 def run(input_dir, work_dir, out_dir, overrides_path=None):
@@ -52,71 +152,86 @@ def run(input_dir, work_dir, out_dir, overrides_path=None):
     try:
         case = parse_case.load_case(input_dir)
     except Exception as exc:  # noqa: BLE001 - the reason must reach the reviewer
-        write_json(result_path, {
-            "case_id": os.path.basename(os.path.normpath(input_dir)),
-            "status": "unable",
-            "status_code": "input_unreadable",
-            "status_reason": "case.json could not be read: %s" % exc,
-            "main_result": {}, "candidates": [], "evidence": [], "uncertainty": [],
-            "change_log": [{"step": 1, "action": "read input", "detail": "failed: %s" % exc}],
-        })
+        case_id = os.path.basename(os.path.normpath(input_dir)) or "unknown"
+        reason = _scrub("case.json could not be read: %s: %s" % (type(exc).__name__, exc), input_dir)
+        result = _failure_result(case_id, "input_unreadable", reason, reason, input_dir)
+        write_json(result_path, result)
+        _write_packet(out_dir, work_dir, result, [reason], [])
         print("[run_all] input unreadable: %s" % exc)
-        return 2
+        print(_summary_line(case_id, "unable", "input_unreadable", {}, out_dir))
+        return 0
 
     write_json(result_path, _skeleton(case["case_id"]))
 
-    candidates = case["candidates"]
-    criteria = case["criteria"]
-    idf = idf_table(candidates) if candidates else {}
-    case["_research_terms"] = topic_terms(case.get("research_question", ""), idf) if idf else []
-    for criterion in criteria:
-        criterion["_terms"] = criterion_terms(criterion, idf) if idf else []
+    try:
+        candidates = case["candidates"]
+        criteria = case["criteria"]
+        idf = idf_table(candidates) if candidates else {}
+        case["_research_terms"] = topic_terms(case.get("research_question", ""), idf) if idf else []
+        for criterion in criteria:
+            criterion["_terms"] = criterion_terms(criterion, idf) if idf else []
 
-    groups, group_map = ([], {})
-    if candidates:
-        groups, group_map = dedupe.group_candidates(candidates)
+        groups, group_map = ([], {})
+        if candidates:
+            groups, group_map = dedupe.group_candidates(candidates)
 
-    judgments = []
-    for candidate in candidates:
-        row = judgment.judge_candidate(case, candidate, idf, case.get("annotations"))
-        info = group_map.get(candidate["candidate_id"]) or {}
-        row["group_counted"] = info.get("counted", True)
-        judgments.append(row)
+        judgments = []
+        for candidate in candidates:
+            row = judgment.judge_candidate(case, candidate, idf, case.get("annotations"))
+            info = group_map.get(candidate["candidate_id"]) or {}
+            row["group_counted"] = info.get("counted", True)
+            judgments.append(row)
 
-    notes = []
-    if overrides_path and os.path.exists(overrides_path):
-        problems = judgment.apply_overrides(judgments, read_json(overrides_path), candidates)
-        if problems:
-            notes.append("model overrides rejected: %s" % "; ".join(problems[:5]))
-    elif overrides_path:
-        notes.append("override file not found: %s" % os.path.basename(overrides_path))
+        notes = []
+        if overrides_path and os.path.exists(overrides_path):
+            problems = judgment.apply_overrides(judgments, read_json(overrides_path), candidates)
+            if problems:
+                notes.append("model overrides rejected: %s" % "; ".join(problems[:5]))
+        elif overrides_path:
+            notes.append("override file not found: %s" % os.path.basename(overrides_path))
 
-    if candidates:
-        ranked = rank.rank(judgments, candidates, case)
-    else:
-        ranked = {"ranked": [], "excluded": [], "k": 0, "k_ids": [], "beyond_k": 0, "max_year": 0}
+        if candidates:
+            ranked = rank.rank(judgments, candidates, case)
+        else:
+            ranked = {"ranked": [], "excluded": [], "k": 0, "k_ids": [], "beyond_k": 0, "max_year": 0}
 
-    status, code, reason = _status(case, judgments, ranked, notes)
-    result, metrics = compose.build(case, judgments, groups, ranked, status, code, reason, notes)
-    unmapped = (result.get("contract") or {}).get("unmapped_fields") or []
-    if unmapped and result.get("status_code") == "complete":
-        result["status_code"] = "complete_with_unmapped_fields"
-        result["status_reason"] = "contract fields without a dedicated builder: %s" % ", ".join(unmapped)
+        status, code, reason = _status(case, judgments, ranked, notes)
+        result, metrics = compose.build(case, judgments, groups, ranked, status, code, reason, notes)
+        unmapped = (result.get("contract") or {}).get("unmapped_fields") or []
+        if unmapped and result.get("status_code") == "complete":
+            result["status_code"] = "complete_with_unmapped_fields"
+            result["status_reason"] = "contract fields without a dedicated builder: %s" % ", ".join(unmapped)
 
-    write_json(result_path, result)
-    write_text(report_path, _report(result))
-    write_json(os.path.join(work_dir, "judgments.json"), {
-        "case_id": case["case_id"],
-        "judgments": judgments,
-        "groups": groups,
-        "rank": ranked,
-    })
+        write_json(result_path, result)
+        write_text(report_path, _report(result))
+        write_json(os.path.join(work_dir, "judgments.json"), {
+            "case_id": case["case_id"],
+            "judgments": judgments,
+            "groups": groups,
+            "rank": ranked,
+        })
 
-    print("[run_all] case=%s status=%s/%s candidates=%d keep=%d pending=%d exclude=%d k=%d"
-          % (case["case_id"], status, code, metrics["candidates_total"], metrics["keep_counted"],
-             metrics["pending"], metrics["excluded"], metrics["k"]))
-    print("[run_all] wrote %s" % result_path)
-    return 0
+        try:
+            problems, warnings = selfcheck.check(result, case)
+        except Exception as exc:  # noqa: BLE001 - selfcheck must not hide the result
+            problems, warnings = ["selfcheck crashed: %s: %s" % (type(exc).__name__, exc)], []
+        _write_packet(out_dir, work_dir, result, problems, warnings)
+
+        print("[run_all] case=%s status=%s/%s candidates=%d keep=%d pending=%d exclude=%d k=%d"
+              % (case["case_id"], status, code, metrics["candidates_total"], metrics["keep_counted"],
+                 metrics["pending"], metrics["excluded"], metrics["k"]))
+        print("[run_all] wrote %s" % result_path)
+        print(_summary_line(case["case_id"], status, code, metrics, out_dir))
+        return 0
+    except Exception as exc:  # noqa: BLE001 - leave an honest, parseable result
+        case_id = case.get("case_id")
+        reason = _scrub("pipeline stopped: %s: %s" % (type(exc).__name__, exc), input_dir)
+        result = _failure_result(case_id, "pipeline_error", reason, reason, input_dir)
+        write_json(result_path, result)
+        _write_packet(out_dir, work_dir, result, [reason], [])
+        print("[run_all] pipeline error: %s" % exc)
+        print(_summary_line(case_id, "unable", "pipeline_error", {}, out_dir))
+        return 0
 
 
 def _status(case, judgments, ranked, notes):
@@ -204,7 +319,22 @@ def main(argv=None):
     parser.add_argument("--overrides", default=None, help="optional model-review decisions")
     args = parser.parse_args(argv)
     input_dir, work_dir, out_dir = _resolve(args)
-    return run(input_dir, work_dir, out_dir, args.overrides)
+    try:
+        return run(input_dir, work_dir, out_dir, args.overrides)
+    except Exception as exc:  # noqa: BLE001 - last-resort guard must still exit 0
+        case_id = os.path.basename(os.path.normpath(input_dir)) or "unknown"
+        reason = _scrub("runner guard: %s: %s" % (type(exc).__name__, exc), input_dir)
+        result = _failure_result(case_id, "runner_error", reason, reason, input_dir)
+        try:
+            os.makedirs(out_dir, exist_ok=True)
+            write_json(os.path.join(out_dir, "result.json"), result)
+            write_json(os.path.join(out_dir, "judge_packet.json"),
+                       compose.judge_packet(result, [reason], []))
+        except Exception:  # noqa: BLE001 - if the output mount is gone, nothing can be written
+            pass
+        print("[run_all] runner error: %s" % exc)
+        print(_summary_line(case_id, "unable", "runner_error", {}, out_dir))
+        return 0
 
 
 if __name__ == "__main__":

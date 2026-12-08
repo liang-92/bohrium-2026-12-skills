@@ -1,0 +1,13 @@
+{
+  "case_id": "EXAMPLE-TIE-LADDER-06",
+  "tiers": {
+    "x004": "keep",
+    "x001": "keep",
+    "x002": "keep",
+    "x005": "keep",
+    "x003": "keep"
+  },
+  "ranked": ["x004", "x001", "x002", "x005", "x003"],
+  "ranked_first": "x004",
+  "why": "All five records tie on score; year 2024 puts x004 first, journal_article precedes review, and candidate_id breaks the remaining tie."
+}

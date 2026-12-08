@@ -1,0 +1,13 @@
+{
+  "case_id": "EXAMPLE-BASELINE-TIE-07",
+  "tiers": {
+    "b002": "keep",
+    "b001": "keep",
+    "b003": "keep",
+    "b004": "keep",
+    "b005": "exclude"
+  },
+  "ranked": ["b002", "b001", "b003", "b004", "b005"],
+  "ranked_first": "b002",
+  "why": "All four relevant titles have identical overlap; year 2024 puts b002 first, then candidate_id orders b001/b003/b004. b005 has zero overlap and is excluded."
+}

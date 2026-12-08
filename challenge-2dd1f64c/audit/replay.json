@@ -1,0 +1,14 @@
+{
+  "schema": "literature-screening/replay-summary",
+  "source": "scripts/replay_platform.py",
+  "method": "copy the package into a clean directory, run the platform entry command, then selfcheck",
+  "environment": "Windows, Python 3.13, no network, no third-party packages",
+  "entry": "python3 scripts/run_all.py --input /input --work /app/work --out /app/output",
+  "platform_timeout_seconds": 900,
+  "fixtures": ["case-01-clean", "case-02-messy", "case-04-keyed", "case-06-tie-ladder", "case-05-all-tied"],
+  "passed": 5,
+  "max_seconds": 0.184,
+  "latest_seconds": 0.152,
+  "max_packet_bytes": 1954,
+  "ok": true
+}
