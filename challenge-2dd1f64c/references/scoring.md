@@ -5,10 +5,16 @@
 ## 公式
 
 ```
-score = 100 × (0.50·criteria + 0.20·topic + 0.10·evidence + 0.10·metadata + 0.10·recency)
+score = 100 × (0.20·criteria + 0.20·topic + 0.20·evidence + 0.20·metadata + 0.20·recency)
         × (0.85 + 0.15·confidence)
         − penalty
 ```
+
+## 权重口径
+
+五个分量统一取 0.20，是**事先固定的等权口径**，不是从夹具标签反向拟合出来的。题面没有给分量权重，也没有独立标定集；本包不声称做过权重标定，也不把 `examples/` 的 expected 标签当作训练集。等权的理由是五个分量都是 0–1 的相关性证据维度，平均后不会把任何未声明的偏好写进分数，评审可以直接从 `candidates[].score_components` 按五项均值复算。
+
+一致性检查只用 `examples/` 的 expected 做回归门：tier 与完整 `ranked` 是否逐项一致；这是交付验收，不参与权重选择。由于没有独立标注集，本包不报告“权重拟合优度”或“标定准确率”。
 
 | 分量 | 取值 | 计算 |
 |---|---|---|
@@ -60,27 +66,27 @@ k = min(k, 进入阅读顺序的条数)
 | 分量 | 值 | 说明 |
 |---|---|---|
 | criteria | 1.00 | I1 人群、I2 设计、I3 年份、I4 结局全部 met |
-| topic | 0.83 | 研究问题词项覆盖 |
+| topic | 1.00 | 研究问题词项覆盖 |
 | evidence | 0.85 | 多条引文可回查，无元数据缺口 |
 | metadata | 1.00 | 六项齐全 |
 | recency | 1.00 | 2021 在 2018–2025 窗口内 |
 | confidence | 0.79 | 全部 met +0.18，引文 +0.06，标注一致 +0.05 |
 
 ```
-100 × (0.5×1.00 + 0.2×0.83 + 0.1×0.85 + 0.1×1.00 + 0.1×1.00) × (0.85 + 0.15×0.79)
-= 100 × 0.951 × 0.9685
-= 92.10
+100 × (0.20×1.00 + 0.20×1.00 + 0.20×0.85 + 0.20×1.00 + 0.20×1.00) × (0.85 + 0.15×0.79)
+= 100 × 0.970 × 0.9685
+= 93.94
 ```
 
 ### c003：前瞻队列，但两位评审一 keep 一 exclude
 
-- criteria 0.83、topic 0.53、evidence 0.85、metadata 1.00、recency 1.00、confidence 0.45、penalty 2（待定）
-- 分数 71.95，`tier=pending`，`rule=R6`，`review_question` 要求解决标注冲突。
+- criteria 0.83、topic 0.64、evidence 0.85、metadata 1.00、recency 1.00、confidence 0.45、penalty 2（待定）
+- 分数 77.27，`tier=pending`，`rule=R6`，`review_question` 要求解决标注冲突。
 
 ### c008：只有标题、没有摘要
 
-- criteria 0.27（多数条款 unknown）、topic 0.51、evidence 0.50、metadata 0.83、recency 1.00、confidence 0.42、penalty 2
-- 分数 40.91，`tier=pending`，`rule=R3`；不因“看不见”而排除。
+- criteria 0.27（多数条款 unknown）、topic 0.61、evidence 0.50、metadata 0.83、recency 1.00、confidence 0.42、penalty 2
+- 分数 56.61，`tier=pending`，`rule=R3`；不因“看不见”而排除。
 
 ### c007：试验方案（protocol）
 

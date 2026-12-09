@@ -21,6 +21,8 @@ from common import contains_abs_path, quote_in
 ALLOWED_TIERS = ("keep", "pending", "exclude")
 ALLOWED_CONDITIONS = ("met", "not_met", "unknown")
 ALLOWED_RULES = ("R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "M1")
+CORE_JUDGE_FIELDS = ("case_id", "status", "main_result", "evidence", "uncertainty")
+ALIASES = (("main_result", "result"), ("uncertainty", "uncertainties"))
 
 
 def _reject_nonstandard_json(value):
@@ -60,6 +62,14 @@ def check(result, case=None):
     for field in ("case_id", "status", "main_result", "evidence", "uncertainty", "change_log"):
         if field not in result:
             problems.append("missing top-level field: %s" % field)
+    for field in CORE_JUDGE_FIELDS:
+        if field not in result:
+            problems.append("missing judge core field: %s" % field)
+    for canonical, alias in ALIASES:
+        if alias not in result:
+            problems.append("missing English alias: %s" % alias)
+        elif result.get(alias) != result.get(canonical):
+            problems.append("English alias %s does not equal %s" % (alias, canonical))
 
     rows = result.get("candidates")
     if not isinstance(rows, list):
@@ -233,6 +243,12 @@ def main(argv=None):
         "candidates": len(result.get("candidates") or []),
         "problems": problems,
         "warnings": warnings,
+        "top_level_fields": sorted(result.keys()),
+        "core_fields_present": all(field in result for field in CORE_JUDGE_FIELDS),
+        "aliases": {
+            "%s=%s" % (canonical, alias): (alias in result and result.get(alias) == result.get(canonical))
+            for canonical, alias in ALIASES
+        },
         "ok": not problems,
     }, ensure_ascii=False, indent=2))
     return 0 if not problems else 1

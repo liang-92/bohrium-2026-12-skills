@@ -7,48 +7,44 @@
   "status_reason": "all candidates judged against every recognised criterion",
   "main_result": {
     "research_question": "Does time-restricted eating improve glycaemic control in adults with type 2 diabetes?",
-    "summary": "Screened 9 candidate records against 6 criteria: 2 keep (1 counted after version merge), 2 pending, 5 excluded; 1 version/duplicate records suppressed. Top of the reading list: c001(95.4).",
+    "summary": "Screened 9 candidate records against 6 criteria: 2 keep (1 counted after version merge), 2 pending, 5 excluded; 1 version/duplicate records suppressed. Top of the reading list: c001(93.94).",
     "tiers": {
       "keep": [
         {
           "candidate_id": "c001",
-          "score": 95.4,
-          "rank": 1,
-          "counted": true
+          "score": 93.94,
+          "rank": 1
         },
         {
           "candidate_id": "c002",
           "score": null,
-          "rank": null,
-          "counted": false
+          "rank": null
         }
       ],
       "pending": [
         {
           "candidate_id": "c003",
-          "score": 73.97,
+          "score": 77.27,
           "rank": 2,
-          "counted": true,
           "review_question": "Two reviewers disagree on c003; which label holds and why?"
         },
         {
           "candidate_id": "c008",
-          "score": 42.74,
+          "score": 56.61,
           "rank": 3,
-          "counted": true,
           "review_question": "Retrieve the abstract or screen the full text: does c008 study the stated question?"
         }
       ],
       "exclude": [
         {
-          "candidate_id": "c007",
-          "rule": "R8",
-          "reason": "record type is protocol, not a completed research report"
-        },
-        {
           "candidate_id": "c006",
           "rule": "R1",
           "reason": "exclusion criterion E2 met: explicit constraint from record metadata"
+        },
+        {
+          "candidate_id": "c007",
+          "rule": "R8",
+          "reason": "record type is protocol, not a completed research report"
         },
         {
           "candidate_id": "c004",
@@ -56,14 +52,14 @@
           "reason": "inclusion constraint I2 not met ({'design': {'kind': 'design', 'wanted': ['rct', 'cohort'], 'found': 'cross_sectional'}})"
         },
         {
-          "candidate_id": "c009",
-          "rule": "R2",
-          "reason": "inclusion constraint I3 not met ({'year': {'kind': 'year', 'window': {'from': 2018, 'to': 2025}, 'year': 2015}})"
-        },
-        {
           "candidate_id": "c005",
           "rule": "R1",
           "reason": "exclusion criterion E1 met: explicit constraint from record metadata"
+        },
+        {
+          "candidate_id": "c009",
+          "rule": "R2",
+          "reason": "inclusion constraint I3 not met ({'year': {'kind': 'year', 'window': {'from': 2018, 'to': 2025}, 'year': 2015}})"
         }
       ]
     },
@@ -71,21 +67,21 @@
       {
         "rank": 1,
         "candidate_id": "c001",
-        "score": 95.4,
+        "score": 93.94,
         "tier": "keep",
         "title": "Time-restricted eating and glycaemic control in adults with type 2 diabetes: a randomised controlled trial"
       },
       {
         "rank": 2,
         "candidate_id": "c003",
-        "score": 73.97,
+        "score": 77.27,
         "tier": "pending",
         "title": "Time-restricted eating patterns and HbA1c in a prospective cohort of adults with type 2 diabetes"
       },
       {
         "rank": 3,
         "candidate_id": "c008",
-        "score": 42.74,
+        "score": 56.61,
         "tier": "pending",
         "title": "Time-restricted eating and glycaemic control: a pilot study"
       }
@@ -252,13 +248,13 @@
     },
     "scoring": {
       "weights": {
-        "criteria": 0.5,
+        "criteria": 0.2,
         "topic": 0.2,
-        "evidence": 0.1,
-        "metadata": 0.1,
-        "recency": 0.1
+        "evidence": 0.2,
+        "metadata": 0.2,
+        "recency": 0.2
       },
-      "formula": "100 * (0.50*criteria + 0.20*topic + 0.10*evidence + 0.10*metadata + 0.10*recency) * (0.85 + 0.15*confidence) - penalty",
+      "formula": "100 * (0.20*criteria + 0.20*topic + 0.20*evidence + 0.20*metadata + 0.20*recency) * (0.85 + 0.15*confidence) - penalty",
       "tie_break": "score desc, year desc, evidence role, confidence desc, candidate_id asc",
       "k_rule": "min(20, max(5, ceil(0.2 * candidates_total)))",
       "rounding": "two decimals"
@@ -275,7 +271,7 @@
       "publication_type": "journal_article",
       "tier": "keep",
       "relevance": "direct",
-      "score": 95.4,
+      "score": 93.94,
       "rank": 1,
       "rank_in_tier": 1,
       "rule": "R4",
@@ -301,7 +297,6 @@
             "type"
           ],
           "quote": "Time-restricted eating and glycaemic control in adults with type 2 diabetes: a randomised controlled trial",
-          "negated": false,
           "constraint": {
             "species": {
               "kind": "species",
@@ -326,7 +321,6 @@
             "trial"
           ],
           "quote": "Time-restricted eating and glycaemic control in adults with type 2 diabetes: a randomised controlled trial",
-          "negated": false,
           "constraint": {
             "design": {
               "kind": "design",
@@ -349,7 +343,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "year": {
               "kind": "year",
@@ -376,7 +369,6 @@
             "hba1c"
           ],
           "quote": "fasting glucose also decreased.",
-          "negated": false,
           "constraint": null,
           "note": "text coverage 0.64 with core term",
           "quote_verified": true
@@ -390,7 +382,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "species": {
               "kind": "species",
@@ -420,7 +411,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "type": {
               "kind": "type",
@@ -482,7 +472,7 @@
       "publication_type": "journal_article",
       "tier": "pending",
       "relevance": "indirect",
-      "score": 73.97,
+      "score": 77.27,
       "rank": 2,
       "rank_in_tier": 1,
       "rule": "R6",
@@ -509,7 +499,6 @@
             "type"
           ],
           "quote": "Time-restricted eating patterns and HbA1c in a prospective cohort of adults with type 2 diabetes",
-          "negated": false,
           "constraint": {
             "species": {
               "kind": "species",
@@ -534,7 +523,6 @@
             "prospective"
           ],
           "quote": "Time-restricted eating patterns and HbA1c in a prospective cohort of adults with type 2 diabetes",
-          "negated": false,
           "constraint": {
             "design": {
               "kind": "design",
@@ -557,7 +545,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "year": {
               "kind": "year",
@@ -583,7 +570,6 @@
             "hba1c"
           ],
           "quote": "participants reporting a daily eating window of 10 hours or less had a lower hba1c at follow-up than those reporting 14 hours or more (difference -0.3 percentage points;",
-          "negated": false,
           "constraint": null,
           "note": "partial text coverage 0.32",
           "quote_verified": true
@@ -597,7 +583,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "species": {
               "kind": "species",
@@ -627,7 +612,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "type": {
               "kind": "type",
@@ -683,7 +667,7 @@
       "publication_type": "journal_article",
       "tier": "pending",
       "relevance": "indirect",
-      "score": 42.74,
+      "score": 56.61,
       "rank": 3,
       "rank_in_tier": 2,
       "rule": "R3",
@@ -705,7 +689,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "species": {
               "kind": "species",
@@ -727,7 +710,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "design": {
               "kind": "design",
@@ -750,7 +732,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "year": {
               "kind": "year",
@@ -773,7 +754,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": null,
           "note": "no supporting sentence above threshold",
           "quote_verified": false
@@ -787,7 +767,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "species": {
               "kind": "species",
@@ -817,7 +796,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "type": {
               "kind": "type",
@@ -897,7 +875,6 @@
             "type"
           ],
           "quote": "Time-restricted eating and glycaemic control in adults with type 2 diabetes: a randomised controlled trial",
-          "negated": false,
           "constraint": {
             "species": {
               "kind": "species",
@@ -922,7 +899,6 @@
             "trial"
           ],
           "quote": "Time-restricted eating and glycaemic control in adults with type 2 diabetes: a randomised controlled trial",
-          "negated": false,
           "constraint": {
             "design": {
               "kind": "design",
@@ -945,7 +921,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "year": {
               "kind": "year",
@@ -972,7 +947,6 @@
             "hba1c"
           ],
           "quote": "fasting glucose also decreased.",
-          "negated": false,
           "constraint": null,
           "note": "text coverage 0.64 with core term",
           "quote_verified": true
@@ -986,7 +960,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "species": {
               "kind": "species",
@@ -1016,7 +989,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "type": {
               "kind": "type",
@@ -1055,205 +1027,15 @@
         "counted": false
       },
       "source_index": 1,
-      "counted": false
-    },
-    {
-      "candidate_id": "c007",
-      "title": "Protocol for a randomised trial of time-restricted eating in type 2 diabetes",
-      "year": 2024,
-      "venue": "Example Trial Protocols",
-      "first_author": "g",
-      "doi": "10.5555/ex.007",
-      "publication_type": "protocol",
-      "tier": "exclude",
-      "relevance": "irrelevant",
-      "score": 71.18,
-      "rank": null,
-      "rank_in_tier": null,
-      "rule": "R8",
-      "rule_text": "record is not a research report (editorial, erratum, retraction)",
-      "reason": "record type is protocol, not a completed research report",
-      "confidence": 0.64,
-      "confidence_basis": [
-        "verbatim quote verified for I1, I2, I4",
-        "unresolved criteria: I4"
-      ],
-      "review_question": "",
-      "criteria_hits": [
-        {
-          "criterion_id": "I1",
-          "polarity": "inclusion",
-          "kind": "species",
-          "condition": "met",
-          "basis": "constraint",
-          "coverage": 1.0,
-          "matched_terms": [
-            "adult",
-            "diabet",
-            "type"
-          ],
-          "quote": "this paper reports the protocol for a two-arm randomised controlled trial that will enrol 120 adults with type 2 diabetes.",
-          "negated": false,
-          "constraint": {
-            "species": {
-              "kind": "species",
-              "wanted": [
-                "human"
-              ],
-              "found": "human"
-            }
-          },
-          "note": "explicit constraint from record metadata",
-          "quote_verified": true
-        },
-        {
-          "criterion_id": "I2",
-          "polarity": "inclusion",
-          "kind": "design",
-          "condition": "met",
-          "basis": "constraint",
-          "coverage": 0.4502,
-          "matched_terms": [
-            "controll",
-            "trial"
-          ],
-          "quote": "this paper reports the protocol for a two-arm randomised controlled trial that will enrol 120 adults with type 2 diabetes.",
-          "negated": false,
-          "constraint": {
-            "design": {
-              "kind": "design",
-              "wanted": [
-                "rct",
-                "cohort"
-              ],
-              "found": "rct"
-            }
-          },
-          "note": "explicit constraint from record metadata",
-          "quote_verified": true
-        },
-        {
-          "criterion_id": "I3",
-          "polarity": "inclusion",
-          "kind": "year",
-          "condition": "met",
-          "basis": "constraint",
-          "coverage": 0.0,
-          "matched_terms": [],
-          "quote": "",
-          "negated": false,
-          "constraint": {
-            "year": {
-              "kind": "year",
-              "window": {
-                "from": 2018,
-                "to": 2025
-              },
-              "year": 2024
-            }
-          },
-          "note": "explicit constraint from record metadata",
-          "quote_verified": false
-        },
-        {
-          "criterion_id": "I4",
-          "polarity": "inclusion",
-          "kind": "topic",
-          "condition": "unknown",
-          "basis": "text",
-          "coverage": 0.5175,
-          "matched_terms": [
-            "outcome",
-            "report",
-            "hba1c"
-          ],
-          "quote": "the primary outcome will be hba1c at 24 weeks;",
-          "negated": false,
-          "constraint": null,
-          "note": "partial text coverage 0.52",
-          "quote_verified": true
-        },
-        {
-          "criterion_id": "E1",
-          "polarity": "exclusion",
-          "kind": "species",
-          "condition": "not_met",
-          "basis": "constraint",
-          "coverage": 0.0,
-          "matched_terms": [],
-          "quote": "",
-          "negated": false,
-          "constraint": {
-            "species": {
-              "kind": "species",
-              "wanted": [
-                "animal",
-                "cell"
-              ],
-              "found": "human"
-            },
-            "design": {
-              "kind": "design",
-              "wanted": [
-                "in_vitro"
-              ],
-              "found": "rct"
-            }
-          },
-          "note": "explicit constraint from record metadata",
-          "quote_verified": false
-        },
-        {
-          "criterion_id": "E2",
-          "polarity": "exclusion",
-          "kind": "type",
-          "condition": "not_met",
-          "basis": "constraint",
-          "coverage": 0.0,
-          "matched_terms": [],
-          "quote": "",
-          "negated": false,
-          "constraint": {
-            "type": {
-              "kind": "type",
-              "wanted": [
-                "review",
-                "editorial",
-                "conference_abstract"
-              ],
-              "found": "protocol"
-            }
-          },
-          "note": "explicit constraint from record metadata",
-          "quote_verified": false
-        }
-      ],
-      "criteria_summary": {
-        "inclusion_total": 4,
-        "inclusion_met": 3,
-        "inclusion_failed": 0,
-        "inclusion_unknown": 1,
-        "exclusion_total": 2,
-        "exclusion_met": 0
-      },
-      "metadata_gaps": [],
-      "evidence_role": "protocol",
-      "annotation": {
-        "labels": {},
-        "state": "none",
-        "majority": ""
-      },
-      "group": null,
-      "source_index": 6,
-      "counted": true,
+      "counted": false,
       "score_components": {
-        "criteria": 0.84,
-        "topic": 0.66,
-        "evidence": 0.85,
-        "metadata": 1.0,
-        "recency": 1.0
+        "criteria": 0.0,
+        "topic": 0.0,
+        "evidence": 0.0,
+        "metadata": 0.0,
+        "recency": 0.0
       },
-      "score_penalty": 8.0
+      "score_penalty": 0.0
     },
     {
       "candidate_id": "c006",
@@ -1265,7 +1047,7 @@
       "publication_type": "review",
       "tier": "exclude",
       "relevance": "irrelevant",
-      "score": 65.75,
+      "score": 78.14,
       "rank": null,
       "rank_in_tier": null,
       "rule": "R1",
@@ -1291,7 +1073,6 @@
             "type"
           ],
           "quote": "we systematically reviewed 14 randomised trials of time-restricted eating in adults with type 2 diabetes.",
-          "negated": false,
           "constraint": {
             "species": {
               "kind": "species",
@@ -1315,7 +1096,6 @@
             "trial"
           ],
           "quote": "we systematically reviewed 14 randomised trials of time-restricted eating in adults with type 2 diabetes.",
-          "negated": false,
           "constraint": {
             "design": {
               "kind": "design",
@@ -1338,7 +1118,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "year": {
               "kind": "year",
@@ -1363,7 +1142,6 @@
             "hba1c"
           ],
           "quote": "pooled hba1c reduction was -0.4 percentage points (95% ci -0.6 to -0.2) with moderate heterogeneity.",
-          "negated": false,
           "constraint": null,
           "note": "no supporting sentence above threshold",
           "quote_verified": true
@@ -1377,7 +1155,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "species": {
               "kind": "species",
@@ -1409,7 +1186,6 @@
             "review"
           ],
           "quote": "Time-restricted eating for type 2 diabetes: a systematic review and meta-analysis",
-          "negated": false,
           "constraint": {
             "type": {
               "kind": "type",
@@ -1453,6 +1229,198 @@
       "score_penalty": 0.0
     },
     {
+      "candidate_id": "c007",
+      "title": "Protocol for a randomised trial of time-restricted eating in type 2 diabetes",
+      "year": 2024,
+      "venue": "Example Trial Protocols",
+      "first_author": "g",
+      "doi": "10.5555/ex.007",
+      "publication_type": "protocol",
+      "tier": "exclude",
+      "relevance": "irrelevant",
+      "score": 74.3,
+      "rank": null,
+      "rank_in_tier": null,
+      "rule": "R8",
+      "rule_text": "record is not a research report (editorial, erratum, retraction)",
+      "reason": "record type is protocol, not a completed research report",
+      "confidence": 0.64,
+      "confidence_basis": [
+        "verbatim quote verified for I1, I2, I4",
+        "unresolved criteria: I4"
+      ],
+      "review_question": "",
+      "criteria_hits": [
+        {
+          "criterion_id": "I1",
+          "polarity": "inclusion",
+          "kind": "species",
+          "condition": "met",
+          "basis": "constraint",
+          "coverage": 1.0,
+          "matched_terms": [
+            "adult",
+            "diabet",
+            "type"
+          ],
+          "quote": "this paper reports the protocol for a two-arm randomised controlled trial that will enrol 120 adults with type 2 diabetes.",
+          "constraint": {
+            "species": {
+              "kind": "species",
+              "wanted": [
+                "human"
+              ],
+              "found": "human"
+            }
+          },
+          "note": "explicit constraint from record metadata",
+          "quote_verified": true
+        },
+        {
+          "criterion_id": "I2",
+          "polarity": "inclusion",
+          "kind": "design",
+          "condition": "met",
+          "basis": "constraint",
+          "coverage": 0.4502,
+          "matched_terms": [
+            "controll",
+            "trial"
+          ],
+          "quote": "this paper reports the protocol for a two-arm randomised controlled trial that will enrol 120 adults with type 2 diabetes.",
+          "constraint": {
+            "design": {
+              "kind": "design",
+              "wanted": [
+                "rct",
+                "cohort"
+              ],
+              "found": "rct"
+            }
+          },
+          "note": "explicit constraint from record metadata",
+          "quote_verified": true
+        },
+        {
+          "criterion_id": "I3",
+          "polarity": "inclusion",
+          "kind": "year",
+          "condition": "met",
+          "basis": "constraint",
+          "coverage": 0.0,
+          "matched_terms": [],
+          "quote": "",
+          "constraint": {
+            "year": {
+              "kind": "year",
+              "window": {
+                "from": 2018,
+                "to": 2025
+              },
+              "year": 2024
+            }
+          },
+          "note": "explicit constraint from record metadata",
+          "quote_verified": false
+        },
+        {
+          "criterion_id": "I4",
+          "polarity": "inclusion",
+          "kind": "topic",
+          "condition": "unknown",
+          "basis": "text",
+          "coverage": 0.5175,
+          "matched_terms": [
+            "outcome",
+            "report",
+            "hba1c"
+          ],
+          "quote": "the primary outcome will be hba1c at 24 weeks;",
+          "constraint": null,
+          "note": "partial text coverage 0.52",
+          "quote_verified": true
+        },
+        {
+          "criterion_id": "E1",
+          "polarity": "exclusion",
+          "kind": "species",
+          "condition": "not_met",
+          "basis": "constraint",
+          "coverage": 0.0,
+          "matched_terms": [],
+          "quote": "",
+          "constraint": {
+            "species": {
+              "kind": "species",
+              "wanted": [
+                "animal",
+                "cell"
+              ],
+              "found": "human"
+            },
+            "design": {
+              "kind": "design",
+              "wanted": [
+                "in_vitro"
+              ],
+              "found": "rct"
+            }
+          },
+          "note": "explicit constraint from record metadata",
+          "quote_verified": false
+        },
+        {
+          "criterion_id": "E2",
+          "polarity": "exclusion",
+          "kind": "type",
+          "condition": "not_met",
+          "basis": "constraint",
+          "coverage": 0.0,
+          "matched_terms": [],
+          "quote": "",
+          "constraint": {
+            "type": {
+              "kind": "type",
+              "wanted": [
+                "review",
+                "editorial",
+                "conference_abstract"
+              ],
+              "found": "protocol"
+            }
+          },
+          "note": "explicit constraint from record metadata",
+          "quote_verified": false
+        }
+      ],
+      "criteria_summary": {
+        "inclusion_total": 4,
+        "inclusion_met": 3,
+        "inclusion_failed": 0,
+        "inclusion_unknown": 1,
+        "exclusion_total": 2,
+        "exclusion_met": 0
+      },
+      "metadata_gaps": [],
+      "evidence_role": "protocol",
+      "annotation": {
+        "labels": {},
+        "state": "none",
+        "majority": ""
+      },
+      "group": null,
+      "source_index": 6,
+      "counted": true,
+      "score_components": {
+        "criteria": 0.84,
+        "topic": 0.66,
+        "evidence": 0.85,
+        "metadata": 1.0,
+        "recency": 1.0
+      },
+      "score_penalty": 8.0
+    },
+    {
       "candidate_id": "c004",
       "title": "Eating windows and metabolic markers in adults with type 2 diabetes: a cross-sectional survey",
       "year": 2019,
@@ -1462,7 +1430,7 @@
       "publication_type": "journal_article",
       "tier": "exclude",
       "relevance": "irrelevant",
-      "score": 61.88,
+      "score": 72.85,
       "rank": null,
       "rank_in_tier": null,
       "rule": "R2",
@@ -1489,7 +1457,6 @@
             "type"
           ],
           "quote": "Eating windows and metabolic markers in adults with type 2 diabetes: a cross-sectional survey",
-          "negated": false,
           "constraint": {
             "species": {
               "kind": "species",
@@ -1511,7 +1478,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "design": {
               "kind": "design",
@@ -1534,7 +1500,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "year": {
               "kind": "year",
@@ -1559,7 +1524,6 @@
             "hba1c"
           ],
           "quote": "in a cross-sectional survey of 320 adults with type 2 diabetes, we measured a single hba1c and a self-reported eating window.",
-          "negated": false,
           "constraint": null,
           "note": "no supporting sentence above threshold",
           "quote_verified": true
@@ -1573,7 +1537,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "species": {
               "kind": "species",
@@ -1603,7 +1566,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "type": {
               "kind": "type",
@@ -1649,202 +1611,6 @@
       "score_penalty": 0.0
     },
     {
-      "candidate_id": "c009",
-      "title": "Meal timing and glycaemic control in type 2 diabetes: a prospective cohort study",
-      "year": 2015,
-      "venue": "Example Nutrition",
-      "first_author": "i",
-      "doi": "10.5555/ex.009",
-      "publication_type": "journal_article",
-      "tier": "exclude",
-      "relevance": "irrelevant",
-      "score": 57.42,
-      "rank": null,
-      "rank_in_tier": null,
-      "rule": "R2",
-      "rule_text": "an inclusion constraint is explicitly not met",
-      "reason": "inclusion constraint I3 not met ({'year': {'kind': 'year', 'window': {'from': 2018, 'to': 2025}, 'year': 2015}})",
-      "confidence": 0.64,
-      "confidence_basis": [
-        "verbatim quote verified for I1, I2, I4",
-        "unresolved criteria: I4"
-      ],
-      "review_question": "",
-      "criteria_hits": [
-        {
-          "criterion_id": "I1",
-          "polarity": "inclusion",
-          "kind": "species",
-          "condition": "met",
-          "basis": "constraint",
-          "coverage": 1.0,
-          "matched_terms": [
-            "adult",
-            "diabet",
-            "type"
-          ],
-          "quote": "in a prospective cohort of 640 adults with type 2 diabetes, later meal timing was associated with higher hba1c (beta 0.21;",
-          "negated": false,
-          "constraint": {
-            "species": {
-              "kind": "species",
-              "wanted": [
-                "human"
-              ],
-              "found": "human"
-            }
-          },
-          "note": "explicit constraint from record metadata",
-          "quote_verified": true
-        },
-        {
-          "criterion_id": "I2",
-          "polarity": "inclusion",
-          "kind": "design",
-          "condition": "met",
-          "basis": "constraint",
-          "coverage": 0.5498,
-          "matched_terms": [
-            "cohort",
-            "prospective"
-          ],
-          "quote": "Meal timing and glycaemic control in type 2 diabetes: a prospective cohort study",
-          "negated": false,
-          "constraint": {
-            "design": {
-              "kind": "design",
-              "wanted": [
-                "rct",
-                "cohort"
-              ],
-              "found": "cohort"
-            }
-          },
-          "note": "explicit constraint from record metadata",
-          "quote_verified": true
-        },
-        {
-          "criterion_id": "I3",
-          "polarity": "inclusion",
-          "kind": "year",
-          "condition": "not_met",
-          "basis": "constraint",
-          "coverage": 0.0,
-          "matched_terms": [],
-          "quote": "",
-          "negated": false,
-          "constraint": {
-            "year": {
-              "kind": "year",
-              "window": {
-                "from": 2018,
-                "to": 2025
-              },
-              "year": 2015
-            }
-          },
-          "note": "explicit constraint from record metadata",
-          "quote_verified": false
-        },
-        {
-          "criterion_id": "I4",
-          "polarity": "inclusion",
-          "kind": "topic",
-          "condition": "unknown",
-          "basis": "text",
-          "coverage": 0.154,
-          "matched_terms": [
-            "hba1c"
-          ],
-          "quote": "in a prospective cohort of 640 adults with type 2 diabetes, later meal timing was associated with higher hba1c (beta 0.21;",
-          "negated": false,
-          "constraint": null,
-          "note": "no supporting sentence above threshold",
-          "quote_verified": true
-        },
-        {
-          "criterion_id": "E1",
-          "polarity": "exclusion",
-          "kind": "species",
-          "condition": "not_met",
-          "basis": "constraint",
-          "coverage": 0.0,
-          "matched_terms": [],
-          "quote": "",
-          "negated": false,
-          "constraint": {
-            "species": {
-              "kind": "species",
-              "wanted": [
-                "animal",
-                "cell"
-              ],
-              "found": "human"
-            },
-            "design": {
-              "kind": "design",
-              "wanted": [
-                "in_vitro"
-              ],
-              "found": "cohort"
-            }
-          },
-          "note": "explicit constraint from record metadata",
-          "quote_verified": false
-        },
-        {
-          "criterion_id": "E2",
-          "polarity": "exclusion",
-          "kind": "type",
-          "condition": "not_met",
-          "basis": "constraint",
-          "coverage": 0.0,
-          "matched_terms": [],
-          "quote": "",
-          "negated": false,
-          "constraint": {
-            "type": {
-              "kind": "type",
-              "wanted": [
-                "review",
-                "editorial",
-                "conference_abstract"
-              ],
-              "found": "journal_article"
-            }
-          },
-          "note": "explicit constraint from record metadata",
-          "quote_verified": false
-        }
-      ],
-      "criteria_summary": {
-        "inclusion_total": 4,
-        "inclusion_met": 2,
-        "inclusion_failed": 1,
-        "inclusion_unknown": 1,
-        "exclusion_total": 2,
-        "exclusion_met": 0
-      },
-      "metadata_gaps": [],
-      "evidence_role": "journal_article",
-      "annotation": {
-        "labels": {},
-        "state": "none",
-        "majority": ""
-      },
-      "group": null,
-      "source_index": 8,
-      "counted": true,
-      "score_components": {
-        "criteria": 0.54,
-        "topic": 0.76,
-        "evidence": 0.85,
-        "metadata": 1.0,
-        "recency": 0.0
-      },
-      "score_penalty": 0.0
-    },
-    {
       "candidate_id": "c005",
       "title": "Time-restricted feeding improves glucose tolerance in db/db mice",
       "year": 2022,
@@ -1854,7 +1620,7 @@
       "publication_type": "journal_article",
       "tier": "exclude",
       "relevance": "irrelevant",
-      "score": 54.77,
+      "score": 63.95,
       "rank": null,
       "rank_in_tier": null,
       "rule": "R1",
@@ -1876,7 +1642,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "species": {
               "kind": "species",
@@ -1898,7 +1663,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "design": {
               "kind": "design",
@@ -1921,7 +1685,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "year": {
               "kind": "year",
@@ -1947,7 +1710,6 @@
             "glucose"
           ],
           "quote": "fasting glucose was lower in the restricted group (p=0.01) and glucose tolerance improved.",
-          "negated": false,
           "constraint": null,
           "note": "partial text coverage 0.48",
           "quote_verified": true
@@ -1961,7 +1723,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "species": {
               "kind": "species",
@@ -1991,7 +1752,6 @@
           "coverage": 0.0,
           "matched_terms": [],
           "quote": "",
-          "negated": false,
           "constraint": {
             "type": {
               "kind": "type",
@@ -2031,6 +1791,196 @@
         "evidence": 0.68,
         "metadata": 1.0,
         "recency": 1.0
+      },
+      "score_penalty": 0.0
+    },
+    {
+      "candidate_id": "c009",
+      "title": "Meal timing and glycaemic control in type 2 diabetes: a prospective cohort study",
+      "year": 2015,
+      "venue": "Example Nutrition",
+      "first_author": "i",
+      "doi": "10.5555/ex.009",
+      "publication_type": "journal_article",
+      "tier": "exclude",
+      "relevance": "irrelevant",
+      "score": 59.6,
+      "rank": null,
+      "rank_in_tier": null,
+      "rule": "R2",
+      "rule_text": "an inclusion constraint is explicitly not met",
+      "reason": "inclusion constraint I3 not met ({'year': {'kind': 'year', 'window': {'from': 2018, 'to': 2025}, 'year': 2015}})",
+      "confidence": 0.64,
+      "confidence_basis": [
+        "verbatim quote verified for I1, I2, I4",
+        "unresolved criteria: I4"
+      ],
+      "review_question": "",
+      "criteria_hits": [
+        {
+          "criterion_id": "I1",
+          "polarity": "inclusion",
+          "kind": "species",
+          "condition": "met",
+          "basis": "constraint",
+          "coverage": 1.0,
+          "matched_terms": [
+            "adult",
+            "diabet",
+            "type"
+          ],
+          "quote": "in a prospective cohort of 640 adults with type 2 diabetes, later meal timing was associated with higher hba1c (beta 0.21;",
+          "constraint": {
+            "species": {
+              "kind": "species",
+              "wanted": [
+                "human"
+              ],
+              "found": "human"
+            }
+          },
+          "note": "explicit constraint from record metadata",
+          "quote_verified": true
+        },
+        {
+          "criterion_id": "I2",
+          "polarity": "inclusion",
+          "kind": "design",
+          "condition": "met",
+          "basis": "constraint",
+          "coverage": 0.5498,
+          "matched_terms": [
+            "cohort",
+            "prospective"
+          ],
+          "quote": "Meal timing and glycaemic control in type 2 diabetes: a prospective cohort study",
+          "constraint": {
+            "design": {
+              "kind": "design",
+              "wanted": [
+                "rct",
+                "cohort"
+              ],
+              "found": "cohort"
+            }
+          },
+          "note": "explicit constraint from record metadata",
+          "quote_verified": true
+        },
+        {
+          "criterion_id": "I3",
+          "polarity": "inclusion",
+          "kind": "year",
+          "condition": "not_met",
+          "basis": "constraint",
+          "coverage": 0.0,
+          "matched_terms": [],
+          "quote": "",
+          "constraint": {
+            "year": {
+              "kind": "year",
+              "window": {
+                "from": 2018,
+                "to": 2025
+              },
+              "year": 2015
+            }
+          },
+          "note": "explicit constraint from record metadata",
+          "quote_verified": false
+        },
+        {
+          "criterion_id": "I4",
+          "polarity": "inclusion",
+          "kind": "topic",
+          "condition": "unknown",
+          "basis": "text",
+          "coverage": 0.154,
+          "matched_terms": [
+            "hba1c"
+          ],
+          "quote": "in a prospective cohort of 640 adults with type 2 diabetes, later meal timing was associated with higher hba1c (beta 0.21;",
+          "constraint": null,
+          "note": "no supporting sentence above threshold",
+          "quote_verified": true
+        },
+        {
+          "criterion_id": "E1",
+          "polarity": "exclusion",
+          "kind": "species",
+          "condition": "not_met",
+          "basis": "constraint",
+          "coverage": 0.0,
+          "matched_terms": [],
+          "quote": "",
+          "constraint": {
+            "species": {
+              "kind": "species",
+              "wanted": [
+                "animal",
+                "cell"
+              ],
+              "found": "human"
+            },
+            "design": {
+              "kind": "design",
+              "wanted": [
+                "in_vitro"
+              ],
+              "found": "cohort"
+            }
+          },
+          "note": "explicit constraint from record metadata",
+          "quote_verified": false
+        },
+        {
+          "criterion_id": "E2",
+          "polarity": "exclusion",
+          "kind": "type",
+          "condition": "not_met",
+          "basis": "constraint",
+          "coverage": 0.0,
+          "matched_terms": [],
+          "quote": "",
+          "constraint": {
+            "type": {
+              "kind": "type",
+              "wanted": [
+                "review",
+                "editorial",
+                "conference_abstract"
+              ],
+              "found": "journal_article"
+            }
+          },
+          "note": "explicit constraint from record metadata",
+          "quote_verified": false
+        }
+      ],
+      "criteria_summary": {
+        "inclusion_total": 4,
+        "inclusion_met": 2,
+        "inclusion_failed": 1,
+        "inclusion_unknown": 1,
+        "exclusion_total": 2,
+        "exclusion_met": 0
+      },
+      "metadata_gaps": [],
+      "evidence_role": "journal_article",
+      "annotation": {
+        "labels": {},
+        "state": "none",
+        "majority": ""
+      },
+      "group": null,
+      "source_index": 8,
+      "counted": true,
+      "score_components": {
+        "criteria": 0.54,
+        "topic": 0.76,
+        "evidence": 0.85,
+        "metadata": 1.0,
+        "recency": 0.0
       },
       "score_penalty": 0.0
     }
@@ -2182,54 +2132,6 @@
     },
     {
       "id": "E0010",
-      "candidate_id": "c007",
-      "criterion_id": "I1",
-      "condition": "met",
-      "anchor": "c007 / abstract / sentence 1",
-      "location": {
-        "candidate_id": "c007",
-        "field": "abstract",
-        "sentence": 1,
-        "sentence_total": 3,
-        "anchor": "c007 / abstract / sentence 1"
-      },
-      "quote": "this paper reports the protocol for a two-arm randomised controlled trial that will enrol 120 adults with type 2 diabetes.",
-      "note": "exclude | explicit constraint from record metadata | coverage 1.00"
-    },
-    {
-      "id": "E0011",
-      "candidate_id": "c007",
-      "criterion_id": "I2",
-      "condition": "met",
-      "anchor": "c007 / abstract / sentence 1",
-      "location": {
-        "candidate_id": "c007",
-        "field": "abstract",
-        "sentence": 1,
-        "sentence_total": 3,
-        "anchor": "c007 / abstract / sentence 1"
-      },
-      "quote": "this paper reports the protocol for a two-arm randomised controlled trial that will enrol 120 adults with type 2 diabetes.",
-      "note": "exclude | explicit constraint from record metadata | coverage 0.45"
-    },
-    {
-      "id": "E0012",
-      "candidate_id": "c007",
-      "criterion_id": "I4",
-      "condition": "unknown",
-      "anchor": "c007 / abstract / sentence 2",
-      "location": {
-        "candidate_id": "c007",
-        "field": "abstract",
-        "sentence": 2,
-        "sentence_total": 3,
-        "anchor": "c007 / abstract / sentence 2"
-      },
-      "quote": "the primary outcome will be hba1c at 24 weeks;",
-      "note": "exclude | partial text coverage 0.52 | coverage 0.52"
-    },
-    {
-      "id": "E0013",
       "candidate_id": "c006",
       "criterion_id": "I1",
       "condition": "met",
@@ -2245,7 +2147,7 @@
       "note": "exclude | explicit constraint from record metadata | coverage 1.00"
     },
     {
-      "id": "E0014",
+      "id": "E0011",
       "candidate_id": "c006",
       "criterion_id": "I2",
       "condition": "not_met",
@@ -2261,7 +2163,7 @@
       "note": "exclude | explicit constraint from record metadata | coverage 0.21"
     },
     {
-      "id": "E0015",
+      "id": "E0012",
       "candidate_id": "c006",
       "criterion_id": "I4",
       "condition": "unknown",
@@ -2277,7 +2179,7 @@
       "note": "exclude | no supporting sentence above threshold | coverage 0.15"
     },
     {
-      "id": "E0016",
+      "id": "E0013",
       "candidate_id": "c006",
       "criterion_id": "E2",
       "condition": "met",
@@ -2291,6 +2193,54 @@
       },
       "quote": "Time-restricted eating for type 2 diabetes: a systematic review and meta-analysis",
       "note": "exclude | explicit constraint from record metadata | coverage 1.00"
+    },
+    {
+      "id": "E0014",
+      "candidate_id": "c007",
+      "criterion_id": "I1",
+      "condition": "met",
+      "anchor": "c007 / abstract / sentence 1",
+      "location": {
+        "candidate_id": "c007",
+        "field": "abstract",
+        "sentence": 1,
+        "sentence_total": 3,
+        "anchor": "c007 / abstract / sentence 1"
+      },
+      "quote": "this paper reports the protocol for a two-arm randomised controlled trial that will enrol 120 adults with type 2 diabetes.",
+      "note": "exclude | explicit constraint from record metadata | coverage 1.00"
+    },
+    {
+      "id": "E0015",
+      "candidate_id": "c007",
+      "criterion_id": "I2",
+      "condition": "met",
+      "anchor": "c007 / abstract / sentence 1",
+      "location": {
+        "candidate_id": "c007",
+        "field": "abstract",
+        "sentence": 1,
+        "sentence_total": 3,
+        "anchor": "c007 / abstract / sentence 1"
+      },
+      "quote": "this paper reports the protocol for a two-arm randomised controlled trial that will enrol 120 adults with type 2 diabetes.",
+      "note": "exclude | explicit constraint from record metadata | coverage 0.45"
+    },
+    {
+      "id": "E0016",
+      "candidate_id": "c007",
+      "criterion_id": "I4",
+      "condition": "unknown",
+      "anchor": "c007 / abstract / sentence 2",
+      "location": {
+        "candidate_id": "c007",
+        "field": "abstract",
+        "sentence": 2,
+        "sentence_total": 3,
+        "anchor": "c007 / abstract / sentence 2"
+      },
+      "quote": "the primary outcome will be hba1c at 24 weeks;",
+      "note": "exclude | partial text coverage 0.52 | coverage 0.52"
     },
     {
       "id": "E0017",
@@ -2326,6 +2276,22 @@
     },
     {
       "id": "E0019",
+      "candidate_id": "c005",
+      "criterion_id": "I4",
+      "condition": "unknown",
+      "anchor": "c005 / abstract / sentence 2",
+      "location": {
+        "candidate_id": "c005",
+        "field": "abstract",
+        "sentence": 2,
+        "sentence_total": 2,
+        "anchor": "c005 / abstract / sentence 2"
+      },
+      "quote": "fasting glucose was lower in the restricted group (p=0.01) and glucose tolerance improved.",
+      "note": "exclude | partial text coverage 0.48 | coverage 0.48"
+    },
+    {
+      "id": "E0020",
       "candidate_id": "c009",
       "criterion_id": "I1",
       "condition": "met",
@@ -2341,7 +2307,7 @@
       "note": "exclude | explicit constraint from record metadata | coverage 1.00"
     },
     {
-      "id": "E0020",
+      "id": "E0021",
       "candidate_id": "c009",
       "criterion_id": "I2",
       "condition": "met",
@@ -2357,7 +2323,7 @@
       "note": "exclude | explicit constraint from record metadata | coverage 0.55"
     },
     {
-      "id": "E0021",
+      "id": "E0022",
       "candidate_id": "c009",
       "criterion_id": "I4",
       "condition": "unknown",
@@ -2371,22 +2337,6 @@
       },
       "quote": "in a prospective cohort of 640 adults with type 2 diabetes, later meal timing was associated with higher hba1c (beta 0.21;",
       "note": "exclude | no supporting sentence above threshold | coverage 0.15"
-    },
-    {
-      "id": "E0022",
-      "candidate_id": "c005",
-      "criterion_id": "I4",
-      "condition": "unknown",
-      "anchor": "c005 / abstract / sentence 2",
-      "location": {
-        "candidate_id": "c005",
-        "field": "abstract",
-        "sentence": 2,
-        "sentence_total": 2,
-        "anchor": "c005 / abstract / sentence 2"
-      },
-      "quote": "fasting glucose was lower in the restricted group (p=0.01) and glucose tolerance improved.",
-      "note": "exclude | partial text coverage 0.48 | coverage 0.48"
     }
   ],
   "uncertainty": [
@@ -2438,12 +2388,12 @@
     {
       "step": 4,
       "action": "group duplicates and versions",
-      "detail": "1 groups"
+      "detail": "1 groups: G01=version(preferred=c001;suppressed=c002)"
     },
     {
       "step": 5,
       "action": "judge and rank",
-      "detail": "deterministic rules R1-R8; k=3"
+      "detail": "deterministic rules R1-R8; equal-weight score; k=3"
     },
     {
       "step": 6,
@@ -2474,8 +2424,7 @@
     "unrecognised": []
   },
   "determinism": {
-    "digest": "7df1c65d488cdb3fd0f398bbe99f63efeffb91872c3b192bbb2e23a834c909d9",
-    "method": "sha256 over case_id, k and the ordered (id, tier, score) triples"
+    "digest": "1f84b0c8840c5444981cdb9cdd5d8fa530ddc2d5604bef159b6e073c48c54644"
   },
   "output_contract": {
     "result_json": {
@@ -2540,24 +2489,291 @@
         "status": "mapped"
       }
     ],
-    "unmapped_fields": [],
-    "raw": {
-      "result_json": {
-        "required_fields": [
-          "case_id",
-          "status",
-          "main_result",
-          "evidence",
-          "uncertainty",
-          "change_log"
+    "unmapped_fields": []
+  },
+  "result": {
+    "research_question": "Does time-restricted eating improve glycaemic control in adults with type 2 diabetes?",
+    "summary": "Screened 9 candidate records against 6 criteria: 2 keep (1 counted after version merge), 2 pending, 5 excluded; 1 version/duplicate records suppressed. Top of the reading list: c001(93.94).",
+    "tiers": {
+      "keep": [
+        {
+          "candidate_id": "c001",
+          "score": 93.94,
+          "rank": 1
+        },
+        {
+          "candidate_id": "c002",
+          "score": null,
+          "rank": null
+        }
+      ],
+      "pending": [
+        {
+          "candidate_id": "c003",
+          "score": 77.27,
+          "rank": 2,
+          "review_question": "Two reviewers disagree on c003; which label holds and why?"
+        },
+        {
+          "candidate_id": "c008",
+          "score": 56.61,
+          "rank": 3,
+          "review_question": "Retrieve the abstract or screen the full text: does c008 study the stated question?"
+        }
+      ],
+      "exclude": [
+        {
+          "candidate_id": "c006",
+          "rule": "R1",
+          "reason": "exclusion criterion E2 met: explicit constraint from record metadata"
+        },
+        {
+          "candidate_id": "c007",
+          "rule": "R8",
+          "reason": "record type is protocol, not a completed research report"
+        },
+        {
+          "candidate_id": "c004",
+          "rule": "R2",
+          "reason": "inclusion constraint I2 not met ({'design': {'kind': 'design', 'wanted': ['rct', 'cohort'], 'found': 'cross_sectional'}})"
+        },
+        {
+          "candidate_id": "c005",
+          "rule": "R1",
+          "reason": "exclusion criterion E1 met: explicit constraint from record metadata"
+        },
+        {
+          "candidate_id": "c009",
+          "rule": "R2",
+          "reason": "inclusion constraint I3 not met ({'year': {'kind': 'year', 'window': {'from': 2018, 'to': 2025}, 'year': 2015}})"
+        }
+      ]
+    },
+    "ranked": [
+      {
+        "rank": 1,
+        "candidate_id": "c001",
+        "score": 93.94,
+        "tier": "keep",
+        "title": "Time-restricted eating and glycaemic control in adults with type 2 diabetes: a randomised controlled trial"
+      },
+      {
+        "rank": 2,
+        "candidate_id": "c003",
+        "score": 77.27,
+        "tier": "pending",
+        "title": "Time-restricted eating patterns and HbA1c in a prospective cohort of adults with type 2 diabetes"
+      },
+      {
+        "rank": 3,
+        "candidate_id": "c008",
+        "score": 56.61,
+        "tier": "pending",
+        "title": "Time-restricted eating and glycaemic control: a pilot study"
+      }
+    ],
+    "k": 3,
+    "k_ids": [
+      "c001",
+      "c003",
+      "c008"
+    ],
+    "beyond_k": 0,
+    "groups": [
+      {
+        "group_id": "G01",
+        "kind": "version",
+        "preferred": "c001",
+        "members": [
+          {
+            "candidate_id": "c001",
+            "role": "preferred",
+            "reason": "grouped with c001 (version)"
+          },
+          {
+            "candidate_id": "c002",
+            "role": "version",
+            "reason": "grouped with c001 (version)"
+          }
         ],
-        "status_enum": [
-          "success",
-          "partial",
-          "unable"
+        "reason": "title similarity 1.00 with overlapping author",
+        "signals": {
+          "doi_match": false,
+          "title_similarity_max": 1.0,
+          "shared_authors_max": 2,
+          "preprint_members": [
+            "c002"
+          ]
+        }
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "I1",
+        "text": "Human studies in adults with type 2 diabetes",
+        "polarity": "inclusion",
+        "kind": "species",
+        "kinds": [
+          "species"
+        ],
+        "year_window": null,
+        "sample_threshold": null,
+        "design_terms": [],
+        "species_terms": [
+          "human"
+        ],
+        "type_terms": []
+      },
+      {
+        "criterion_id": "I2",
+        "text": "Randomized controlled trials or prospective cohort studies",
+        "polarity": "inclusion",
+        "kind": "design",
+        "kinds": [
+          "design"
+        ],
+        "year_window": null,
+        "sample_threshold": null,
+        "design_terms": [
+          "rct",
+          "cohort"
+        ],
+        "species_terms": [],
+        "type_terms": []
+      },
+      {
+        "criterion_id": "I3",
+        "text": "Published between 2018 and 2025",
+        "polarity": "inclusion",
+        "kind": "year",
+        "kinds": [
+          "year"
+        ],
+        "year_window": {
+          "from": 2018,
+          "to": 2025
+        },
+        "sample_threshold": null,
+        "design_terms": [],
+        "species_terms": [],
+        "type_terms": []
+      },
+      {
+        "criterion_id": "I4",
+        "text": "Reports HbA1c or fasting glucose as an outcome",
+        "polarity": "inclusion",
+        "kind": "topic",
+        "kinds": [],
+        "year_window": null,
+        "sample_threshold": null,
+        "design_terms": [],
+        "species_terms": [],
+        "type_terms": []
+      },
+      {
+        "criterion_id": "E1",
+        "text": "Exclude animal studies and in vitro experiments",
+        "polarity": "exclusion",
+        "kind": "species",
+        "kinds": [
+          "species",
+          "design"
+        ],
+        "year_window": null,
+        "sample_threshold": null,
+        "design_terms": [
+          "in_vitro"
+        ],
+        "species_terms": [
+          "animal",
+          "cell"
+        ],
+        "type_terms": []
+      },
+      {
+        "criterion_id": "E2",
+        "text": "Exclude reviews, editorials and conference abstracts",
+        "polarity": "exclusion",
+        "kind": "type",
+        "kinds": [
+          "type"
+        ],
+        "year_window": null,
+        "sample_threshold": null,
+        "design_terms": [],
+        "species_terms": [],
+        "type_terms": [
+          "review",
+          "editorial",
+          "conference_abstract"
         ]
       }
+    ],
+    "queries": [
+      {
+        "query_id": "Q1",
+        "text": "time-restricted eating AND type 2 diabetes",
+        "source": "EXAMPLE database",
+        "executed": true,
+        "reported_hits": 9
+      }
+    ],
+    "counts": {
+      "candidates_total": 9,
+      "judged": 9,
+      "keep": 2,
+      "keep_counted": 1,
+      "pending": 2,
+      "excluded": 5,
+      "version_or_duplicate_suppressed": 1,
+      "missing_abstract": 1,
+      "missing_year": 0,
+      "annotation_conflicts": 1,
+      "k": 3,
+      "beyond_k": 0
+    },
+    "scoring": {
+      "weights": {
+        "criteria": 0.2,
+        "topic": 0.2,
+        "evidence": 0.2,
+        "metadata": 0.2,
+        "recency": 0.2
+      },
+      "formula": "100 * (0.20*criteria + 0.20*topic + 0.20*evidence + 0.20*metadata + 0.20*recency) * (0.85 + 0.15*confidence) - penalty",
+      "tie_break": "score desc, year desc, evidence role, confidence desc, candidate_id asc",
+      "k_rule": "min(20, max(5, ceil(0.2 * candidates_total)))",
+      "rounding": "two decimals"
     }
   },
-  "example_notice": "EXAMPLE output for examples/case-01-clean. Synthetic data; not a formal case result and not an answer key."
+  "uncertainties": [
+    {
+      "candidate_id": "c003",
+      "type": "needs_review",
+      "reason": "reviewer opinions conflict (reviewer_1=keep, reviewer_2=exclude)",
+      "question": "Two reviewers disagree on c003; which label holds and why?",
+      "action": "read full text or ask a second reviewer"
+    },
+    {
+      "candidate_id": "c008",
+      "type": "needs_review",
+      "reason": "no abstract in the record; relevance cannot be read",
+      "question": "Retrieve the abstract or screen the full text: does c008 study the stated question?",
+      "action": "read full text or ask a second reviewer"
+    },
+    {
+      "candidate_id": "c008",
+      "type": "missing_metadata",
+      "reason": "abstract absent; relevance judged from title only",
+      "question": "Is the study design and population as the title suggests?",
+      "action": "retrieve the abstract before using the score"
+    },
+    {
+      "candidate_id": "c001",
+      "type": "version_group",
+      "reason": "version group G01 merged 2 records",
+      "question": "Is the preferred record the version of record?",
+      "action": "keep the preferred record, cite the others as companions"
+    }
+  ]
 }

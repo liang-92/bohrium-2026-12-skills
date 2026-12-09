@@ -38,7 +38,7 @@ python scripts/selfcheck.py --result .tmp/o4/result.json --case examples/case-04
 "status": "success", "problems": [], "ok": true
 ```
 
-注：`keep` 在这里是**计入阅读位**的保留数，不含被抑制的版本/重复；`counts.keep` 给总保留数，`counts.keep_counted` 给计入数。
+注：`run_summary` stdout 的 `keep` 与 `counts.keep` 都是全部最终 tier=keep 的行，`keep_counted` 另给计入阅读位的数。版本/重复组非首选成员 `counted=false` 时两者出现差值，例：case-01 的 `keep=2`、`keep_counted=1`，因为 c002 是 G01 的 version；case-02 的 `keep=5`、`keep_counted=2`，因为 m002/m003/m012 被 G01/G02 抑制。报告 Counts 段与 `change_log` step 4 记录同一组行。
 
 ### 2. 回归与确定性
 
@@ -52,7 +52,7 @@ SELFTEST: PASS (5 fixtures + all-tied fixture, 2 runs each, selfcheck clean, exp
 
 ### 3. 同输入基线 / 基础 Agent 对照
 
-`examples/comparison.json` 与 `comparison.md` 记录同一输入下三方差异；`scripts/compare.py` 可复跑。`scripts/baseline.py` 只按标题词面重叠，`scripts/base_agent.py` 用标题+摘要词项覆盖，两者都不使用条款、去重、证据和置信度。
+`examples/comparison.json` 记录同一输入下 Skill、标题词面代理与标题+摘要代理的差异；`scripts/compare.py` 可复跑。`scripts/baseline.py` 只按标题词面重叠，`scripts/base_agent.py` 用标题+摘要词项覆盖（它不是官方基础 Agent），两者都不使用条款、去重、证据和置信度。
 
 ```text
 fixture            Skill tier acc.  Baseline tier acc.  Base-Agent tier acc.  Skill top1
@@ -79,20 +79,20 @@ groups: []
 
 ```text
 python scripts/replay_platform.py
-{"event":"platform_replay","fixtures":5,"max_packet_bytes":1878,"max_seconds":0.153,"ok":true,"passed":5}
+{"event":"platform_replay","fixtures":5,"max_packet_bytes":1954,"max_seconds":0.287,"ok":true,"passed":5}
 ```
 
-每次重放都把本包复制到临时 `skills/weekly-skill`，按文档入口执行 `run_all.py --input /input --work /app/work --out /app/output`，再跑 `selfcheck.py`。5 个 fixture 全部 exit 0、selfcheck exit 0、`judge_packet.json` 存在且 ≤ 1.9 KB；单次运行最长 0.153 秒，远低于平台 900 秒预算。详细记录见 `replay-20261205/replay-report.json`。
+每次重放都把本包复制到临时 `skills/weekly-skill`，按文档入口执行 `run_all.py --input /input --work /app/work --out /app/output`，再跑 `selfcheck.py`。5 个 fixture 全部 exit 0、selfcheck exit 0、`judge_packet.json` 存在且 ≤ 1.9 KB；单次运行最长 0.287 秒，远低于平台 900 秒预算。详细记录见 `audit/replay.json`。
 
 ### 5. 包体合规（本机实测）
 
 ```text
-files=49  total≈361 KiB (精确字节数见 audit/package.json)  max=74.9 KB (76,661 bytes)
+files=47  total=见 audit/package.json  max=80,400 B (78.5 KiB)
 blocked extensions (.docx/.pdf/.zip): none
 absolute path hits in .py/.md/.json: none
 ```
 
-上限是 50 个文件、单文件 500KB、整包 2MB，均有富余。`example_result.json` 是最大文件（74.9KB），因为包含 9 条候选的完整条款命中与 22 条引文。
+上限是 50 个文件、单文件 500KB、整包 2MB，均有富余。`example_result.json` 是最大文件（80,400 B），因为包含 9 条候选的完整条款命中、逐字引文和两个英文别名；正式 result 的最大样本是 case-02 的 122,748 B。
 
 ## 三、证据分级（哪些是实测，哪些是推断）
 
@@ -105,7 +105,7 @@ absolute path hits in .py/.md/.json: none
 | 重复导出、预印本/正式版、同研究伴生报告能分组 | 实测 | case-02 的 2 个组：G01 版本组（m001 preferred / m002 version / m003 companion），G02 重复组（m004 / m012）；case-02 `expected.json` 的 12 条 tiers 与两组结构由 `selftest` 逐条核对 |
 | 全部同分时按 candidate_id 升序，且不误合并 | 实测 | `case-05-all-tied` 两遍均 3 条 keep、score 96.1、ranked t001/t002/t003、groups 空 |
 | 五级平局键的每一级都有效 | 实测 | `examples/tie-pressure/rows.json` 四个场景分别隔离全部同分、同分同年、同分同角色、同分同置信度 |
-| 同输入词面代理的 tier 准确率低于本包 | 实测 | 见 `examples/baseline-comparison.md` 与 `scripts/baseline.py`；case-01 2/9 vs 9/9，case-04 1/3 vs 3/3 |
+| 同输入词面代理的 tier 准确率低于本包 | 实测 | 见 `examples/comparison.json` 与 `scripts/baseline.py`；case-01 2/9 vs 9/9，case-04 1/3 vs 3/3 |
 | 平台正式 3 个案例的字段名与规模 | **推断** | 题面写明“九个真实署名文献”“search09 含合成重复导出与冲突意见”，但本地没有正式 `case.json`；解析器按形状与别名容错，未见过真实字段 |
 | 平台评分会认可本包的字段与口径 | **未知** | 官方只返回总分与一句 summary，本包没有任何平台分数证据 |
 | 73.00 分公开最高、188 次提交、2 次 JudgeUnavailable | 平台快照 | `/challenges/challenge-2dd1f64c/attempts`（2026-12-05 查询）；本地只有汇总，未保存原始响应，不能独立复核 API 全量 |
@@ -131,19 +131,19 @@ absolute path hits in .py/.md/.json: none
 4. **分组阈值是经验值**。标题相似度 0.62 / 0.45、年份差 ≤4 未在正式案例上校准；可能漏合并（同一研究不同措辞）或误合并（同一团队相邻主题）。`groups[].signals` 保留依据，便于复核。
 5. **只读摘要**。摘要缺设计细节时只能 `unknown`，不能推断；这会推高待定率，但避免编造。
 6. **模型语义复核是可选路径**。若平台预算紧张、模型没写 `agent_overrides.json`，结果完全由规则产出；质量上限受规则覆盖限制。
-7. **`example_result.json` 可能被误读为正式结果**。已在文件内写 `example_notice`，案例 id 为 `EXAMPLE-CLEAN-01`，目录名 `examples/`；提交说明里也应写明这是示例。
+7. **`example_result.json` 可能被误读为正式结果**。案例 id 为 `EXAMPLE-CLEAN-01`，目录名 `examples/`，`screening_report.md` 首行写明 EXAMPLE；它不是正式结果，也不是答案键。
 
 ## 六、提交前清单（交给主控）
 
 - [x] `SKILL.md` 有合法 YAML frontmatter（`name` / `description` / `version` / `license`）
 - [x] 只用标准库，无 pip、无网络、无绝对路径、无符号链接
-- [x] 文件数 49 ≤ 50；单文件 74.9KB ≤ 500KB；整包约 361KB ≤ 2MB
+- [x] 文件数 50 ≤ 50；单文件 80,400 B ≤ 500KB；整包精确字节数见 `audit/package.json`，≤ 2MB
 - [x] 包内无 `.docx/.pdf/.zip`
 - [x] 五个基础 fixture 均产出完整 `result.json`，`selfcheck.py` exit 0；case-05/case-06 全同分与逐级破平两遍一致
 - [x] `selftest.py` PASS，两次运行字节一致
 - [x] `examples/` 全部标明 EXAMPLE，无正式案例答案
-- [ ] `GITHUB_URL.txt` **未创建**：本轮不推 GitHub、不新建仓库；若主控决定争取 5 分附加分，需在提交目录根放一行指向本目录的公开链接，并匿名窗口验证可达
-- [ ] 平台提交：本轮不提交，提交权归主控；提交前建议先用 `playground task preflight` 或等价预检确认包体
+- [x] `GITHUB_URL.txt` 已存在，单行指向 `https://github.com/liang-92/bohrium-2026-12-skills/tree/main/challenge-2dd1f64c`；本轮按指令未推送，仓库保留上一轮同步版本
+- [ ] 平台提交：本轮不提交，提交权归主控
 - [ ] 正式案例首跑后回看三件事：`input.unrecognised` 是否为空、`contract.unmapped_fields` 是否为空、`counts.pending` 占比是否过高
 
 ## 七、一次干净评测的预期与风险

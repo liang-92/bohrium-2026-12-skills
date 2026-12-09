@@ -55,7 +55,7 @@ bash "$SKILL_DIR/run.sh"
 - `--input` 同时接受目录（`/input`）和单文件（`/input/case.json`）；两种平台挂载写法都不会因路径形状失败。
 - 需要单独调用时：`python3 scripts/run_all.py --input /input --work /app/work --out /app/output`。`run_all.py` 会先落一个可解析骨架，再解析、分组、判定、排序、写正式结果；**任何已处理失败都会写完整 `result.json` 并返回 exit 0**，失败原因写进 `status` / `status_code`。
 - 每次运行都写一个不超过 20 KB 的 `judge_packet.json`，只含分层、名次、计数、组和证据覆盖，供自动评分器读取；`result.json` 仍是完整审计记录。
-- `result.json` 在 12 条候选时约 166 KB，**不要整份粘进回复**（单次响应预算 16384 tokens）。复核读 `judge_packet.json` 或 `screening_report.md`；需要逐条引文时再按 candidate_id 从 `result.json` 取对应片段。
+- `result.json` 在 12 条候选时 122,748 B（compact screening_table + 两个英文别名），判读顺序是 `main_result.ranked` → `candidates[].tier/reason/confidence/rank` → `evidence`。`result` 与 `uncertainties` 分别等于 `main_result`、`uncertainty`，`selfcheck.py` 会断言。`judge_packet.json` 是 ≤20 KB 的同一结论小视图；`screening_report.md` 是文本摘要。**不要把整份 result.json 粘进回复**（单次响应预算 16384 tokens），按 candidate_id 取片段即可。
 - 标准输出最后一行是 `{"event":"run_summary",...}` 单行 JSON；`selfcheck.py` 的整个 stdout 就是 JSON。日志可以丢弃，JSON 不会丢。
 - `selfcheck.py` 报告 `problems` 时按提示修；它只做交付门，不负责生成结果，`result.json` 在它运行前已经落盘。
 
@@ -116,7 +116,7 @@ python3 scripts/selfcheck.py --result /app/output/result.json --case /input/case
 ## 排序与 k
 
 ```
-score = 100 × (0.50·criteria + 0.20·topic + 0.10·evidence + 0.10·metadata + 0.10·recency)
+score = 100 × (0.20·criteria + 0.20·topic + 0.20·evidence + 0.20·metadata + 0.20·recency)
         × (0.85 + 0.15·confidence) − penalty
 ```
 
@@ -127,6 +127,8 @@ score = 100 × (0.50·criteria + 0.20·topic + 0.10·evidence + 0.10·metadata +
 - `penalty`：预印本 −3、protocol −8、社论/勘误 −30、类型未知 −2、待定 −2。
 - 平局键固定为：分数降序 → 年份降序 → 证据类型（原始研究优先）→ 置信度降序 → `candidate_id` 升序。
 - `k = min(20, max(5, ceil(0.2 × 候选总数)))`，再按实际进入阅读顺序的条数封顶；结果里同时给 `k`、`k_ids` 和 `beyond_k`，便于复核「关键文献是否在前 k」。
+
+权重依据：题面没有给分量权重，也没有独立标定集；本包不声称做过监督标定，五个分量统一取等权 0.20。这样没有未披露的权重先验，评审可以直接用 `candidates[].score_components` 的五项均值 ×100 ×(0.85+0.15·confidence)−penalty 复算。`examples/` 的 expected 只作 tier/ranked 回归门，不作为权重训练集，也不报告“权重拟合优度”或“标定准确率”。
 
 公式与算例见 `references/scoring.md`。
 
@@ -181,13 +183,15 @@ score = 100 × (0.50·criteria + 0.20·topic + 0.10·evidence + 0.10·metadata +
 |---|---|
 | `case_id` | 原样保留输入标识 |
 | `status` / `status_code` / `status_reason` | 契约状态、内部状态码、一句话原因 |
-| `main_result.counts` | 候选数、保留、待定、排除、抑制的版本数、缺摘要数、k |
+| `main_result` / `result` | 主结果及其英文别名，两者必须逐字段相等 |
+| `main_result.counts` | 候选数、保留、待定、排除、抑制的版本数、缺摘要数、k；`keep` 是全部最终 keep，`keep_counted` 只算 `group.counted=true` |
 | `main_result.ranked` | 阅读顺序（只含 counted 的 keep/pending） |
 | `main_result.tiers` | 三层清单；待定带 `review_question`，排除带 `rule` 与理由 |
 | `main_result.groups` | 重复/版本/同研究组 |
 | `candidates[]` | 逐条判断：`tier`、`relevance`、`rule`、`criteria_hits[]`、`confidence`、`confidence_basis`、`group`、`counted` |
 | `evidence[]` | 每条可回查引文：`candidate_id`、`criterion_id`、`anchor`、`quote`、`note` |
 | `uncertainty[]` | 待复核、缺失元数据、版本组、空输入、降级模式 |
+| `uncertainties[]` | `uncertainty` 的英文别名，逐项相等；`selfcheck.py` 断言该别名 |
 | `contract.field_status` | 契约字段映射结果与未映射项 |
 
 完整 schema 见 `references/output-schema.md`。

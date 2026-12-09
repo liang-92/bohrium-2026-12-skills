@@ -1,16 +1,16 @@
 {
   "schema": "literature-screening/package-audit",
   "scope": "all package files except audit/package.json itself; tree hashes cover raw bytes",
-  "file_count_excluding_this_file": 48,
-  "file_count_including_this_file": 49,
-  "total_bytes_excluding_this_file": 369135,
+  "file_count_excluding_this_file": 46,
+  "file_count_including_this_file": 47,
+  "total_bytes_excluding_this_file": 417045,
   "largest_file": {
     "path": "examples/example_result.json",
-    "bytes": 76661
+    "bytes": 80400
   },
   "extensions": {
-    ".json": 20,
-    ".md": 12,
+    ".json": 21,
+    ".md": 9,
     ".py": 14,
     ".sh": 1,
     ".txt": 1
@@ -20,7 +20,7 @@
   "json_errors": [],
   "nonstandard_json_constants": [],
   "absolute_path_hits": [],
-  "skill_tree_sha256": "2924ae8cd2d82877ab044f42309a4751dfcfc9682960ea3c26d76777cd8b12d2",
-  "skill_tree_files": 43,
+  "skill_tree_sha256": "ec63d4a17c15365b50fa2943e7718cfad8671b51739566e9e2fcd297332ed92b",
+  "skill_tree_files": 40,
   "tree_hash_method": "sha256 over sorted '<relpath>\\t<sha256(file)>\\n', raw bytes; excludes audit/ and EVIDENCE.md"
 }

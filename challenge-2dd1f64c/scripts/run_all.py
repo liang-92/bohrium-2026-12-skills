@@ -44,6 +44,42 @@ def _scrub(text, input_dir):
     return text
 
 
+def _empty_main(summary):
+    return {
+        "research_question": "",
+        "summary": summary,
+        "tiers": {"keep": [], "pending": [], "exclude": []},
+        "ranked": [],
+        "k": 0,
+        "k_ids": [],
+        "beyond_k": 0,
+        "groups": [],
+        "criteria": [],
+        "queries": [],
+        "counts": {
+            "candidates_total": 0,
+            "judged": 0,
+            "keep": 0,
+            "keep_counted": 0,
+            "pending": 0,
+            "excluded": 0,
+            "version_or_duplicate_suppressed": 0,
+            "missing_abstract": 0,
+            "missing_year": 0,
+            "annotation_conflicts": 0,
+            "k": 0,
+            "beyond_k": 0,
+        },
+        "scoring": {
+            "weights": {},
+            "formula": "not applied: no complete screening result",
+            "tie_break": "not applied: no ranked candidates",
+            "k_rule": "k = min(20, max(5, ceil(0.2 * n))); n = 0 -> k = 0",
+            "rounding": "two decimals",
+        },
+    }
+
+
 def _skeleton(case_id):
     return {
         "schema": "literature-screening/result",
@@ -52,21 +88,29 @@ def _skeleton(case_id):
         "status": "partial",
         "status_code": "runner_incomplete",
         "status_reason": "runner started; full result not written yet",
-        "main_result": {"counts": {}, "ranked": [], "tiers": {"keep": [], "pending": [], "exclude": []}, "k": 0, "k_ids": [], "beyond_k": 0, "groups": []},
+        "main_result": _empty_main("runner started; full result not written yet"),
+        "result": _empty_main("runner started; full result not written yet"),
         "candidates": [],
         "evidence": [],
         "uncertainty": [{
             "candidate_id": None,
-            "type": "partial_run",
+            "type": "note",
+            "reason": "the runner did not finish; this file is a skeleton",
+            "question": "Did the process time out or stop before writing the full result?",
+            "action": "rerun scripts/run_all.py; do not treat this skeleton as a screening result",
+        }],
+        "uncertainties": [{
+            "candidate_id": None,
+            "type": "note",
             "reason": "the runner did not finish; this file is a skeleton",
             "question": "Did the process time out or stop before writing the full result?",
             "action": "rerun scripts/run_all.py; do not treat this skeleton as a screening result",
         }],
         "change_log": [{"step": 0, "action": "start runner", "detail": "skeleton written before parsing"}],
         "input": {"case_keys": [], "task_md_present": False, "candidate_lists": [], "declared_issues": [], "unrecognised": []},
-        "determinism": {"digest": digest({"case_id": case_id, "status_code": "runner_incomplete"}), "method": "sha256 over case_id and skeleton status"},
+        "determinism": {"digest": digest({"case_id": case_id, "status_code": "runner_incomplete"})},
         "output_contract": None,
-        "contract": {"required_fields": [], "status_enum": [], "field_status": [], "unmapped_fields": [], "raw": None},
+        "contract": {"required_fields": [], "status_enum": [], "field_status": [], "unmapped_fields": []},
     }
 
 
@@ -83,15 +127,20 @@ def _failure_result(case_id, status_code, reason, detail, input_dir):
         "status": "unable",
         "status_code": status_code,
         "status_reason": reason,
-        "main_result": {
-            "counts": {}, "ranked": [], "k": 0, "k_ids": [], "beyond_k": 0,
-            "tiers": {"keep": [], "pending": [], "exclude": []}, "groups": [],
-        },
+        "main_result": _empty_main(reason),
+        "result": _empty_main(reason),
         "candidates": [],
         "evidence": [],
         "uncertainty": [{
             "candidate_id": None,
-            "type": status_code,
+            "type": "note",
+            "reason": reason,
+            "question": "Which input or pipeline condition produced this status?",
+            "action": "inspect the change_log and rerun; no judgments are claimed",
+        }],
+        "uncertainties": [{
+            "candidate_id": None,
+            "type": "note",
             "reason": reason,
             "question": "Which input or pipeline condition produced this status?",
             "action": "inspect the change_log and rerun; no judgments are claimed",
@@ -106,10 +155,9 @@ def _failure_result(case_id, status_code, reason, detail, input_dir):
         },
         "determinism": {
             "digest": digest({"case_id": case_id, "status_code": status_code, "reason": reason}),
-            "method": "sha256 over case_id, status_code and reason",
         },
         "output_contract": None,
-        "contract": {"required_fields": [], "status_enum": [], "field_status": [], "unmapped_fields": [], "raw": None},
+        "contract": {"required_fields": [], "status_enum": [], "field_status": [], "unmapped_fields": []},
     }
 
 
@@ -121,7 +169,8 @@ def _summary_line(case_id, status, code, metrics, out_dir):
         "status_code": code,
         "counts": {
             "candidates": metrics.get("candidates_total"),
-            "keep": metrics.get("keep_counted"),
+            "keep": metrics.get("keep"),
+            "keep_counted": metrics.get("keep_counted"),
             "pending": metrics.get("pending"),
             "exclude": metrics.get("excluded"),
             "k": metrics.get("k"),
@@ -217,8 +266,8 @@ def run(input_dir, work_dir, out_dir, overrides_path=None):
             problems, warnings = ["selfcheck crashed: %s: %s" % (type(exc).__name__, exc)], []
         _write_packet(out_dir, work_dir, result, problems, warnings)
 
-        print("[run_all] case=%s status=%s/%s candidates=%d keep=%d pending=%d exclude=%d k=%d"
-              % (case["case_id"], status, code, metrics["candidates_total"], metrics["keep_counted"],
+        print("[run_all] case=%s status=%s/%s candidates=%d keep=%d keep_counted=%d pending=%d exclude=%d k=%d"
+              % (case["case_id"], status, code, metrics["candidates_total"], metrics["keep"], metrics["keep_counted"],
                  metrics["pending"], metrics["excluded"], metrics["k"]))
         print("[run_all] wrote %s" % result_path)
         print(_summary_line(case["case_id"], status, code, metrics, out_dir))
@@ -253,6 +302,8 @@ def _status(case, judgments, ranked, notes):
 def _report(result):
     main = result["main_result"]
     counts = main.get("counts") or {}
+    rows = result.get("candidates") or []
+    suppressed = [row for row in rows if row.get("group") and not row.get("counted")]
     lines = [
         "# Literature screening report (generated)",
         "",
@@ -271,6 +322,16 @@ def _report(result):
     for key in ("candidates_total", "judged", "keep", "keep_counted", "pending", "excluded",
                 "version_or_duplicate_suppressed", "missing_abstract", "annotation_conflicts", "k", "beyond_k"):
         lines.append("| %s | %s |" % (key, counts.get(key, 0)))
+    if suppressed:
+        keep_suppressed = [row["candidate_id"] for row in suppressed if row.get("tier") == "keep"]
+        group_ids = sorted({(row.get("group") or {}).get("group_id") for row in suppressed if (row.get("group") or {}).get("group_id")})
+        lines.extend([
+            "",
+            "`keep` counts every final-tier keep row; `keep_counted` counts only rows with `group.counted=true`. "
+            "This run: keep=%s, keep_counted=%s; suppressed keep rows: %s; see change_log step 4 and the group line(s) %s below."
+            % (counts.get("keep", 0), counts.get("keep_counted", 0),
+               ", ".join(keep_suppressed) if keep_suppressed else "none", ", ".join(group_ids) if group_ids else "none"),
+        ])
     lines.extend(["", "## Reading list (top %d)" % counts.get("k", 0), "",
                   "| rank | id | score | tier | year | title |", "| --- | --- | --- | --- | --- | --- |"])
     for row in main.get("ranked", [])[: counts.get("k", 0)]:
@@ -295,13 +356,16 @@ def _report(result):
     groups = main.get("groups", [])
     if groups:
         for group in groups:
-            lines.append("- %s (%s): preferred `%s`, members %s" % (
+            lines.append("- %s (%s): preferred `%s`; %s" % (
                 group["group_id"], group["kind"], group["preferred"],
-                ", ".join("%s/%s" % (m["candidate_id"], m["role"]) for m in group["members"])))
+                ", ".join("%s/%s(counted=%s)" % (m["candidate_id"], m["role"],
+                                                  "true" if m["candidate_id"] == group["preferred"] else "false")
+                          for m in group["members"])))
     else:
         lines.append("- none")
     lines.extend(["", "## How the order was produced", "",
-                  "Score = 100 × (0.50·criteria + 0.20·topic + 0.10·evidence + 0.10·metadata + 0.10·recency) × (0.85 + 0.15·confidence) − penalty.",
+                  "Score = 100 × (0.20·criteria + 0.20·topic + 0.20·evidence + 0.20·metadata + 0.20·recency) × (0.85 + 0.15·confidence) − penalty.",
+                  "Weights are equal (0.20 each) because the case supplies no independent calibration labels; the formula is fixed and fully reproducible from `score_components`.",
                   "Ties are broken by score, year, evidence role, confidence, candidate id; k = min(20, max(5, ceil(0.2·n))).",
                   "Every tier comes from a named rule (R1–R8); every quote in `evidence` is checked against the record text.", ""])
     if result.get("uncertainty"):

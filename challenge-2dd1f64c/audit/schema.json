@@ -1,0 +1,1420 @@
+{
+  "schema": "literature-screening/schema-audit",
+  "rules": "references/output-schema.md",
+  "fixtures": [
+    {
+      "fixture": "case-01-clean",
+      "case_id": "EXAMPLE-CLEAN-01",
+      "status": "success",
+      "status_code": "complete",
+      "input_case_json_sha256": "268ff2189be193dbddbac98fb2948b4bd56d7035ce41ea3f87d2aaa53ad09048",
+      "input_tree_sha256": "59c62eda4f989a19616cf4e51b7d393ea44d6d0e193baf38d297d2b5d3bb8593",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "candidates": 9,
+      "result_bytes": 80400,
+      "packet_bytes": 1628,
+      "result_sha256": [
+        "f47e5e02dd85b55532c983a3af795895d99452bd1c1d519c62c3a13d386aaf45",
+        "f47e5e02dd85b55532c983a3af795895d99452bd1c1d519c62c3a13d386aaf45"
+      ],
+      "packet_sha256": [
+        "fe237cfd1bee88e26852111757895be731e312afb1008e121606741af255d3fc",
+        "fe237cfd1bee88e26852111757895be731e312afb1008e121606741af255d3fc"
+      ],
+      "deterministic": true,
+      "schema": {
+        "checks_total": 1812,
+        "checks_passed": 1812,
+        "checks_failed": 0,
+        "failures": [],
+        "warnings": []
+      },
+      "selfcheck_exit": 0,
+      "selfcheck_ok": true,
+      "top_level_fields": [
+        "candidates",
+        "case_id",
+        "change_log",
+        "contract",
+        "determinism",
+        "evidence",
+        "input",
+        "main_result",
+        "output_contract",
+        "result",
+        "schema",
+        "schema_version",
+        "status",
+        "status_code",
+        "status_reason",
+        "uncertainties",
+        "uncertainty"
+      ],
+      "core_fields_present": true,
+      "aliases": {
+        "main_result=result": true,
+        "uncertainty=uncertainties": true
+      },
+      "expected": {
+        "expected_path": "<package>\\examples\\case-01-clean\\expected.json",
+        "tiers": [
+          {
+            "candidate_id": "c001",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "c002",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "c003",
+            "expected": "pending",
+            "actual": "pending",
+            "ok": true
+          },
+          {
+            "candidate_id": "c004",
+            "expected": "exclude",
+            "actual": "exclude",
+            "ok": true
+          },
+          {
+            "candidate_id": "c005",
+            "expected": "exclude",
+            "actual": "exclude",
+            "ok": true
+          },
+          {
+            "candidate_id": "c006",
+            "expected": "exclude",
+            "actual": "exclude",
+            "ok": true
+          },
+          {
+            "candidate_id": "c007",
+            "expected": "exclude",
+            "actual": "exclude",
+            "ok": true
+          },
+          {
+            "candidate_id": "c008",
+            "expected": "pending",
+            "actual": "pending",
+            "ok": true
+          },
+          {
+            "candidate_id": "c009",
+            "expected": "exclude",
+            "actual": "exclude",
+            "ok": true
+          }
+        ],
+        "tier_mismatches": [],
+        "suppressed": [
+          {
+            "candidate_id": "c002",
+            "counted_expected": false,
+            "counted_actual": false,
+            "ok": true
+          }
+        ],
+        "ranked_expected": null,
+        "ranked_actual": [
+          "c001",
+          "c003",
+          "c008"
+        ],
+        "ranked_ok": true,
+        "ranked_first_expected": "c001",
+        "ranked_first_actual": "c001",
+        "ranked_first_ok": true,
+        "groups": [],
+        "groups_ok": true,
+        "baseline": null,
+        "required_gate": true,
+        "ok": true
+      },
+      "tie": {
+        "keys": [
+          "score desc",
+          "year desc",
+          "evidence_role order",
+          "confidence desc",
+          "candidate_id asc"
+        ],
+        "role_order": {
+          "journal_article": 0,
+          "review": 1,
+          "preprint": 2,
+          "protocol": 3,
+          "conference_abstract": 4,
+          "case_report": 5,
+          "unknown": 6,
+          "editorial": 7,
+          "erratum": 8
+        },
+        "rows": [
+          {
+            "candidate_id": "c001",
+            "score": 93.94,
+            "year": 2021,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.79,
+            "key": [
+              -93.94,
+              -2021,
+              0,
+              -0.79,
+              "c001"
+            ]
+          },
+          {
+            "candidate_id": "c003",
+            "score": 77.27,
+            "year": 2020,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.45,
+            "key": [
+              -77.27,
+              -2020,
+              0,
+              -0.45,
+              "c003"
+            ]
+          },
+          {
+            "candidate_id": "c008",
+            "score": 56.61,
+            "year": 2022,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.42,
+            "key": [
+              -56.61,
+              -2022,
+              0,
+              -0.42,
+              "c008"
+            ]
+          }
+        ],
+        "order_is_sorted": true
+      },
+      "top5": [
+        "c001",
+        "c003",
+        "c008"
+      ]
+    },
+    {
+      "fixture": "case-02-messy",
+      "case_id": "EXAMPLE-MESSY-02",
+      "status": "success",
+      "status_code": "complete",
+      "input_case_json_sha256": "99afcc6b055104c647aa08e17cf14cf188dab17ea795e45dfdba44678bfcc0c7",
+      "input_tree_sha256": "144e0138e7408f8dbeb8b9eae3dcf01d48a69081e671ec000ba8fc8017afa467",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "candidates": 12,
+      "result_bytes": 122748,
+      "packet_bytes": 1954,
+      "result_sha256": [
+        "a4dc4b5bc4647f59605b8b2f949854e8064818aabf49110704f8f09df5537b1c",
+        "a4dc4b5bc4647f59605b8b2f949854e8064818aabf49110704f8f09df5537b1c"
+      ],
+      "packet_sha256": [
+        "76e2119d7e33f314376d78b5c4c8c0c4e0831ad4928619c70ab1236b8d191698",
+        "76e2119d7e33f314376d78b5c4c8c0c4e0831ad4928619c70ab1236b8d191698"
+      ],
+      "deterministic": true,
+      "schema": {
+        "checks_total": 2473,
+        "checks_passed": 2473,
+        "checks_failed": 0,
+        "failures": [],
+        "warnings": []
+      },
+      "selfcheck_exit": 0,
+      "selfcheck_ok": true,
+      "top_level_fields": [
+        "candidates",
+        "case_id",
+        "change_log",
+        "contract",
+        "determinism",
+        "evidence",
+        "input",
+        "main_result",
+        "notes",
+        "output_contract",
+        "ranked_ids",
+        "result",
+        "schema",
+        "schema_version",
+        "screening_table",
+        "status",
+        "status_code",
+        "status_reason",
+        "uncertainties",
+        "uncertainty"
+      ],
+      "core_fields_present": true,
+      "aliases": {
+        "main_result=result": true,
+        "uncertainty=uncertainties": true
+      },
+      "expected": {
+        "expected_path": "<package>\\examples\\case-02-messy\\expected.json",
+        "tiers": [
+          {
+            "candidate_id": "m001",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "m002",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "m003",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "m004",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "m005",
+            "expected": "pending",
+            "actual": "pending",
+            "ok": true
+          },
+          {
+            "candidate_id": "m006",
+            "expected": "pending",
+            "actual": "pending",
+            "ok": true
+          },
+          {
+            "candidate_id": "m007",
+            "expected": "exclude",
+            "actual": "exclude",
+            "ok": true
+          },
+          {
+            "candidate_id": "m008",
+            "expected": "exclude",
+            "actual": "exclude",
+            "ok": true
+          },
+          {
+            "candidate_id": "m009",
+            "expected": "exclude",
+            "actual": "exclude",
+            "ok": true
+          },
+          {
+            "candidate_id": "m010",
+            "expected": "exclude",
+            "actual": "exclude",
+            "ok": true
+          },
+          {
+            "candidate_id": "m011",
+            "expected": "exclude",
+            "actual": "exclude",
+            "ok": true
+          },
+          {
+            "candidate_id": "m012",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          }
+        ],
+        "tier_mismatches": [],
+        "suppressed": [
+          {
+            "candidate_id": "m002",
+            "counted_expected": false,
+            "counted_actual": false,
+            "ok": true
+          },
+          {
+            "candidate_id": "m003",
+            "counted_expected": false,
+            "counted_actual": false,
+            "ok": true
+          },
+          {
+            "candidate_id": "m012",
+            "counted_expected": false,
+            "counted_actual": false,
+            "ok": true
+          }
+        ],
+        "ranked_expected": [
+          "m001",
+          "m004",
+          "m006",
+          "m005"
+        ],
+        "ranked_actual": [
+          "m001",
+          "m004",
+          "m006",
+          "m005"
+        ],
+        "ranked_ok": true,
+        "ranked_first_expected": "m001",
+        "ranked_first_actual": "m001",
+        "ranked_first_ok": true,
+        "groups": [
+          {
+            "expected": {
+              "kind": "version",
+              "preferred": "m001",
+              "members": [
+                "m001",
+                "m002",
+                "m003"
+              ],
+              "roles": {
+                "m001": "preferred",
+                "m002": "version",
+                "m003": "companion"
+              }
+            },
+            "actual": {
+              "kind": "version",
+              "preferred": "m001",
+              "members": [
+                "m001",
+                "m002",
+                "m003"
+              ],
+              "roles": {
+                "m001": "preferred",
+                "m002": "version",
+                "m003": "companion"
+              }
+            },
+            "ok": true
+          },
+          {
+            "expected": {
+              "kind": "duplicate",
+              "preferred": "m004",
+              "members": [
+                "m004",
+                "m012"
+              ],
+              "roles": {
+                "m004": "preferred",
+                "m012": "duplicate"
+              }
+            },
+            "actual": {
+              "kind": "duplicate",
+              "preferred": "m004",
+              "members": [
+                "m004",
+                "m012"
+              ],
+              "roles": {
+                "m004": "preferred",
+                "m012": "duplicate"
+              }
+            },
+            "ok": true
+          }
+        ],
+        "groups_ok": true,
+        "baseline": null,
+        "required_gate": true,
+        "ok": true
+      },
+      "tie": {
+        "keys": [
+          "score desc",
+          "year desc",
+          "evidence_role order",
+          "confidence desc",
+          "candidate_id asc"
+        ],
+        "role_order": {
+          "journal_article": 0,
+          "review": 1,
+          "preprint": 2,
+          "protocol": 3,
+          "conference_abstract": 4,
+          "case_report": 5,
+          "unknown": 6,
+          "editorial": 7,
+          "erratum": 8
+        },
+        "rows": [
+          {
+            "candidate_id": "m001",
+            "score": 88.91,
+            "year": 2022,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.79,
+            "key": [
+              -88.91,
+              -2022,
+              0,
+              -0.79,
+              "m001"
+            ]
+          },
+          {
+            "candidate_id": "m004",
+            "score": 86.39,
+            "year": 2020,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.79,
+            "key": [
+              -86.39,
+              -2020,
+              0,
+              -0.79,
+              "m004"
+            ]
+          },
+          {
+            "candidate_id": "m006",
+            "score": 67.33,
+            "year": 2019,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.48,
+            "key": [
+              -67.33,
+              -2019,
+              0,
+              -0.48,
+              "m006"
+            ]
+          },
+          {
+            "candidate_id": "m005",
+            "score": 62.48,
+            "year": null,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.6,
+            "key": [
+              -62.48,
+              0,
+              0,
+              -0.6,
+              "m005"
+            ]
+          }
+        ],
+        "order_is_sorted": true
+      },
+      "top5": [
+        "m001",
+        "m004",
+        "m006",
+        "m005"
+      ]
+    },
+    {
+      "fixture": "case-03-empty",
+      "case_id": "EXAMPLE-EMPTY-03",
+      "status": "partial",
+      "status_code": "empty_input",
+      "input_case_json_sha256": "044cce8e7e1c44fbc608fd8e9cfc4a65da8b8c753bccfe293a289c69ad14a27e",
+      "input_tree_sha256": "a5cf1addb467c8b2f1844c7135fdeffc72b00bcc87959b63f3c25a0f38c3ce45",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "candidates": 0,
+      "result_bytes": 10439,
+      "packet_bytes": 987,
+      "result_sha256": [
+        "8ad4d00dd72c13326b123741c83e41df426b94f576a668f2987adda34fa76628",
+        "8ad4d00dd72c13326b123741c83e41df426b94f576a668f2987adda34fa76628"
+      ],
+      "packet_sha256": [
+        "9222ac7d635c10f101a41b9dfe455bdb9993ee6b391fe9df9cdf5d704619aaa0",
+        "9222ac7d635c10f101a41b9dfe455bdb9993ee6b391fe9df9cdf5d704619aaa0"
+      ],
+      "deterministic": true,
+      "schema": {
+        "checks_total": 162,
+        "checks_passed": 162,
+        "checks_failed": 0,
+        "failures": [],
+        "warnings": []
+      },
+      "selfcheck_exit": 0,
+      "selfcheck_ok": true,
+      "top_level_fields": [
+        "candidates",
+        "case_id",
+        "change_log",
+        "contract",
+        "determinism",
+        "evidence",
+        "input",
+        "main_result",
+        "output_contract",
+        "result",
+        "schema",
+        "schema_version",
+        "status",
+        "status_code",
+        "status_reason",
+        "uncertainties",
+        "uncertainty"
+      ],
+      "core_fields_present": true,
+      "aliases": {
+        "main_result=result": true,
+        "uncertainty=uncertainties": true
+      },
+      "expected": {
+        "expected": null,
+        "ok": true
+      },
+      "tie": {
+        "keys": [
+          "score desc",
+          "year desc",
+          "evidence_role order",
+          "confidence desc",
+          "candidate_id asc"
+        ],
+        "role_order": {
+          "journal_article": 0,
+          "review": 1,
+          "preprint": 2,
+          "protocol": 3,
+          "conference_abstract": 4,
+          "case_report": 5,
+          "unknown": 6,
+          "editorial": 7,
+          "erratum": 8
+        },
+        "rows": [],
+        "order_is_sorted": true
+      },
+      "top5": []
+    },
+    {
+      "fixture": "case-04-keyed",
+      "case_id": "EXAMPLE-KEYED-04",
+      "status": "success",
+      "status_code": "complete",
+      "input_case_json_sha256": "26c6585bf2ccd77fd0b1f8f4a113281379f801cafc1b5e2db163d68e7edcf6cc",
+      "input_tree_sha256": "c3e22f6b2dff052c4efa6baa624a93f068f81565f599f6aaf33242bb7b4da96c",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "candidates": 3,
+      "result_bytes": 23104,
+      "packet_bytes": 1153,
+      "result_sha256": [
+        "6936e1907e7482cd496439c7c9cb19ac36384c58f957fe7762a53fce12c9d00a",
+        "6936e1907e7482cd496439c7c9cb19ac36384c58f957fe7762a53fce12c9d00a"
+      ],
+      "packet_sha256": [
+        "b29e38f5e4463bbd78da66d0bfe08e22dc7b7591c058ad68fb437c854e0a8f82",
+        "b29e38f5e4463bbd78da66d0bfe08e22dc7b7591c058ad68fb437c854e0a8f82"
+      ],
+      "deterministic": true,
+      "schema": {
+        "checks_total": 556,
+        "checks_passed": 556,
+        "checks_failed": 0,
+        "failures": [],
+        "warnings": []
+      },
+      "selfcheck_exit": 0,
+      "selfcheck_ok": true,
+      "top_level_fields": [
+        "candidates",
+        "case_id",
+        "change_log",
+        "contract",
+        "determinism",
+        "evidence",
+        "input",
+        "main_result",
+        "output_contract",
+        "result",
+        "schema",
+        "schema_version",
+        "status",
+        "status_code",
+        "status_reason",
+        "uncertainties",
+        "uncertainty"
+      ],
+      "core_fields_present": true,
+      "aliases": {
+        "main_result=result": true,
+        "uncertainty=uncertainties": true
+      },
+      "expected": {
+        "expected_path": "<package>\\examples\\case-04-keyed\\expected.json",
+        "tiers": [
+          {
+            "candidate_id": "k001",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "k002",
+            "expected": "exclude",
+            "actual": "exclude",
+            "ok": true
+          },
+          {
+            "candidate_id": "k003",
+            "expected": "exclude",
+            "actual": "exclude",
+            "ok": true
+          }
+        ],
+        "tier_mismatches": [],
+        "suppressed": [],
+        "ranked_expected": null,
+        "ranked_actual": [
+          "k001"
+        ],
+        "ranked_ok": true,
+        "ranked_first_expected": "k001",
+        "ranked_first_actual": "k001",
+        "ranked_first_ok": true,
+        "groups": [],
+        "groups_ok": true,
+        "baseline": null,
+        "required_gate": true,
+        "ok": true
+      },
+      "tie": {
+        "keys": [
+          "score desc",
+          "year desc",
+          "evidence_role order",
+          "confidence desc",
+          "candidate_id asc"
+        ],
+        "role_order": {
+          "journal_article": 0,
+          "review": 1,
+          "preprint": 2,
+          "protocol": 3,
+          "conference_abstract": 4,
+          "case_report": 5,
+          "unknown": 6,
+          "editorial": 7,
+          "erratum": 8
+        },
+        "rows": [
+          {
+            "candidate_id": "k001",
+            "score": 93.22,
+            "year": 2021,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.74,
+            "key": [
+              -93.22,
+              -2021,
+              0,
+              -0.74,
+              "k001"
+            ]
+          }
+        ],
+        "order_is_sorted": true
+      },
+      "top5": [
+        "k001"
+      ]
+    },
+    {
+      "fixture": "case-05-all-tied",
+      "case_id": "EXAMPLE-TIED-05",
+      "status": "success",
+      "status_code": "complete",
+      "input_case_json_sha256": "773f678d45113004e8e217822f88c8df98a7134f1106d68cc30fe1dd9cb63210",
+      "input_tree_sha256": "69c307e896f460da26526fec7185eaca6e883b507c7002b9210400795e59c3b9",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "candidates": 3,
+      "result_bytes": 24573,
+      "packet_bytes": 1375,
+      "result_sha256": [
+        "7c565fb4527651497a52c5c13eac55e80351dd6a4c483ddb550e38f4c9cfed66",
+        "7c565fb4527651497a52c5c13eac55e80351dd6a4c483ddb550e38f4c9cfed66"
+      ],
+      "packet_sha256": [
+        "8fcd13ccd12ff9c4af717cc59237aefebb744103be5217b98310db627d561e7e",
+        "8fcd13ccd12ff9c4af717cc59237aefebb744103be5217b98310db627d561e7e"
+      ],
+      "deterministic": true,
+      "schema": {
+        "checks_total": 601,
+        "checks_passed": 601,
+        "checks_failed": 0,
+        "failures": [],
+        "warnings": []
+      },
+      "selfcheck_exit": 0,
+      "selfcheck_ok": true,
+      "top_level_fields": [
+        "candidates",
+        "case_id",
+        "change_log",
+        "contract",
+        "determinism",
+        "evidence",
+        "input",
+        "main_result",
+        "output_contract",
+        "result",
+        "schema",
+        "schema_version",
+        "status",
+        "status_code",
+        "status_reason",
+        "uncertainties",
+        "uncertainty"
+      ],
+      "core_fields_present": true,
+      "aliases": {
+        "main_result=result": true,
+        "uncertainty=uncertainties": true
+      },
+      "expected": {
+        "expected_path": "<package>\\examples\\case-05-all-tied\\expected.json",
+        "tiers": [
+          {
+            "candidate_id": "t001",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "t002",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "t003",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          }
+        ],
+        "tier_mismatches": [],
+        "suppressed": [],
+        "ranked_expected": [
+          "t001",
+          "t002",
+          "t003"
+        ],
+        "ranked_actual": [
+          "t001",
+          "t002",
+          "t003"
+        ],
+        "ranked_ok": true,
+        "ranked_first_expected": null,
+        "ranked_first_actual": "t001",
+        "ranked_first_ok": true,
+        "groups": [],
+        "groups_ok": true,
+        "baseline": null,
+        "required_gate": true,
+        "ok": true
+      },
+      "tie": {
+        "keys": [
+          "score desc",
+          "year desc",
+          "evidence_role order",
+          "confidence desc",
+          "candidate_id asc"
+        ],
+        "role_order": {
+          "journal_article": 0,
+          "review": 1,
+          "preprint": 2,
+          "protocol": 3,
+          "conference_abstract": 4,
+          "case_report": 5,
+          "unknown": 6,
+          "editorial": 7,
+          "erratum": 8
+        },
+        "rows": [
+          {
+            "candidate_id": "t001",
+            "score": 96.1,
+            "year": 2022,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.74,
+            "key": [
+              -96.1,
+              -2022,
+              0,
+              -0.74,
+              "t001"
+            ]
+          },
+          {
+            "candidate_id": "t002",
+            "score": 96.1,
+            "year": 2022,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.74,
+            "key": [
+              -96.1,
+              -2022,
+              0,
+              -0.74,
+              "t002"
+            ]
+          },
+          {
+            "candidate_id": "t003",
+            "score": 96.1,
+            "year": 2022,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.74,
+            "key": [
+              -96.1,
+              -2022,
+              0,
+              -0.74,
+              "t003"
+            ]
+          }
+        ],
+        "order_is_sorted": true
+      },
+      "top5": [
+        "t001",
+        "t002",
+        "t003"
+      ]
+    },
+    {
+      "fixture": "case-06-tie-ladder",
+      "case_id": "EXAMPLE-TIE-LADDER-06",
+      "status": "success",
+      "status_code": "complete",
+      "input_case_json_sha256": "043361daa51993cf9580b9e1361fbe4aff3b7f4eb0b0984f17cfe5447ffa8347",
+      "input_tree_sha256": "d2de33378a8e025c7c42df8c20cd9c064a67c3c03db7d48459c8af16c9eecdad",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "candidates": 5,
+      "result_bytes": 28414,
+      "packet_bytes": 1638,
+      "result_sha256": [
+        "05f4ba1cd15d9bdae717e1bf7bee02687fe1f3b97053fed678b4c40dd34aef53",
+        "05f4ba1cd15d9bdae717e1bf7bee02687fe1f3b97053fed678b4c40dd34aef53"
+      ],
+      "packet_sha256": [
+        "43085a987845f02b02350a788af55331dffe00cf07adde67f8c4117361eff053",
+        "43085a987845f02b02350a788af55331dffe00cf07adde67f8c4117361eff053"
+      ],
+      "deterministic": true,
+      "schema": {
+        "checks_total": 744,
+        "checks_passed": 744,
+        "checks_failed": 0,
+        "failures": [],
+        "warnings": []
+      },
+      "selfcheck_exit": 0,
+      "selfcheck_ok": true,
+      "top_level_fields": [
+        "candidates",
+        "case_id",
+        "change_log",
+        "contract",
+        "determinism",
+        "evidence",
+        "input",
+        "main_result",
+        "output_contract",
+        "result",
+        "schema",
+        "schema_version",
+        "status",
+        "status_code",
+        "status_reason",
+        "uncertainties",
+        "uncertainty"
+      ],
+      "core_fields_present": true,
+      "aliases": {
+        "main_result=result": true,
+        "uncertainty=uncertainties": true
+      },
+      "expected": {
+        "expected_path": "<package>\\examples\\case-06-tie-ladder\\expected.json",
+        "tiers": [
+          {
+            "candidate_id": "x004",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "x001",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "x002",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "x005",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "x003",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          }
+        ],
+        "tier_mismatches": [],
+        "suppressed": [],
+        "ranked_expected": [
+          "x004",
+          "x001",
+          "x002",
+          "x005",
+          "x003"
+        ],
+        "ranked_actual": [
+          "x004",
+          "x001",
+          "x002",
+          "x005",
+          "x003"
+        ],
+        "ranked_ok": true,
+        "ranked_first_expected": "x004",
+        "ranked_first_actual": "x004",
+        "ranked_first_ok": true,
+        "groups": [],
+        "groups_ok": true,
+        "baseline": null,
+        "required_gate": true,
+        "ok": true
+      },
+      "tie": {
+        "keys": [
+          "score desc",
+          "year desc",
+          "evidence_role order",
+          "confidence desc",
+          "candidate_id asc"
+        ],
+        "role_order": {
+          "journal_article": 0,
+          "review": 1,
+          "preprint": 2,
+          "protocol": 3,
+          "conference_abstract": 4,
+          "case_report": 5,
+          "unknown": 6,
+          "editorial": 7,
+          "erratum": 8
+        },
+        "rows": [
+          {
+            "candidate_id": "x004",
+            "score": 96.1,
+            "year": 2024,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.74,
+            "key": [
+              -96.1,
+              -2024,
+              0,
+              -0.74,
+              "x004"
+            ]
+          },
+          {
+            "candidate_id": "x001",
+            "score": 96.1,
+            "year": 2022,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.74,
+            "key": [
+              -96.1,
+              -2022,
+              0,
+              -0.74,
+              "x001"
+            ]
+          },
+          {
+            "candidate_id": "x002",
+            "score": 96.1,
+            "year": 2022,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.74,
+            "key": [
+              -96.1,
+              -2022,
+              0,
+              -0.74,
+              "x002"
+            ]
+          },
+          {
+            "candidate_id": "x005",
+            "score": 96.1,
+            "year": 2022,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.74,
+            "key": [
+              -96.1,
+              -2022,
+              0,
+              -0.74,
+              "x005"
+            ]
+          },
+          {
+            "candidate_id": "x003",
+            "score": 96.1,
+            "year": 2022,
+            "role": "review",
+            "role_order": 1,
+            "confidence": 0.74,
+            "key": [
+              -96.1,
+              -2022,
+              1,
+              -0.74,
+              "x003"
+            ]
+          }
+        ],
+        "order_is_sorted": true
+      },
+      "top5": [
+        "x004",
+        "x001",
+        "x002",
+        "x005",
+        "x003"
+      ]
+    },
+    {
+      "fixture": "case-07-baseline-tied",
+      "case_id": "EXAMPLE-BASELINE-TIE-07",
+      "status": "partial",
+      "status_code": "missing_criteria",
+      "input_case_json_sha256": "ea0dc1b60ce6d437acc459909c63f171a8d76f4d3c08e55b96fc27a7b5cd9538",
+      "input_tree_sha256": "26cc55bbedab404e030c71982417b93ba90b4d45a3243dc3e7f8a77d5d66419e",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "candidates": 5,
+      "result_bytes": 16775,
+      "packet_bytes": 1654,
+      "result_sha256": [
+        "3c4f1b237de068a3b82e83d341c29fc287fb524b26e74f45e7612cf9afe10d4b",
+        "3c4f1b237de068a3b82e83d341c29fc287fb524b26e74f45e7612cf9afe10d4b"
+      ],
+      "packet_sha256": [
+        "7895c753e4a64b531d5f52facba16eeabf493e3f5a5ff71b9b41fa428863d770",
+        "7895c753e4a64b531d5f52facba16eeabf493e3f5a5ff71b9b41fa428863d770"
+      ],
+      "deterministic": true,
+      "schema": {
+        "checks_total": 457,
+        "checks_passed": 457,
+        "checks_failed": 0,
+        "failures": [],
+        "warnings": []
+      },
+      "selfcheck_exit": 0,
+      "selfcheck_ok": true,
+      "top_level_fields": [
+        "candidates",
+        "case_id",
+        "change_log",
+        "contract",
+        "determinism",
+        "evidence",
+        "input",
+        "main_result",
+        "output_contract",
+        "result",
+        "schema",
+        "schema_version",
+        "status",
+        "status_code",
+        "status_reason",
+        "uncertainties",
+        "uncertainty"
+      ],
+      "core_fields_present": true,
+      "aliases": {
+        "main_result=result": true,
+        "uncertainty=uncertainties": true
+      },
+      "expected": {
+        "expected_path": "<package>\\examples\\case-07-baseline-tied\\expected_baseline.json",
+        "tiers": [
+          {
+            "candidate_id": "b002",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "b001",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "b003",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "b004",
+            "expected": "keep",
+            "actual": "keep",
+            "ok": true
+          },
+          {
+            "candidate_id": "b005",
+            "expected": "exclude",
+            "actual": "pending",
+            "ok": false
+          }
+        ],
+        "tier_mismatches": [
+          "b005"
+        ],
+        "suppressed": [],
+        "ranked_expected": [
+          "b002",
+          "b001",
+          "b003",
+          "b004",
+          "b005"
+        ],
+        "ranked_actual": [
+          "b002",
+          "b001",
+          "b003",
+          "b004",
+          "b005"
+        ],
+        "ranked_ok": true,
+        "ranked_first_expected": "b002",
+        "ranked_first_actual": "b002",
+        "ranked_first_ok": true,
+        "groups": [],
+        "groups_ok": true,
+        "baseline": {
+          "baseline": {
+            "exit_code": 0,
+            "comparison": {
+              "expected": "expected_baseline.json",
+              "tier_accuracy": 1.0,
+              "tier_matches": 5,
+              "tier_total": 5,
+              "top1_expected": "b002",
+              "top1_match": true
+            },
+            "top1": "b002"
+          },
+          "base_agent": {
+            "exit_code": 0,
+            "comparison": {
+              "expected": "expected_baseline.json",
+              "tier_accuracy": 1.0,
+              "tier_matches": 5,
+              "tier_total": 5,
+              "top1_expected": "b002",
+              "top1_match": true
+            },
+            "top1": "b002"
+          }
+        },
+        "required_gate": true,
+        "ok": true
+      },
+      "tie": {
+        "keys": [
+          "score desc",
+          "year desc",
+          "evidence_role order",
+          "confidence desc",
+          "candidate_id asc"
+        ],
+        "role_order": {
+          "journal_article": 0,
+          "review": 1,
+          "preprint": 2,
+          "protocol": 3,
+          "conference_abstract": 4,
+          "case_report": 5,
+          "unknown": 6,
+          "editorial": 7,
+          "erratum": 8
+        },
+        "rows": [
+          {
+            "candidate_id": "b002",
+            "score": 72.8,
+            "year": 2024,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.4,
+            "key": [
+              -72.8,
+              -2024,
+              0,
+              -0.4,
+              "b002"
+            ]
+          },
+          {
+            "candidate_id": "b001",
+            "score": 72.8,
+            "year": 2022,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.4,
+            "key": [
+              -72.8,
+              -2022,
+              0,
+              -0.4,
+              "b001"
+            ]
+          },
+          {
+            "candidate_id": "b003",
+            "score": 72.8,
+            "year": 2022,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.4,
+            "key": [
+              -72.8,
+              -2022,
+              0,
+              -0.4,
+              "b003"
+            ]
+          },
+          {
+            "candidate_id": "b004",
+            "score": 72.8,
+            "year": 2022,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.4,
+            "key": [
+              -72.8,
+              -2022,
+              0,
+              -0.4,
+              "b004"
+            ]
+          },
+          {
+            "candidate_id": "b005",
+            "score": 34.4,
+            "year": 2024,
+            "role": "journal_article",
+            "role_order": 0,
+            "confidence": 0.4,
+            "key": [
+              -34.4,
+              -2024,
+              0,
+              -0.4,
+              "b005"
+            ]
+          }
+        ],
+        "order_is_sorted": true
+      },
+      "top5": [
+        "b002",
+        "b001",
+        "b003",
+        "b004",
+        "b005"
+      ]
+    }
+  ],
+  "totals": {
+    "checks_total": 6805,
+    "checks_passed": 6805,
+    "checks_failed": 0
+  },
+  "all_schema_ok": true,
+  "all_expected_ok": true,
+  "all_deterministic": true,
+  "all_ok": true
+}

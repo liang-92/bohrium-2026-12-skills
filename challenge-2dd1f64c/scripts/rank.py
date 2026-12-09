@@ -11,11 +11,11 @@ from common import clamp, round2
 from facets import topic_coverage
 
 WEIGHTS = {
-    "criteria": 0.50,
+    "criteria": 0.20,
     "topic": 0.20,
-    "evidence": 0.10,
-    "metadata": 0.10,
-    "recency": 0.10,
+    "evidence": 0.20,
+    "metadata": 0.20,
+    "recency": 0.20,
 }
 
 CONSTRAINT_KINDS = ("year", "design", "species", "type", "sample")

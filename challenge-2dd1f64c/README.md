@@ -20,7 +20,7 @@ python3 scripts/selftest.py
 # 干净目录重放平台入口（5 个 fixture）
 python3 scripts/replay_platform.py
 
-# Skill / 标题基线 / 基础 Agent 三方对照
+# Skill / 标题词面 / 标题+摘要代理三方对照（后者不是官方基础 Agent）
 python3 scripts/compare.py
 ```
 
@@ -30,7 +30,7 @@ python3 scripts/compare.py
 
 | 文件 | 内容 |
 |---|---|
-| `/app/output/result.json` | 契约字段 + 逐条判断 + 证据 + 不确定性 + 变更记录 |
+| `/app/output/result.json` | 契约字段 + 逐条判断 + 证据 + 不确定性 + 变更记录；含 `result`/`uncertainties` 英文别名，二者与 `main_result`/`uncertainty` 逐字段相等 |
 | `/app/output/judge_packet.json` | 评分器视图：分层 id、完整阅读顺序、计数、组、证据覆盖、自检（≤20 KB） |
 | `/app/output/screening_report.md` | 人读版报告：计数、top-k、待复核、排除理由、版本组 |
 | `/app/work/judgments.json` | 中间判定（条款命中、分组、排序），便于复核 |
@@ -45,10 +45,10 @@ README.md                   本文件
 EVIDENCE.md                 评分维度逐行证据索引（指向可复跑产物）
 NOTES.md                    自测记录、已知限制、提交清单
 COLD_AUDIT.md               建包前的冷启动审计（五个最容易做错的点）
-SUBMISSION.md               提交摘要、平台入口、产物表
 GITHUB_URL.txt              GitHub 公开作品链接
 run.sh                      平台一键入口（定位目录、python3/python、结果优先）
 audit/
+  schema.json               7 个 fixture 按 references/output-schema.md 的逐字段校验、输入哈希、两次结果哈希、expected 对比与平局键
   package.json              文件数/字节/类型/UTF-8/JSON/符号链接/树指纹
   contract.json             7 个 fixture 的契约字段、case_id、覆盖、自检、时延
   determinism.json          同一输入两次运行的结果与 packet 哈希
@@ -69,8 +69,8 @@ scripts/
   selfcheck.py              交付前结构/覆盖/引文/排序检查
   selftest.py               5 fixture × 两遍 + 全同分 + 基线同分 + tie-pressure 五级键
   baseline.py               title-only 基线（默认可解析 JSON 输出）
-  base_agent.py             基础 Agent 代理：标题+摘要词项覆盖，无条款/去重/证据
-  compare.py                Skill / 基线 / 基础 Agent 三方对照，生成 comparison.json/md
+  base_agent.py             标题+摘要词项代理（非官方基础 Agent），无条款/去重/证据
+  compare.py                Skill / 标题词面 / 标题+摘要代理对照，生成 comparison.json
   replay_platform.py        干净目录重放平台入口并校验 result/selfcheck/judge_packet
 examples/
   case-01-clean/            合成案例 + expected.json（干净集，9 条）
@@ -81,8 +81,7 @@ examples/
   case-06-tie-ladder/       分数全同、年份/角色/ID 逐级破平（端到端平局夹具）
   case-07-baseline-tied/    基线同分夹具 + expected_baseline.json（年份/ID 破平）
   tie-pressure/rows.json    全部同分 / 同分同年 / 同分同角色 / 同分同置信度
-  comparison.json/md        Skill / 基线 / 基础 Agent 的可复跑对照
-  baseline-comparison.md    旧版两方对照记录（保留历史）
+  comparison.json           Skill / 标题词面 / 标题+摘要代理的可复跑对照（JSON）
   example_result.json       case-01 的示例输出，标明 EXAMPLE
   example_screening_report.md  case-01 的人读版示例报告
 ```
@@ -95,6 +94,7 @@ examples/
 - 纳排标准可以是数组、字符串或 `{inclusion, exclusion}`；中英文均可。
 - `output_contract` 可在顶层，也可在 `output_contract.result_json.required_fields`。
 - 字段名不认识时会写进 `input.unrecognised`，不静默丢弃。
+- 打分使用五项等权 0.20；`score_components` 可直接复算，不引用未披露的标定权重。
 
 ## 已知限制
 

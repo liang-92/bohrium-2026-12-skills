@@ -1,8 +1,8 @@
 """Run the Skill, the title-only baseline and the base-Agent proxy on fixtures.
 
-This produces the local comparison table used in ``examples/comparison.md``.
-It is a reproducibility check, not a platform score: the official fixed cases
-and the platform's own base Agent are not available in this repository.
+This produces the local comparison JSON used for the fixture checks. It is
+not a platform score: the official fixed cases and the platform's own base
+Agent are not available in this repository.
 
 Usage:
     python3 scripts/compare.py
@@ -175,11 +175,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Compare Skill, baseline and base-Agent proxy")
     parser.add_argument("--fixtures", nargs="*", default=None)
     parser.add_argument("--out", default=os.path.join(EXAMPLES, "comparison.json"))
-    parser.add_argument("--md", default=os.path.join(EXAMPLES, "comparison.md"))
+    parser.add_argument("--md", default=None, help="optional Markdown output path; default writes JSON only")
     args = parser.parse_args(argv)
     report = run(args.fixtures)
     write_json(args.out, report)
-    write_text(args.md, _markdown(report))
+    if args.md:
+        write_text(args.md, _markdown(report))
     print(dumps_line({"event": "comparison_summary", **report["aggregate"]}))
     return 0
 

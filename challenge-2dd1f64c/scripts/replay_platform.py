@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 EXAMPLES = os.path.join(ROOT, "examples")
 FIXTURES = ("case-01-clean", "case-02-messy", "case-03-empty", "case-04-keyed", "case-06-tie-ladder")
-COPY_ITEMS = ("SKILL.md", "README.md", "NOTES.md", "SUBMISSION.md", "scripts", "references", "examples")
+COPY_ITEMS = ("SKILL.md", "README.md", "NOTES.md", "scripts", "references", "examples")
 
 
 def _sha256(path):

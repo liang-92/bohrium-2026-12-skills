@@ -13,14 +13,20 @@
 | `status_code` | string | 是 | 内部状态：`complete`、`complete_with_notes`、`empty_input`、`missing_criteria`、`metadata_poor`、`partial_parse`、`input_unreadable` 等 |
 | `status_reason` | string | 是 | 一句话说明为什么是这个状态 |
 | `main_result` | object | 是 | 主结果，见下 |
+| `result` | object | 是 | `main_result` 的英文别名；必须与 `main_result` 逐字段相等，不得另造内容 |
 | `candidates` | array | 是 | 逐条判断，覆盖全部输入 |
 | `evidence` | array | 是 | 可回查引文与锚点 |
 | `uncertainty` | array | 是 | 待复核、缺失、降级、空输入 |
+| `uncertainties` | array | 是 | `uncertainty` 的英文别名；必须与 `uncertainty` 逐项相等 |
 | `change_log` | array | 是 | 处理步骤（不含时间戳，保证可复现） |
 | `input` | object | 是 | 输入键、任务文件、候选列表位置、声明的问题、未识别项 |
 | `determinism` | object | 是 | `digest`：case_id + k + (id, tier, score) 的 sha256 |
 | `output_contract` | object/null | 是 | 原样回显 case 的契约 |
 | `contract` | object | 是 | `required_fields`、`status_enum`、`field_status`、`unmapped_fields` |
+
+当前顶层键共 17 个：`schema`、`schema_version`、`case_id`、`status`、`status_code`、`status_reason`、`main_result`、`result`、`candidates`、`evidence`、`uncertainty`、`uncertainties`、`change_log`、`input`、`determinism`、`output_contract`、`contract`。
+
+评审最小读取集为五个字段：`case_id`、`status`、`main_result`、`evidence`、`uncertainty`。`result` 与 `uncertainties` 是兼容别名；`selfcheck.py` 断言 `result == main_result`、`uncertainties == uncertainty`，并输出 `top_level_fields`、`core_fields_present`、`aliases` 三项证据。
 
 ## judge_packet.json
 
@@ -48,11 +54,11 @@
   "research_question": "…",
   "summary": "Screened 9 candidate records against 6 criteria: …",
   "tiers": {
-    "keep": [{"candidate_id": "c001", "score": 92.1, "rank": 1}],
-    "pending": [{"candidate_id": "c003", "score": 71.95, "rank": 2, "review_question": "…"}],
+    "keep": [{"candidate_id": "c001", "score": 93.94, "rank": 1}],
+    "pending": [{"candidate_id": "c003", "score": 77.27, "rank": 2, "review_question": "…"}],
     "exclude": [{"candidate_id": "c004", "rule": "R2", "reason": "…"}]
   },
-  "ranked": [{"rank": 1, "candidate_id": "c001", "score": 92.1, "tier": "keep", "title": "…"}],
+  "ranked": [{"rank": 1, "candidate_id": "c001", "score": 93.94, "tier": "keep", "title": "…"}],
   "k": 3,
   "k_ids": ["c001", "c003", "c008"],
   "beyond_k": 0,
@@ -60,11 +66,11 @@
   "criteria": [],
   "queries": [],
   "counts": {},
-  "scoring": {"weights": {}, "formula": "…", "tie_break": "…", "k_rule": "…", "rounding": "two decimals"}
+  "scoring": {"weights": {"criteria": 0.20, "topic": 0.20, "evidence": 0.20, "metadata": 0.20, "recency": 0.20}, "formula": "…", "tie_break": "…", "k_rule": "…", "rounding": "two decimals"}
 }
 ```
 
-`counts` 字段：`candidates_total`、`judged`、`keep`、`keep_counted`、`pending`、`excluded`、`version_or_duplicate_suppressed`、`missing_abstract`、`missing_year`、`annotation_conflicts`、`k`、`beyond_k`。
+`counts` 字段：`candidates_total`、`judged`、`keep`、`keep_counted`、`pending`、`excluded`、`version_or_duplicate_suppressed`、`missing_abstract`、`missing_year`、`annotation_conflicts`、`k`、`beyond_k`。`keep` 统计所有最终 tier 为 `keep` 的行；`keep_counted` 只统计 `group.counted=true` 的行，因此版本/重复组中的非首选成员会让两者出现差值；该差值必须能在 `change_log` 第 4 步和 `screening_report.md` 的组行中逐条回查。
 
 ## candidates[]
 
@@ -79,7 +85,7 @@
   "publication_type": "journal_article",
   "tier": "keep",
   "relevance": "direct",
-  "score": 92.1,
+  "score": 93.94,
   "rank": 1,
   "rank_in_tier": 1,
   "rule": "R4",
@@ -156,3 +162,4 @@
 - 不写时间戳、随机数、环境信息；重复运行必须字节一致。
 - 不写平台分数、召回率、准确率或人工复核记录；没有实测就不写。
 - `case_id` 与契约字段必须原样保留，不改名、不嵌套。
+- `year`、`score`、`rank`、`rank_in_tier`、`source_index`、`group` 在元数据缺失、候选被排除或版本组成员被抑制时为 `null`；字段仍然存在，类型按“值或 `null`”校验。`uncertainty[].candidate_id` 对空输入/缺标准类全局问题同样为 `null`。
