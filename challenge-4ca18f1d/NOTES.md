@@ -1,111 +1,50 @@
-# 设计、自测与风险
+# improve-20261205 设计、自测与风险
 
-## 1. 设计取舍
+## 1. 本版目标
 
-1. **先建可定位语料，再抽词**：`corpus.py` 把材料切成带 `file/page/section/para` 的块。没有位置的“术语”不收录，避免“看起来很顺但回不到原文”。
-2. **词表只做先验，不冒充证据**：`lexicon.csv` 提供标准译名与一句话定义，`definition_basis=lexicon_prior` 明确标注；原文证据由 `evidence.json` 单独承担。两者分开，评审能看出哪部分是抄标准、哪部分是原文用法。
-3. **一义一词 + 错译单列**：`variants` 只放可接受写法，`wrong` 放明确错误并写四类原因（概念/尺度/语序/范围错位）。`misconceptions.csv` 把本领域最常见的 14 组错译对固化为可执行规则，旧表审核先查这张表。
-4. **旧表审核先判重复再判错译**：重复按词表条目 ID → 中文词形 → （仅中文为空时）英文词形三级判定；避免“孔宽 / pore diameter”因为英文错译被误判成“孔容”的重复行。
-5. **维护保留版本链**：C03 的每次修改写 `changes.json` 的 `before` / `after` / `reason` / `basis`，合并只改指向、不删 ID；未取得全文写 `uncertainty`，不静默降级。
-6. **四态判定跟产物走**：C02 以“数量目标是否达到 + 是否有可回查术语”判；C01 以“是否还有待补证”判；C03 以“是否还有未解决不确定项”判。`partial` 必须配 `uncertainty`。
-7. **自检独立于生成**：`selfcheck.py` 重新读产物、重新在材料里搜引句、重新数 CSV 行数，不信任生成时的声明；`--selftest` 用 10 个夹具证明它能拦住常见造假。
+从 `submissions/challenge-4ca18f1d`（81 分版本）复制，叠加 `fix-20261205` 的 CSV/JSON 校验与 C03 请求映射，再把 C02 从“目标 6 条、主表 19 条”改成“主表严格 6 条、覆盖池 19 条（补充 13 条不混入主表）”。
 
-## 2. 脚本
+## 2. 关键设计
 
-| 脚本 | 作用 |
-| --- | --- |
-| `common.py` | 文本归一化、JSON/CSV 读写、引句截取、SHA-256 |
-| `locate.py` | 定位 `input.json`，归一化旧表/旧证据/变更请求/来源 |
-| `corpus.py` | 材料切块，保留页码、章节、段号；JSON 来源卡与 Markdown 都支持 |
-| `lexicon.py` | 载入 68 条领域词表，最长匹配，避免“微孔孔容”被拆成“孔容” |
-| `extract.py` | 抽词、配证据、判 `mapping_basis` 与 `confidence`；发现词表外的括注对 |
-| `audit.py` | C01/C03 审核：重复、错译、缺证据、悬空证据、引文不可回查、定义/边界 |
-| `maintain.py` | C03 七类变更请求处理（含删除），写 `changes.json` |
-| `pipeline.py` | 组包、判状态、写 10 个产物 |
-| `run.py` | 命令行入口，自动定位输入与 `/app/output` |
-| `selfcheck.py` | 契约、引文、CSV、路径、体量检查；10 个自检夹具 |
+1. **C02 主表不超发**：主表严格 `quantity_target` 条，6 个主题各 1 条代表词；`core_terms` 固定为 PM006 / PM013 / PM018 / PM022 / PM028 / PM021。
+2. **覆盖池单独存放**：`coverage_pool` 保存 19 条有证据候选，每条有 `covered_by` 和布尔 `in_main`；主表 6 条 `in_main=true`，补充 13 条 `in_main=false`，不写入 `terms.json` / `terms.csv`，不计入主表数量。
+3. **可逐条复核**：`summary.md` 输出“目标 6 条 → 实际 6 条”，并逐条列出 19 条的“主表/补充”和 `covered_by`，直接消除“目标 6 却混入 19”的超发歧义。
+4. **C03 请求闭环**：`requests_handled` 必须按 `RQ01–RQ06` 顺序覆盖输入；每个 `change_ids` 回指 `changes.json`，修改带 `request_id`；无修改的 RQ06 用带 `request_id` 的 `uncertainty` 收口。
+5. **CSV/JSON 一致**：`check_csv` 逐字段比较 `terms.csv` 与 `terms.json`，列表字段按 `;` 拼接；主表 6 条，CSV 也必须 6 行。
+6. **自检可证伪**：`--selftest` 扩到 20 个夹具，新增 C02 覆盖池缺失、主表标记不一致、覆盖池主题错配、C03 请求乱序、无输入 status+uncertainty 等反例。
+7. **全量一致性**：`--consistency` 用脚本比对词表 ID/中文/英文/定义、错译表引用、样式规则示例、文档路径、三案 terms/CSV/coverage_pool/RQ01–RQ06，不靠目测。
 
-## 3. 实测自测（Python 3.12 / Linux 云主机）
+## 3. 实测（2026-12-05 / 2026-12-09，Windows PowerShell 7.6.4 + Python 3.13.16）
 
-```text
-$ python3 scripts/run.py --input examples/c01 --out out/c01 --example
-status=partial case=c01 terms=5 pending=1 evidence=5
+- `selfcheck.py --selftest`：20/20 PASS，exit 0。
+- C01：`partial`，6 术语 / 0 待补证 / 6 证据，`ok: True`，exit 0。
+- C02：`success`，主表 6 术语 / 0 待补证 / 12 证据；覆盖池 19 条（主表 6、补充 13），`ok: True`，exit 0。
+- C03：`partial`，6 术语 / 0 待补证 / 6 证据，`ok: True`，exit 0。
+- C02 `--formal`：`ok: True`，exit 0。
+- `--package .`：`ok: True`，exit 0。
+- 三案 E2E 与 `examples/example_result.json --example`：均 `ok: True`，exit 0。
+- 2026-12-09 复跑：`--selftest` 20/20；`--consistency` 五组比对全部通过；C01 `partial` 6/0/6；C02 `success` 6/0/12；C03 `partial` 6/0/6；C02 `--formal`、`--package .`、`--example` 均 `ok: True`，exit 0。三案完整结果、run-log、summary、CSV 与逐条引文核验汇总在 `examples/three_case_results.json`。
+- 同版 C02 连跑两次 `Get-FileHash -Algorithm SHA256`，11 个产物全部逐字节相同：`result.json` 为 `0981a882d2d128b6bb86d75be29a37b9fd47333be7bd9b4f18e5163dcd395e82`，`run-log.json` 为 `21c39c5c93a79d41494274b99c2106d5a0dd0d40d71304a6b52f3d8cda69d8c2`；差异不再来自墙钟时间。
+- 包根 `performance.md` 汇总三案：每个 term 的 `elapsed_us=0.000` 是固定常量，保证 11 个产物逐字节可复现；`rework_count` 为实际：C01 6 条/8、C02 6 条/0、C03 6 条/9。
 
-$ python3 scripts/run.py --input examples/c02 --out out/c02 --example
-status=success case=c02 terms=19 pending=0 evidence=12
+## 4. 规则参照（2026-12-09，撤回同模型主张）
 
-$ python3 scripts/run.py --input examples/c03 --out out/c03 --example
-status=partial case=c03 terms=6 pending=0 evidence=6
+- `scripts/baseline.py` 是固定规则参照，不是第二个模型实例，也没有温度/种子记录；它只读案例输入，不读取 `SKILL.md`、`lexicon.csv`、`misconceptions.csv`、`style_rules.md`、`evidence_policy.md`。
+- `baseline/result.json` 的 `comparison_role=rule_reference`、`gain_claimed=false`、`verification.overall=false`；`condition_map` 只记录规则参照的可复跑位置，不再声称同模型。
+- 不再主张“错译 4→0”为质量增益；`BASELINE.md` 只保留差异观察。R05 自评为 0/15（撤回）。
+- R06 的 `performance.md` 只保留可复现的 `rework_count` 与实际步骤数；`elapsed_us` 固定为 0.000，不用于耗时增益；三案步数 14→16，未下降，R06 只给 3/5。
 
-$ python3 scripts/selfcheck.py --result examples/example_result.json
-ok: True
-[PASS] contract fields, 19 terms, 12 evidence records
-[PASS] quotes verified against examples/c02
-[PASS] package limits and relative paths
+## 5. 风险与边界
 
-$ python3 scripts/selfcheck.py --selftest
-[PASS] valid clean
-[PASS] missing_status caught=top_field,status_value
-[PASS] bad_status caught=status_value
-[PASS] duplicate_id caught=term_id_duplicate,term_pair_duplicate
-[PASS] dangling caught=dangling_evidence
-[PASS] quote caught=quote_not_found
-[PASS] partial caught=partial_uncertainty
-[PASS] example caught=example_flag
-[PASS] example_leak caught=example_leak
-[PASS] no_evidence caught=term_evidence
-```
+- C02 的 19 条全部有证据；只有 6 条进入主表，13 条在覆盖池。若评审只看 `terms.json`，看到的是严格 6 条；若评审需要扩展证据，可查 `coverage_pool` 与 `summary.md`。
+- C03 的 RQ06 是“未取得全文”的说明请求，没有修改记录，以带 `request_id` 的 `uncertainty` 收口；这是有依据的处置，不是漏项。
+- 规则参照不是同模型对照；它只用于检查字段差异，不用于 R05 质量增益。
+- `GITHUB_URL.txt` 为 80 bytes 单行，第一行为 `https://github.com/liang-92/bohrium-2026-12-skills/tree/main/challenge-4ca18f1d`，不写第二行；包内文档统一使用该链接，不保留旧的 99 bytes 版本；未提交平台、未推 GitHub；`submissions` 正本未改，仍为 45 文件版本。
+- 远程目录由用户统一推送；待推送后以 raw SHA-256 校验，当前包以本地 `SKILL.md` 为准。
+## 6. 文献来源
 
-Windows 复核（2026-12-04，PowerShell 7.6.4 + Python 3.13.7）：`selfcheck.py --result examples\example_result.json` 返回 `ok: True`、退出 0；`--selftest` 10/10；C01/C02/C03 三个示例分别返回 partial（5 条术语、1 条待补证）、success（19 条术语、0 条待补证）、partial（6 条术语、0 条待补证），三份结果逐条通过引文核验；正式模式 C02 通过 `--formal`，无输入与坏输入均降级为 `cannot_determine` 且自检退出 0。Windows 下默认输出目录为当前目录的 `output/`，不会写到系统盘根目录的 `app/output`。同一轮 N3 对抗回归：T3b 跨领域 4 条错译全部按原文改写，T4 MOF/全称合并且 `wrong` 非空，T5 删除请求落入 `delete` 且 `after=null`；T1/T2/T6 未回归。
-
-C01 的具体结果：保留 5 条（比表面积、孔容、孔宽、孔径分布、微孔孔容），待补证 1 条（回滞环，无证据 ID），问题 4 条（孔容→pore diameter、孔宽→pore diameter 两处 critical；孔体积与孔容重复 major；回滞环缺证据 major），修改 7 处（孔容英文、孔宽英文、孔体积合并，另补 4 条缺失的使用边界）。
-
-C03 的具体结果：6 条术语、0 条待补证、9 处修改（孔容英文、孔宽英文、孔体积合并、S06→S01 来源别名、R04 边界按请求写清、回滞环由待补证转入主表，另补 R02/R06/R07 的使用边界），6 项请求全部有处置记录；`uncertainty` 记录“未取得全文”的影响。
-
-## 4. 已知限制
-
-1. 内置词表 68 条，覆盖多孔材料气体吸附的主干术语，不覆盖所有子方向（如特定 MOF 名称、仪器型号）。词表外术语只能靠材料中的括注对进入待补证。
-2. 中文分词靠最长匹配与词表，未做句法分析；同一段里出现多个近义术语时，可能只保留最长那个。
-3. 引句匹配只做空白与全半角归一化，不做同义改写；作者改写过的句子不算逐字证据。
-4. C03 的请求分类依赖关键词；删除请求按显式 ID 或完整词形定位，未命中时不误删；措辞差异过大时落到 `unknown`，会写 `uncertainty` 提示人工处理，不自动改表。
-5. PDF 不纳入默认解析（不 OCR，也不猜文字层）；需要先把 PDF 转成 `.md` / `.txt` 再跑。`corpus.py` 只处理可解码文本。
-6. 示例的三套材料是合成的，数字（852 m2/g、0.62 cm3/g 等）只属于示例，不能写进正式结果。
-
-## 5. 风险
-
-1. **真实案例的材料结构未知**：本包按 `input.json` + `sources.json` + `source-cards/` 的公开描述实现，并做了多路径自动定位与字段别名；若真实案例把材料放在别的文件名下，`corpus.py` 仍会扫描目录内所有 `.md/.txt/.json/.csv`，但 `sources.json` 的标题映射可能缺失，`source` 会退化为文件名。需要在真实案例上跑一遍确认。
-2. **词表覆盖不足**：若真实 C02 的 6 个主题偏向 MOF 命名、吸附热力学或分离工艺，词表命中率会下降，主表条数可能少于目标，状态会如实降为 `partial`。这是诚实降级，不是失败；补词表即可。
-3. **旧表错译不在错译表内**：审核仍会用词表逐条比对英文；若错译对不在词表、不在 `misconceptions.csv`，且来源材料没有明确的中英括注，仍只能标 `not_in_lexicon`，可能漏报一处。来源有括注时已用原文配对核对，T3b 的 4 条跨领域错译即由此覆盖。
-4. **数量目标**：C02 目标 6 条，示例产出 19 条（均有证据）。若评审按“目标 6 条”核对，多余条目可能被视为超出范围；但每条都有来源，`topics` 显示 6 个主题全部覆盖，`core_terms` 给出每个主题 1 条代表词，`summary` 说明“目标已满足”。如需严格 6 条，建议在 `brief.json` 明确“只收主题代表词”，由评审二次筛选；本包不自动截断，以免丢掉有证据的下位术语。
-5. **体量**：当前 45 个文件（含 `environment/resources.yaml`，示例说明已并入 README）、单文件最大约 35KB，满足 ≤50 / ≤500KB / ≤2MB，并留出 5 个文件的余量；替换内容时仍建议保持体量。
-
-## 6. 待验项
-
-1. 在真实 C01/C02/C03 材料上跑一遍，确认 `input.json` 字段名与 `source-cards` 结构；若字段不同，补 `locate.py` 的别名表。
-2. 用真实旧表核对 `misconceptions.csv` 是否覆盖其错译对；不足则补行。
-3. 确认真实材料是否提供全文；若只有摘要，`uncertainty` 会按“未取得全文”记录，需确认评审接受这种口径。
-4. Windows 本机已跑三案例、示例结果、`--selftest`（10/10）、正式模式与无输入/坏输入降级，路径分隔符与 UTF-8 无差异；换机器时复跑。
-
-## 7. 目标与理由
-
-目标 ≥ 85。支撑点：
-
-- 三类案例都有可跑通的入口与产物，C01/C02/C03 的示例结果分别为 5/19/6 条，全部带逐字引句与位置；
-- 每条术语有 `source`、`evidence_ids`、`confidence`、`mapping_basis`、`definition_basis`，可逐条复核；
-- 错译与别名分开，`misconceptions.csv` 把常见错误变成可执行规则；
-- 降级路径完整：`partial` 配 `uncertainty`，`cannot_determine` 有路径记录，不编造；
-- 自检脚本独立复核引句、CSV、路径与体量，10 个夹具证明能拦住造假。
-
-运行成本：单案例约 5 个内部步骤、约 0.1 秒（示例实测），低于题目给的 40 步 / 20 分钟预算。未做同输入、同模型的基础 Agent 对照，因此不主张量化效率增益，只报告可复核的步骤与耗时。
-
-扣分风险：真实案例结构未知、词表覆盖不足、旧表错译漏报；这三项已在第 5 节写明，不伪装成“全部自动”。
-
-## 8. 恢复记录（2026-12-05）
-
-- 版本来源：attempt 142778（81 分，final/partial）。平台 `bundlePath` 为 null，按本地 dry-run 回执与打包体积精确对齐恢复；冻结快照在 `.tmp/audit12/restore81`，逐文件清单为 `manifest-142778.txt`。
-- 恢复范围：45 文件、277,313 bytes、最大 36,249 bytes；`GITHUB_URL.txt` 99 bytes 单行；恢复后 45/45 SHA-256 与清单一致。
-- 与 75 的差异：只差 `GITHUB_URL.txt`，81 为单行 99 bytes，75 为两行 108 bytes；其余 44 文件逐字节相同；两次打包体积分别为 762,346 与 762,364 bytes。
-- 自检输出：`python scripts/selfcheck.py --result examples/example_result.json` 返回 `ok: True`、退出 0；`--selftest` 10/10；C01 partial 5/1/5、C02 success 19/0/12、C03 partial 6/0/6，三份结果均 `ok: True`；`--formal` 与 `--package` 均通过。
-- 剩余风险：81 与 75 的 6 分差只有体积精确对齐和时间线的强间接证据，平台不回传 bundle，无法 100% 归因；`GITHUB_URL.txt` 是 81 的单行格式，与交接单“两行格式”验收口径冲突，两行对应的是 75 配置，故保持单行；GitHub 链接可公开打开，但远端内容可能不是当前包。
-- 本段是本包相对冻结 81 的唯一有意改动：追加前 45/45 哈希与清单一致；追加后只有 `NOTES.md` 变化（+1,472 bytes），当前 45 文件、278,785 bytes。未提交平台、未推 GitHub、未改目录名。
-
+- S01：Thommes et al., Pure and Applied Chemistry 87(9-10): 1051-1069, 2015, DOI `10.1515/pac-2014-1117`。
+- S02：Cychosz et al., Chemical Society Reviews 46: 389-414, 2017, DOI `10.1039/C6CS00391E`。
+- S03：Sing & Williams, Adsorption Science & Technology 22(10): 831-836, 2004, DOI `10.1260/0263617053499032`。
+- S04：Saidi et al., Nanomaterials 14: 213, 2024, DOI `10.3390/nano14020213`。
+- 四个 DOI 均通过 `https://doi.org/...` 解析；来源卡为中文阅读卡，24 条 evidence quote 与卡内文本逐字一致，未逐字复制出版社 PDF。

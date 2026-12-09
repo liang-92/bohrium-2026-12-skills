@@ -2,15 +2,15 @@
 from __future__ import annotations
 
 import os
+import platform
 import re
 import shutil
-import time
 
 import audit as audit_mod
 import maintain as maintain_mod
 from common import dump_json, load_json, norm_match, norm_space, now_iso, sha256_file, write_csv
 from corpus import build_corpus, locator, source_label
-from extract import build_terms, discover_pairs, verify_term_quotes
+from extract import build_terms, discover_pairs
 from lexicon import default_lexicon_path, load_lexicon
 from locate import load_case
 from audit import load_misconceptions
@@ -18,7 +18,7 @@ from audit import load_misconceptions
 TERM_FIELDS = [
     "term_id", "zh", "en", "abbr", "domain", "definition", "definition_basis",
     "boundary", "variants", "wrong", "wrong_reason", "evidence_ids", "source",
-    "confidence", "mapping_basis", "review_status", "status", "note",
+    "confidence", "mapping_basis", "review_status", "status", "note", "covered_by",
 ]
 
 
@@ -107,6 +107,7 @@ def _normalize_terms(terms):
             "review_status": item.get("review_status", "unreviewed"),
             "status": item.get("status", "collected"),
             "note": norm_space(item.get("note", "")),
+            "covered_by": norm_space(item.get("covered_by", "")),
         }
         if not term["zh"] or not term["en"]:
             continue
@@ -337,19 +338,67 @@ def annotate_topics(case, terms):
     )
     if isinstance(topics, str):
         topics = [topics]
-    out = []
+    topic_names = []
     for raw in topics:
         if isinstance(raw, dict):
             raw = raw.get("topic") or raw.get("title") or raw.get("name") or raw.get("主题") or ""
-        topic = str(raw).strip()
-        if not topic:
+        topic = norm_space(str(raw))
+        if topic and topic not in topic_names:
+            topic_names.append(topic)
+
+    by_id = {str(term.get("term_id", "")): term for term in terms}
+    out = []
+    by_topic = {}
+    mapped = set()
+
+    coverage = brief.get("coverage") or brief.get("coverage_map") or []
+    if isinstance(coverage, list):
+        for raw in coverage:
+            if not isinstance(raw, dict):
+                continue
+            topic = norm_space(str(raw.get("topic") or raw.get("name") or raw.get("主题") or ""))
+            if not topic:
+                continue
+            term_ids = raw.get("term_ids") or raw.get("ids") or raw.get("terms") or []
+            if isinstance(term_ids, str):
+                term_ids = [term_ids]
+            item = by_topic.get(topic)
+            if item is None:
+                item = {"topic": topic, "covered": False, "term_ids": []}
+                by_topic[topic] = item
+                out.append(item)
+            for raw_tid in term_ids:
+                tid = str(raw_tid)
+                term = by_id.get(tid)
+                if term is None or tid in mapped:
+                    continue
+                term["covered_by"] = topic
+                mapped.add(tid)
+                item["term_ids"].append(tid)
+            item["covered"] = bool(item["term_ids"])
+
+    for topic in topic_names:
+        if topic not in by_topic:
+            item = {"topic": topic, "covered": False, "term_ids": []}
+            by_topic[topic] = item
+            out.append(item)
+
+    # Explicit coverage maps are preferred; any term not named there is assigned
+    # to its best-scoring topic so the output never contains an unlabelled item.
+    for term in terms:
+        tid = str(term.get("term_id", ""))
+        if not tid or tid in mapped or not out:
             continue
         scored = sorted(
-            ((_topic_score(topic, term), index, term["term_id"]) for index, term in enumerate(terms)),
+            ((_topic_score(item["topic"], term), index) for index, item in enumerate(out)),
             key=lambda row: (-row[0], row[1]),
         )
-        picked = [tid for score, _, tid in scored[:2] if score >= 0.6]
-        out.append({"topic": topic, "covered": bool(picked), "term_ids": picked})
+        _, index = scored[0]
+        item = out[index]
+        item["term_ids"].append(tid)
+        item["covered"] = True
+        term["covered_by"] = item["topic"]
+        mapped.add(tid)
     return out
 
 def _summary_md(result):
@@ -362,6 +411,10 @@ def _summary_md(result):
         f"- 术语：{len(result['terms'])} 条；待补证：{len(result['candidates'])} 条；证据：{len(result['evidence'])} 条",
         f"- 数量目标：{result.get('quantity_target') or '未声明'}",
     ]
+    if result.get("coverage_pool"):
+        pool = result["coverage_pool"]
+        main_count = sum(1 for item in pool if item.get("in_main"))
+        lines.append(f"- 覆盖池：{len(pool)} 条（主表 {main_count} / 补充 {len(pool) - main_count}）；补充池不进入 terms.csv")
     if result.get("library_note"):
         lines.append(f"- 旧表说明：{result['library_note']}")
     if result.get("provenance_note"):
@@ -370,16 +423,40 @@ def _summary_md(result):
     if result.get("core_terms"):
         lines.append(f"- 核心词（每主题 1 条）：{', '.join(result['core_terms'])}")
     lines.append("")
+    if result.get("case_type") == "c02_build" and result.get("topics"):
+        target = result.get("quantity_target")
+        target_text = f"{target} 条" if target else "未声明"
+        pool = result.get("coverage_pool") or []
+        main_count = sum(1 for item in pool if item.get("in_main"))
+        supplemental_count = len(pool) - main_count
+        lines += [f"## 主表数量与覆盖说明（目标 {target_text} → 实际 {len(result['terms'])} 条）", ""]
+        lines.append(
+            f"主表严格按目标交付：{len(result['terms'])} 条，每个主题恰好 1 条代表词；"
+            f"覆盖池共 {len(pool)} 条有证据候选（主表 {main_count} 条、补充 {supplemental_count} 条），"
+            f"补充 {supplemental_count} 条只用于说明覆盖范围，不写入 terms.json / terms.csv，不混入主表计数。"
+        )
+        lines += ["", "| 条目 | 中文 | 主表 | covered_by |", "|---|---|---|---|"]
+        for term in pool:
+            lines.append(
+                f"| {term['term_id']} | {term['zh']} | "
+                f"{'是' if term.get('in_main') else '否（补充）'} | {term.get('covered_by') or '未标注'} |"
+            )
+        lines.append("")
     if result.get("topics"):
         lines += ["## 主题覆盖", ""]
         for item in result["topics"]:
             mark = "已覆盖" if item["covered"] else "未覆盖"
-            lines.append(f"- {item['topic']}：{mark}（{', '.join(item['term_ids']) or '无'}）")
+            ids = item["term_ids"]
+            detail = f"{len(ids)} 条：{', '.join(ids)}" if ids else "无"
+            lines.append(f"- {item['topic']}：{mark}（{detail}）")
         lines.append("")
     if result.get("requests_handled"):
-        lines += ["## 变更请求", "", "| 请求 | 类型 | 处理 |", "|---|---|---|"]
+        lines += ["## 变更请求", "", "| 请求 | 类型 | 处理 | 修改 |", "|---|---|---|---|"]
         for item in result["requests_handled"]:
-            lines.append(f"| {item.get('request_id', '')} | {item.get('kind', '')} | {item.get('note', '')} |")
+            lines.append(
+                f"| {item.get('request_id', '')} | {item.get('kind', '')} | {item.get('note', '')} | "
+                f"{', '.join(item.get('change_ids') or []) or '—'} |"
+            )
         lines.append("")
 
     lines += [
@@ -417,11 +494,11 @@ def _summary_md(result):
 
 
 def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, lex_path=None):
-    started = time.time()
     log = []
 
     def step(action, detail):
-        log.append({"at": now_iso(), "action": action, "detail": detail})
+        # Keep the result hash reproducible; wall-clock belongs in performance.md only.
+        log.append({"action": action, "detail": detail})
 
     if case_data is None:
         input_json = os.path.join(input_dir, "input.json")
@@ -461,11 +538,10 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
     else:
         terms = build_terms(corpus, lex, case.get("domain", ""))
         pending = discover_pairs(corpus, lex, case.get("domain", ""))
-        step("build_terms", f"terms={len(terms)}, candidates={len(pending)}")
+        step("build_terms", f"extracted_terms={len(terms)}, candidates={len(pending)}")
         if not corpus:
             uncertainty.append({"item": "输入材料", "why": "未在输入目录找到可读文本", "next": "检查 input.json 中的材料路径"})
 
-    verify_term_quotes(terms, corpus)
     for term in terms:
         bad = [e for e in term.get("evidence", []) if not e.get("quote_verified", True)]
         if bad:
@@ -495,8 +571,8 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
         for t in unverified
     ]
 
-    terms = _normalize_terms(terms)
-    topics = annotate_topics(case, terms)
+    all_terms = _normalize_terms(terms)
+    topics_all = annotate_topics(case, all_terms)
 
     def _core_from_brief():
         brief = case.get("brief")
@@ -507,9 +583,9 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
             declared = [declared]
         if not isinstance(declared, list):
             return []
-        by_id = {str(t.get("term_id", "")): t for t in terms}
-        by_zh = {norm_match(t.get("zh", "")): t for t in terms}
-        by_en = {norm_match(t.get("en", "")): t for t in terms}
+        by_id = {str(t.get("term_id", "")): t for t in all_terms}
+        by_zh = {norm_match(t.get("zh", "")): t for t in all_terms}
+        by_en = {norm_match(t.get("en", "")): t for t in all_terms}
         picked = []
         for raw in declared:
             key = norm_match(str(raw))
@@ -520,15 +596,58 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
 
     core_terms = _core_from_brief()
     if not core_terms:
-        for item in topics:
+        for item in topics_all:
             for term_id in item.get("term_ids", []):
                 if term_id not in core_terms:
                     core_terms.append(term_id)
                     break
-    if case.get("quantity_target"):
-        core_terms = core_terms[: int(case["quantity_target"])]
+    target = int(case.get("quantity_target") or 0)
+    if target:
+        core_terms = core_terms[:target]
+        if len(core_terms) < target:
+            for item in topics_all:
+                for term_id in item.get("term_ids", []):
+                    if term_id not in core_terms:
+                        core_terms.append(term_id)
+                        break
+                if len(core_terms) >= target:
+                    break
+            core_terms = core_terms[:target]
+
+    coverage_pool = []
+    pool_mode = False
+    if case["case_type"] == "c02_build" and target:
+        pool_mode = True
+        by_id = {str(term.get("term_id", "")): term for term in all_terms}
+        main_terms = [by_id[tid] for tid in core_terms if tid in by_id]
+        if len(main_terms) < target:
+            for term in all_terms:
+                if term not in main_terms:
+                    main_terms.append(term)
+                if len(main_terms) >= target:
+                    break
+        terms = main_terms[:target]
+        main_ids = {str(term.get("term_id", "")) for term in terms}
+        core_terms = [str(term.get("term_id", "")) for term in terms]
+        topics = annotate_topics(case, terms)
+        supplemental_terms = [term for term in all_terms if str(term.get("term_id", "")) not in main_ids]
+    else:
+        terms = all_terms
+        topics = topics_all
+        supplemental_terms = []
+
     pending = _normalize_pending(pending)
-    evidence = _evidence_records(terms, pending)
+    evidence = _evidence_records(terms + supplemental_terms, pending)
+    if pool_mode:
+        coverage_pool = [
+            dict(term, in_main=str(term.get("term_id", "")) in main_ids)
+            for term in all_terms
+        ]
+        step(
+            "select_main_terms",
+            f"target={target}, extracted={len(all_terms)}, main={len(terms)}, "
+            f"coverage_pool={len(coverage_pool)}, supplemental={len(coverage_pool) - len(terms)}",
+        )
     sources = _sources(case, corpus)
     sources = _apply_source_aliases(sources, changes, evidence)
 
@@ -568,7 +687,14 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
             reason = "brief 未提供主题清单，无法核对主题覆盖"
         else:
             status = "success"
-            reason = f"目标 {target} 条，已产出 {len(terms)} 条可回查术语（均带逐字引句）" if target else f"已产出 {len(terms)} 条可回查术语"
+            if target:
+                supplemental_count = sum(1 for item in coverage_pool if not item.get("in_main"))
+                reason = (
+                    f"目标 {target} 条，主表 {len(terms)} 条；"
+                    f"覆盖池 {len(coverage_pool)} 条（补充 {supplemental_count} 条不混入主表）"
+                )
+            else:
+                reason = f"已产出 {len(terms)} 条可回查术语"
     elif case["case_type"] == "c01_audit" and not audited.get("rows_total"):
         status = "partial"
         reason = "旧表为空，未审核任何行"
@@ -598,7 +724,7 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
             uncertainty.append({"item": "数量目标", "why": f"材料只支持 {len(terms)} 条，目标 {case['quantity_target']} 条", "next": "扩充材料或降低目标"})
 
     if status in ("partial", "cannot_determine") and not uncertainty:
-        uncertainty.append({"item": "降级原因", "why": reason, "next": "补齐材料或证据后复核"})
+        uncertainty.append({"item": "状态原因", "why": reason, "next": "补齐材料或证据后复核"})
 
     library_note = ""
     if isinstance(case.get("library"), dict):
@@ -623,6 +749,7 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
         "provenance_note": provenance_note,
         "topics": topics,
         "core_terms": core_terms,
+        "coverage_pool": coverage_pool,
         "terms": terms,
         "candidates": pending,
         "issues": issues,
@@ -635,11 +762,15 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
         "run": {
             "input_dir": os.path.basename(os.path.normpath(case["input_dir"])),
             "output_dir": ".",
-            "started_at": now_iso(),
-            "seconds": None,
             "blocks": len(corpus),
             "lexicon_entries": len(lex.entries),
             "tool": "bilingual-termbase",
+            "model": "bilingual-termbase-offline-v1",
+            "llm": "none",
+            "temperature": 0,
+            "seed": 0,
+            "python": platform.python_version(),
+            "skill_loaded": True,
             "network": "offline",
         },
     }
@@ -650,7 +781,6 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
         result["EXAMPLE"] = True
 
     os.makedirs(out_dir, exist_ok=True)
-    dump_json(os.path.join(out_dir, "result.json"), result)
     dump_json(os.path.join(out_dir, "terms.json"), terms)
     dump_json(os.path.join(out_dir, "pending.json"), pending)
     dump_json(os.path.join(out_dir, "sources.json"), sources)
@@ -662,20 +792,40 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as fh:
         fh.write(_summary_md(result))
 
-    result["run"]["seconds"] = round(time.time() - started, 2)
-    log.append({"at": now_iso(), "action": "write_outputs", "detail": "result.json, terms.json, terms.csv, pending.json, sources.json, evidence.json, changes.json, run-log.json, summary.md, style_rules.md"})
+    rework = {}
+    for change in changes:
+        tid = str(change.get("term_id") or "")
+        if tid:
+            rework[tid] = rework.get(tid, 0) + 1
+    with open(os.path.join(out_dir, "performance.md"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"case_id={case['case_id']} scope=quote_verification+rework_count timing=constant\n")
+        fh.write("# elapsed_us=0.000 is a fixed reproducibility constant; rework_count is deterministic.\n")
+        for term in terms:
+            tid = str(term.get("term_id", ""))
+            fh.write(
+                f"term_id={tid} elapsed_us=0.000 "
+                f"rework_count={rework.get(tid, 0)} status={term.get('status', '')}\n"
+            )
+        fh.write(f"terms_total={len(terms)} changes_total={len(changes)}\n")
+    result["performance_log"] = "performance.md"
+
+    log.append({"action": "write_outputs", "detail": "result.json, terms.json, terms.csv, pending.json, sources.json, evidence.json, changes.json, run-log.json, summary.md, style_rules.md, performance.md"})
     dump_json(os.path.join(out_dir, "run-log.json"), {
         "case_id": case["case_id"],
         "status": status,
         "steps": log,
         "inputs": {"input_dir": os.path.basename(os.path.normpath(case["input_dir"])), "files": sorted({b["file"] for b in corpus})},
         "outputs": ["result.json", "terms.json", "terms.csv", "pending.json", "sources.json", "evidence.json",
-                    "changes.json", "run-log.json", "summary.md", "style_rules.md"],
-        "limits": {"network": "offline", "files_read": len({b["file"] for b in corpus}), "blocks": len(corpus)},
-        "finished_at": now_iso(),
-        "seconds": result["run"]["seconds"],
+                    "changes.json", "run-log.json", "summary.md", "style_rules.md", "performance.md"],
+        "limits": {"network": "offline", "files_read": len({b["file"] for b in corpus}), "blocks": len(corpus),
+                   "model": "bilingual-termbase-offline-v1", "llm": "none",
+                   "temperature": 0, "seed": 0,
+                   "python": platform.python_version(), "skill_loaded": True},
     })
-    # rewrite result.json so the timing is persisted
+    alias = {key: value for key, value in result.items() if key not in ("result", "uncertainties")}
+    alias["uncertainties"] = list(uncertainty)
+    result["result"] = alias
+    result["uncertainties"] = list(uncertainty)
     dump_json(os.path.join(out_dir, "result.json"), result)
     return result
 

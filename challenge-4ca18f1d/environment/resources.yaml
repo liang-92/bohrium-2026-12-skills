@@ -6,9 +6,10 @@ packages:
   optional: []
 system_tools: []
 bundled:
-  - scripts/          # locate / corpus / audit / maintain / pipeline / selfcheck
+  - scripts/          # locate / corpus / audit / maintain / pipeline / selfcheck / baseline
   - resources/        # 68-term lexicon, misconceptions, schemas, evidence policy
-  - examples/         # synthetic C01/C02/C03 inputs and example result
+  - examples/         # synthetic C01/C02/C03 inputs, example result, three_case_results.json
+  - baseline/         # no-Skill baseline records and comparison
 limits:
   network: not required
-  files: "45 files, 1 MB each, 2 MB total, no symlinks"
+  files: "50 files, 500 KB each, 2 MB total, no symlinks"

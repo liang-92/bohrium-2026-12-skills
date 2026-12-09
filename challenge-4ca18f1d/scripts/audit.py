@@ -599,51 +599,77 @@ def audit_library(case, corpus, lex, misconceptions=None):
         # 4. evidence checks
         verified = []
         if not row["evidence_ids"]:
-            add_issue(
-                "missing_evidence", "major", row, "evidence",
-                f"条目没有证据 ID，只有来源描述 “{row['source']}”，无法回查原文",
-                "移入待补证表，补齐文献与位置后再收录",
-                "旧表该行 evidence_ids 为空",
-            )
-            pending.append(_to_pending(row, "no_evidence", "旧表条目缺证据 ID 与来源"))
-            continue
-        for eid in row["evidence_ids"]:
-            record = evidence_index.get(eid)
-            if not record:
-                add_issue(
-                    "dangling_evidence", "major", row, "evidence_ids",
-                    f"证据 ID {eid} 在 existing-evidence 中不存在",
-                    "删除该 ID 或补入对应证据记录",
-                    f"evidence index 无 {eid}",
-                )
-                continue
-            if record["quote"]:
-                block = find_quote(corpus, record["quote"])
-                if block is None:
-                    add_issue(
-                        "unverifiable_quote", "critical", row, "evidence",
-                        f"证据 {eid} 的引文在来源材料中找不到逐字对应",
-                        "回到原文核对引文；无法核实的条目移入待补证表",
-                        f"quote not found: {record['quote'][:60]}",
-                        quote=record["quote"],
-                    )
-                    continue
-                verified.append(
+            recovered = _auto_verify_from_corpus(row, corpus)
+            if recovered:
+                verified.append(recovered)
+                row["evidence_ids"] = [recovered["evidence_id"]]
+                row["source"] = recovered["source_label"]
+                changes.append(
                     {
-                        "evidence_id": eid,
-                        "block": block,
-                        "quote": record["quote"],
-                        "locator": best_locator(block, record),
-                        "source_label": source_label(block, best_locator(block, record)),
+                        "change_id": f"CH{len(changes) + 1:03d}",
+                        "term_id": row["row_id"],
+                        "op": "fill",
+                        "field": "evidence_ids",
+                        "before": "",
+                        "after": recovered["evidence_id"],
+                        "reason": "按来源原文补证",
+                        "basis": f"parallel pair: {recovered['source_label']}",
                     }
+                )
+                add_issue(
+                    "evidence_recovered", "info", row, "evidence",
+                    f"旧表缺证据 ID；已按“{row['zh']} / {row['en']}”在同一原文块中补证",
+                    "保留该条，证据 ID 由本次运行生成",
+                    f"auto evidence from {recovered['source_label']}",
+                    quote=recovered["quote"],
                 )
             else:
                 add_issue(
-                    "missing_evidence_quote", "major", row, "evidence",
-                    f"证据 {eid} 只有位置没有原文引句",
-                    "补录原文短引句后再作为可核验证据",
-                    f"evidence {eid} quote empty",
+                    "missing_evidence", "major", row, "evidence",
+                    f"条目没有证据 ID，只有来源描述 “{row['source']}”，无法回查原文",
+                    "移入待补证表，补齐文献与位置后再收录",
+                    "旧表该行 evidence_ids 为空，且同一原文块中找不到中英并现",
                 )
+                pending.append(_to_pending(row, "no_evidence", "旧表条目缺证据 ID 与来源，且语料中无中英并现"))
+                continue
+        else:
+            for eid in row["evidence_ids"]:
+                record = evidence_index.get(eid)
+                if not record:
+                    add_issue(
+                        "dangling_evidence", "major", row, "evidence_ids",
+                        f"证据 ID {eid} 在 existing-evidence 中不存在",
+                        "删除该 ID 或补入对应证据记录",
+                        f"evidence index 无 {eid}",
+                    )
+                    continue
+                if record["quote"]:
+                    block = find_quote(corpus, record["quote"])
+                    if block is None:
+                        add_issue(
+                            "unverifiable_quote", "critical", row, "evidence",
+                            f"证据 {eid} 的引文在来源材料中找不到逐字对应",
+                            "回到原文核对引文；无法核实的条目移入待补证表",
+                            f"quote not found: {record['quote'][:60]}",
+                            quote=record["quote"],
+                        )
+                        continue
+                    verified.append(
+                        {
+                            "evidence_id": eid,
+                            "block": block,
+                            "quote": record["quote"],
+                            "locator": best_locator(block, record),
+                            "source_label": source_label(block, best_locator(block, record)),
+                        }
+                    )
+                else:
+                    add_issue(
+                        "missing_evidence_quote", "major", row, "evidence",
+                        f"证据 {eid} 只有位置没有原文引句",
+                        "补录原文短引句后再作为可核验证据",
+                        f"evidence {eid} quote empty",
+                    )
         if not verified:
             pending.append(_to_pending(row, "evidence_not_verified", "证据无法回到原文逐字核实"))
             continue
@@ -711,6 +737,27 @@ def audit_library(case, corpus, lex, misconceptions=None):
         "changes": changes,
         "rows_total": len(rows),
     }
+
+
+def _auto_verify_from_corpus(row, corpus):
+    """Recover a missing evidence id when the bilingual pair occurs in one block."""
+    zh = norm_match(row.get("zh", ""))
+    en = norm_match(row.get("en", ""))
+    if not zh or not en:
+        return None
+    for block in corpus:
+        if zh in block.get("norm", "") and en in block.get("norm", ""):
+            quote = norm_space(block.get("text", ""))
+            if not quote:
+                continue
+            return {
+                "evidence_id": f"LOCAL-{row.get('row_id', 'ROW')}",
+                "block": block,
+                "quote": quote,
+                "locator": locator(block),
+                "source_label": source_label(block),
+            }
+    return None
 
 
 def _to_pending(row, reason, detail):

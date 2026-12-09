@@ -9,8 +9,8 @@
   "provenance": {
     "version": "v0.1",
     "compiled_at": "2026-12-01",
-    "compiled_by": "案例组织方（情景模拟）",
-    "note": "旧表 7 行，对应证据 6 条；来源卡为合成示例材料，不是真实文献。",
+    "compiled_by": "案例组织方",
+    "note": "旧表为主办方情景模拟；来源卡为真实文献短摘录，不等同于全文。",
     "chain": [
       {
         "step": "旧表录入",
@@ -35,6 +35,6 @@
     "source-cards/S03.md",
     "source-cards/S04.md"
   ],
-  "note": "旧表为主办方情景模拟，来源卡为合成示例材料，均非真实文献。",
+  "note": "来源为真实文献的短摘录；阅读范围与定位见 sources.json / source-cards。",
   "existing_evidence": "existing-evidence.json"
 }

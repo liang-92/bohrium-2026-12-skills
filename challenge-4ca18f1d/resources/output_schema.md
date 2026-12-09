@@ -15,8 +15,9 @@
 | `summary` | string | 与 `status_reason` 同义的人读摘要 |
 | `quantity_target` | int/null | 输入声明的数量目标 |
 | `topics` | array | `{topic, covered, term_ids}`，C02 的主题覆盖 |
-| `core_terms` | array | C02 每个主题选 1 条的代表词 ID，数量不超过目标 |
-| `library_note` | string | 旧表性质说明（如“情景模拟旧表，非真实选手成果”） |
+| `core_terms` | array | C02 主表每个主题 1 条代表词 ID，数量等于 `quantity_target` |
+| `coverage_pool` | array | C02 完整证据池；每条含 `term_id` / `covered_by` / `in_main`，主表条目 `in_main=true`，补充条目不写入 `terms` / CSV |
+| `library_note` | string | 旧表性质说明（如“情景模拟旧表，用于流程核验”） |
 | `provenance_note` | string | 来源链说明（材料性质、证据条数、是否真实文献） |
 | `terms` | array | 术语主表，见第 2 节 |
 | `candidates` | array | 待补证表，见第 3 节 |
@@ -25,10 +26,13 @@
 | `style_rules` | string | 指向 `style_rules.md` |
 | `sources` | array | 来源索引，见第 6 节 |
 | `evidence` | array | 证据表，见第 7 节 |
-| `uncertainty` | array | `{item, why, next}`，降级时必填 |
-| `change_log` | array | 运行步骤 `{at, action, detail}` |
-| `requests_handled` | array | 仅 C03 出现：`{request_id, kind, request, note}`，逐项说明 6 类请求处理结果 |
-| `run` | object | `input_dir` / `output_dir` / `blocks` / `lexicon_entries` / `network` / `seconds` |
+| `uncertainty` | array | `{item, why, next}`，异常或部分状态必填 |
+| `uncertainties` | array | `uncertainty` 的顶层别名，内容相同 |
+| `result` | object | 顶层结果别名：除 `result` / `uncertainties` 外的完整结果副本；评审可从 `result.terms` / `result.evidence` 直接读取 |
+| `change_log` | array | 运行步骤 `{action, detail}`；不含墙钟时间，保证 `result.json` 可复现 |
+| `requests_handled` | array | 仅 C03 出现：`{request_id, kind, request, note, change_ids}`，逐项说明 6 类请求处理结果 |
+| `run` | object | `input_dir` / `output_dir` / `blocks` / `lexicon_entries` / `network` / `model` / `llm` / `temperature` / `seed` / `python` / `skill_loaded`；不含墙钟秒数 |
+| `performance_log` | string | 指向 `performance.md`；`rework_count` 与固定 `elapsed_us=0.000` 只写该文件，不写 `result.json` |
 | `EXAMPLE` | bool | 仅示例结果出现；正式产出不得带此键 |
 
 ## 2. terms[] / terms.csv
@@ -53,6 +57,9 @@
 | `review_status` | 学术核验状态（与收录状态分开） | `unreviewed`（默认，整理者已收录但未学术核验）/ `reviewed` / `disputed` |
 | `status` | 条目状态 | `collected` / `deferred` |
 | `note` | 备注 | 存疑说明 |
+| `covered_by` | C02 主表主题名 | 来自 `brief.topics`，与 `coverage_pool.in_main=true` 的条目互指 |
+
+`coverage_pool[]` 每条复用 `terms[]` 字段，另加 `in_main`（bool）：主表条目为 `true`，超出目标但证据完整的补充候选为 `false`；补充项不写入 `terms.json` / `terms.csv`，只用于逐条 `covered_by` 复核。
 
 ## 3. candidates[] / pending.json
 
@@ -90,6 +97,7 @@
 | `before` / `after` | 修改前后值；合并时 `after` 为 `merged_into:<ID>`；删除时 `before` 为整行快照、`after` 为 `null` |
 | `reason` | 修改原因 |
 | `basis` | 依据（请求 ID、词表 ID、原文位置） |
+| `request_id` | C03 维护请求 ID；审核阶段的基础修改可为空 |
 
 ## 6. sources[]
 
@@ -97,4 +105,12 @@
 
 ## 7. evidence[]
 
-`evidence_id` / `term_ids` / `candidate_ids`（可选，仅待补证证据）/ `source_id` / `source_title` / `file` / `page` / `section` / `para` / `locator` / `quote` / `kind` / `read_scope`。`quote` 必须逐字可回查，`locator` 至少含页码、章节或段号之一。
+`evidence_id` / `term_ids` / `candidate_ids`（可选，仅待补证证据）/ `source_id` / `source_title` / `file` / `page` / `section` / `para` / `locator` / `quote` / `kind` / `read_scope`。`term_ids` 可指向主表或 `coverage_pool` 中的条目；`quote` 必须逐字可回查，`locator` 至少含页码、章节或段号之一。
+
+## 8. performance.md
+
+纯文本，每行一条：
+
+`term_id=PM006 elapsed_us=0.000 rework_count=0 status=collected`
+
+首行 `case_id=C01 scope=quote_verification+rework_count timing=constant`，末行 `terms_total=5 changes_total=7`。`elapsed_us=0.000` 是固定常量，用于保证 11 个产物逐字节可复现；`rework_count` 是 `changes[]` 中该 `term_id` 的修改条数，可复现。

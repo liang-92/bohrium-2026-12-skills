@@ -1,0 +1,878 @@
+{
+  "baseline_id": "rule-reference-20261209",
+  "comparison_role": "rule_reference",
+  "gain_claimed": false,
+  "condition_line": "CONDITIONS same_inputs=examples/c01, examples/c02, examples/c03 input_files=8/6/8 input_hashes_sha256=e95c2e4b31500d0eae4e00bbce3ea537e6146bb3c732c376d5c099d5d89d68bc model=bilingual-termbase-offline-v1 tools=python-stdlib skill_entry=scripts/run.py budget=40/1200 skill_loaded=false same_model_instance=false model_role=rule_reference gain_claimed=false",
+  "input_hashes_sha256": "e95c2e4b31500d0eae4e00bbce3ea537e6146bb3c732c376d5c099d5d89d68bc",
+  "conditions": {
+    "same_inputs": "examples/c01, examples/c02, examples/c03",
+    "same_model": "bilingual-termbase-offline-v1",
+    "same_model_instance": false,
+    "model_role": "rule_reference",
+    "gain_claimed": false,
+    "same_tools": "python-stdlib",
+    "same_python": "3.13.16",
+    "same_budget": {
+      "max_steps": 40,
+      "max_seconds": 1200
+    },
+    "skill_disabled": true,
+    "skill_loaded": false,
+    "llm": "none",
+    "note": "基线是固定的规则参照，不是第二个模型实例；基线不读取任何 Skill 资源。它只记录差异，不构成同模型增益，R05 不据此主张。"
+  },
+  "condition_map": {
+    "same_inputs": {
+      "value": "examples/c01, examples/c02, examples/c03",
+      "script_line": 28,
+      "read_function_line": 145,
+      "log_path": "baseline/result.json#/input_hashes",
+      "check": "C01/C02/C03 均从 examples/cXX 读取；input_hashes 记录每个输入文件的 SHA-256。"
+    },
+    "model_reference": {
+      "value": "bilingual-termbase-offline-v1",
+      "script_line": 26,
+      "log_path": "baseline/result.json#/conditions/same_model",
+      "skill_log_path": "baseline/result.json#/skill/*/model",
+      "check": "MODEL_ID 只标识规则参照臂，不是第二个模型实例；`same_model_instance=false`，`role=rule_reference`，不构成同模型增益。"
+    },
+    "same_tools": {
+      "value": "python-stdlib",
+      "script_line": 27,
+      "log_path": "baseline/result.json#/conditions/same_tools",
+      "skill_log_path": "baseline/result.json#/skill/*/python",
+      "check": "两臂均只使用 Python 标准库；基线不 subprocess 任何外部工具，Skill 臂只调用 scripts/run.py。"
+    },
+    "same_budget": {
+      "max_steps": 40,
+      "max_seconds": 1200,
+      "script_line": 24,
+      "log_path": "baseline/result.json#/budget_used",
+      "check": "两臂共用 40 步 / 1200 秒上限；baseline_step_counts 与 skill_step_counts 均不超限。"
+    },
+    "skill_disabled": {
+      "value": true,
+      "script_line": 29,
+      "log_path": "baseline/result.json#/conditions/skill_disabled",
+      "forbidden_files": [
+        "SKILL.md",
+        "resources/lexicon.csv",
+        "resources/misconceptions.csv",
+        "resources/style_rules.md",
+        "resources/evidence_policy.md"
+      ],
+      "check": "baseline.py 只读 examples/ 下的输入；SKILL.md、resources/lexicon.csv、misconceptions.csv、style_rules.md、evidence_policy.md 均不在读取路径内。"
+    }
+  },
+  "input_hashes": {
+    "C01": {
+      "examples/c01/existing-evidence.json": "20161e219369996f7e7cbdd2ebad889f8803cd618c0d463bd3421d811c58951b",
+      "examples/c01/existing-library.json": "0f66a0e993d3dc90fec3fe6ea105722ba3910588f4627a06f301fe63ea42a361",
+      "examples/c01/input.json": "08a9c70941851b39e80af1fbd98ff724c324790f7dc111c6bc66eae9736e0c4e",
+      "examples/c01/source-cards/S01.md": "2c5adc798c89f5c0d34626fda758f5b71d1680e935eefeee8226da608670c149",
+      "examples/c01/source-cards/S02.md": "ccbe852d1f1a58ee96385be3f80b71b6a77c4bb28f55116528d700f25a9e2a81",
+      "examples/c01/source-cards/S03.md": "7309a57f712b1d86efb661bc5ab6e28d07f332a98149e0f945b2f6ba874868dc",
+      "examples/c01/source-cards/S04.md": "e352841837464a1c1e8a0704b71dec910ae3da6a52ac2d8152007d10d25867c2",
+      "examples/c01/sources.json": "ba1fa1fd82d92bfaafd86d428056dce8eed0e36da233c5a83b1c3bf1ad4b4b30"
+    },
+    "C02": {
+      "examples/c02/brief.json": "c62bd62d082d4665219ef03c1f0be0e9454bc2a44147c6aafad268ba46f5c52c",
+      "examples/c02/input.json": "801cd3de7bbc594bbf8b077f0550e249bb00f326ca78ad9c450202d2ebe95040",
+      "examples/c02/source-cards/S01.md": "2c5adc798c89f5c0d34626fda758f5b71d1680e935eefeee8226da608670c149",
+      "examples/c02/source-cards/S02.md": "ccbe852d1f1a58ee96385be3f80b71b6a77c4bb28f55116528d700f25a9e2a81",
+      "examples/c02/source-cards/S03.md": "7309a57f712b1d86efb661bc5ab6e28d07f332a98149e0f945b2f6ba874868dc",
+      "examples/c02/source-cards/S04.md": "e352841837464a1c1e8a0704b71dec910ae3da6a52ac2d8152007d10d25867c2"
+    },
+    "C03": {
+      "examples/c03/change-requests.json": "0ff4f5ff134233f5987bf4cbed611267d4579bafbad22d2a1adb0aaf74ba2177",
+      "examples/c03/existing-library.json": "257f1dac2b7115d9ea4f6ee0ab8ec415ff8d38ccc3aac1adf33b0d7e95570c65",
+      "examples/c03/input.json": "e3362b33c5ad955f89231cd65d9b6f3a04eeb8cc44b9e5f20a58c727657e92fe",
+      "examples/c03/source-cards/S01.md": "2c5adc798c89f5c0d34626fda758f5b71d1680e935eefeee8226da608670c149",
+      "examples/c03/source-cards/S02.md": "ccbe852d1f1a58ee96385be3f80b71b6a77c4bb28f55116528d700f25a9e2a81",
+      "examples/c03/source-cards/S03.md": "7309a57f712b1d86efb661bc5ab6e28d07f332a98149e0f945b2f6ba874868dc",
+      "examples/c03/source-cards/S04.md": "e352841837464a1c1e8a0704b71dec910ae3da6a52ac2d8152007d10d25867c2",
+      "examples/c03/source-cards/S06.md": "2c5adc798c89f5c0d34626fda758f5b71d1680e935eefeee8226da608670c149"
+    }
+  },
+  "verification": {
+    "same_inputs": {
+      "passed": true,
+      "cases": {
+        "C01": 8,
+        "C02": 6,
+        "C03": 8
+      }
+    },
+    "same_model": {
+      "passed": false,
+      "model_id_matches": true,
+      "model": "bilingual-termbase-offline-v1",
+      "role": "rule_reference",
+      "gain_claimed": false,
+      "skill_models": {
+        "C01": "bilingual-termbase-offline-v1",
+        "C02": "bilingual-termbase-offline-v1",
+        "C03": "bilingual-termbase-offline-v1"
+      }
+    },
+    "same_tools": {
+      "passed": true,
+      "python": "3.13.16",
+      "skill_python": {
+        "C01": "3.13.16",
+        "C02": "3.13.16",
+        "C03": "3.13.16"
+      }
+    },
+    "same_budget": {
+      "passed": true,
+      "baseline_step_counts": {
+        "C01": 4,
+        "C02": 5,
+        "C03": 5
+      },
+      "skill_step_counts": {
+        "C01": 5,
+        "C02": 6,
+        "C03": 5
+      },
+      "max_steps": 40,
+      "max_seconds": 1200
+    },
+    "skill_disabled": {
+      "passed": true,
+      "baseline_skill_loaded": {
+        "C01": false,
+        "C02": false,
+        "C03": false
+      }
+    },
+    "overall": false
+  },
+  "budget_used": {
+    "seconds": 0.469,
+    "baseline_steps": {
+      "C01": 4,
+      "C02": 5,
+      "C03": 5
+    },
+    "skill_steps": {
+      "C01": 5,
+      "C02": 6,
+      "C03": 5
+    }
+  },
+  "baseline": {
+    "C01": {
+      "case": "C01",
+      "method": "结构检查：只查空定义、空证据和完全相同的英文，不核对领域语义，不合并近义词。",
+      "term_count": 7,
+      "wrong_count": 2,
+      "pending_count": 0,
+      "issue_count": 3,
+      "change_count": 0,
+      "evidence_verified_count": 0,
+      "duplicate_count": 1,
+      "steps": [
+        "load_library",
+        "check_empty_fields",
+        "check_duplicate_en",
+        "score_translations"
+      ],
+      "terms": [
+        {
+          "id": "R01",
+          "zh": "比表面积",
+          "en": "specific surface area",
+          "abbr": "SSA",
+          "domain": "孔结构",
+          "definition": "单位质量固体的总表面积。",
+          "boundary": "必须写“比”，否则可能被理解为总表面积。",
+          "source": "S01",
+          "evidence_ids": [
+            "E01"
+          ],
+          "status": "collected"
+        },
+        {
+          "id": "R02",
+          "zh": "孔容",
+          "en": "pore diameter",
+          "abbr": "",
+          "domain": "孔结构",
+          "definition": "单位质量固体的孔道体积。",
+          "source": "S01",
+          "evidence_ids": [
+            "E02"
+          ],
+          "status": "collected"
+        },
+        {
+          "id": "R03",
+          "zh": "孔体积",
+          "en": "pore volume",
+          "abbr": "",
+          "domain": "孔结构",
+          "definition": "",
+          "source": "S01",
+          "evidence_ids": [
+            "E03"
+          ],
+          "status": "collected"
+        },
+        {
+          "id": "R04",
+          "zh": "孔宽",
+          "en": "pore diameter",
+          "abbr": "",
+          "domain": "孔结构",
+          "definition": "狭缝形孔两壁之间的距离。",
+          "source": "S04",
+          "evidence_ids": [
+            "E04"
+          ],
+          "status": "collected"
+        },
+        {
+          "id": "R05",
+          "zh": "回滞环",
+          "en": "hysteresis loop",
+          "abbr": "",
+          "domain": "吸附基础",
+          "definition": "吸附与脱附分支不重合形成的环。",
+          "source": "实验记录本（无文献）",
+          "evidence_ids": [],
+          "status": "collected",
+          "note": "旧笔记，未标文献"
+        },
+        {
+          "id": "R06",
+          "zh": "孔径分布",
+          "en": "pore size distribution",
+          "abbr": "PSD",
+          "domain": "孔结构",
+          "definition": "孔体积随孔径变化的分布。",
+          "source": "S02",
+          "evidence_ids": [
+            "E05"
+          ],
+          "status": "collected"
+        },
+        {
+          "id": "R07",
+          "zh": "微孔孔容",
+          "en": "micropore volume",
+          "abbr": "",
+          "domain": "孔结构",
+          "definition": "微孔贡献的孔容。",
+          "source": "S01",
+          "evidence_ids": [
+            "E06"
+          ],
+          "status": "collected"
+        }
+      ],
+      "issues": [
+        {
+          "issue_id": "B-I01",
+          "term_id": "R03",
+          "kind": "missing_definition",
+          "detail": "旧表条目没有定义"
+        },
+        {
+          "issue_id": "B-I02",
+          "term_id": "R05",
+          "kind": "missing_evidence",
+          "detail": "旧表条目没有可回查证据"
+        },
+        {
+          "issue_id": "B-I03",
+          "term_id": "R02,R04",
+          "kind": "duplicate_en",
+          "detail": "同一英文被多个条目使用：pore diameter"
+        }
+      ],
+      "wrong": [
+        {
+          "term_id": "R02",
+          "zh": "孔容",
+          "en": "pore diameter",
+          "expected": "pore volume"
+        },
+        {
+          "term_id": "R04",
+          "zh": "孔宽",
+          "en": "pore diameter",
+          "expected": "pore width"
+        }
+      ],
+      "changes": [],
+      "pending": [],
+      "status": "success",
+      "status_reason": "结构检查完成；未做领域语义核验。",
+      "model": "bilingual-termbase-offline-v1",
+      "llm": "none",
+      "skill_loaded": false,
+      "tool": "python-stdlib"
+    },
+    "C02": {
+      "case": "C02",
+      "method": "抽取全部“中文（英文）”括注对，外加 6 个主题名；按通用词典逐词翻译主题名，不合并同义词，不按目标裁剪，不写精确定位，不逐字核验引文。",
+      "term_count": 21,
+      "wrong_count": 1,
+      "pending_count": 0,
+      "issue_count": 1,
+      "change_count": 0,
+      "evidence_verified_count": 0,
+      "duplicate_count": 1,
+      "target_terms": 6,
+      "target_met": false,
+      "topic_coverage": 6,
+      "steps": [
+        "load_brief",
+        "scan_source_cards",
+        "extract_parenthetical_pairs",
+        "add_topic_names",
+        "score_translations"
+      ],
+      "terms": [
+        {
+          "term_id": "B001",
+          "zh": "吸附-脱附等温线",
+          "en": "adsorption-desorption isotherm",
+          "source_file": "examples/c02/source-cards/S01.md",
+          "quote": "在 77 K 下测得 N2 吸附-脱附等温线（adsorption-desorption isotherm），测试前样品在 573 K 脱气（degassing）6 h。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B002",
+          "zh": "脱气",
+          "en": "degassing",
+          "source_file": "examples/c02/source-cards/S01.md",
+          "quote": "在 77 K 下测得 N2 吸附-脱附等温线（adsorption-desorption isotherm），测试前样品在 573 K 脱气（degassing）6 h。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B003",
+          "zh": "比表面积",
+          "en": "BET specific surface area",
+          "source_file": "examples/c02/source-cards/S01.md",
+          "quote": "BET 比表面积（BET specific surface area）按 p/p0 = 0.05–0.30 区间多点拟合，结果为 852 m2/g。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B004",
+          "zh": "总孔容",
+          "en": "total pore volume",
+          "source_file": "examples/c02/source-cards/S01.md",
+          "quote": "总孔容（total pore volume）由 p/p0 = 0.99 处吸附量换算为 0.62 cm3/g，微孔孔容（micropore volume）由 t-图法（t-plot method）得到 0.41 cm3/g。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B005",
+          "zh": "微孔孔容",
+          "en": "micropore volume",
+          "source_file": "examples/c02/source-cards/S01.md",
+          "quote": "总孔容（total pore volume）由 p/p0 = 0.99 处吸附量换算为 0.62 cm3/g，微孔孔容（micropore volume）由 t-图法（t-plot method）得到 0.41 cm3/g。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B006",
+          "zh": "微孔",
+          "en": "micropore",
+          "source_file": "examples/c02/source-cards/S02.md",
+          "quote": "样品呈 I 型等温线（Type I isotherm），低压区吸附量快速上升，说明以微孔（micropore）为主。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B007",
+          "zh": "孔径分布",
+          "en": "pore size distribution",
+          "source_file": "examples/c02/source-cards/S02.md",
+          "quote": "样品呈 I 型等温线（Type I isotherm），低压区吸附量快速上升，说明以微孔（micropore）为主。孔径分布（pore size distribution）用 NLDFT（non-local density functional theory）计算，主峰位于 0.6 nm。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B008",
+          "zh": "活性炭",
+          "en": "activated carbon",
+          "source_file": "examples/c02/source-cards/S02.md",
+          "quote": "与文献报道的活性炭（activated carbon）相比，该样品的微孔孔容更高。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B009",
+          "zh": "回滞环",
+          "en": "hysteresis loop",
+          "source_file": "examples/c02/source-cards/S03.md",
+          "quote": "在 p/p0 = 0.45–0.95 出现回滞环（hysteresis loop），属于 H4 型，介孔孔容（mesopore volume）为 0.21 cm3/g，毛细凝聚（capillary condensation）不明显。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B010",
+          "zh": "介孔孔容",
+          "en": "mesopore volume",
+          "source_file": "examples/c02/source-cards/S03.md",
+          "quote": "在 p/p0 = 0.45–0.95 出现回滞环（hysteresis loop），属于 H4 型，介孔孔容（mesopore volume）为 0.21 cm3/g，毛细凝聚（capillary condensation）不明显。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B011",
+          "zh": "毛细凝聚",
+          "en": "capillary condensation",
+          "source_file": "examples/c02/source-cards/S03.md",
+          "quote": "在 p/p0 = 0.45–0.95 出现回滞环（hysteresis loop），属于 H4 型，介孔孔容（mesopore volume）为 0.21 cm3/g，毛细凝聚（capillary condensation）不明显。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B012",
+          "zh": "沸石",
+          "en": "zeolite",
+          "source_file": "examples/c02/source-cards/S04.md",
+          "quote": "对照样为 13X 沸石（zeolite），其孔宽（pore width）约 0.74 nm，属于超微孔（ultramicropore）范围，比表面积（specific surface area）为 610 m2/g。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B013",
+          "zh": "孔宽",
+          "en": "pore width",
+          "source_file": "examples/c02/source-cards/S04.md",
+          "quote": "对照样为 13X 沸石（zeolite），其孔宽（pore width）约 0.74 nm，属于超微孔（ultramicropore）范围，比表面积（specific surface area）为 610 m2/g。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B014",
+          "zh": "超微孔",
+          "en": "ultramicropore",
+          "source_file": "examples/c02/source-cards/S04.md",
+          "quote": "对照样为 13X 沸石（zeolite），其孔宽（pore width）约 0.74 nm，属于超微孔（ultramicropore）范围，比表面积（specific surface area）为 610 m2/g。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B015",
+          "zh": "比表面积",
+          "en": "specific surface area",
+          "source_file": "examples/c02/source-cards/S04.md",
+          "quote": "对照样为 13X 沸石（zeolite），其孔宽（pore width）约 0.74 nm，属于超微孔（ultramicropore）范围，比表面积（specific surface area）为 610 m2/g。",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B016",
+          "zh": "吸附等温线与等温线类型",
+          "en": "adsorption isotherm and isotherm type",
+          "source_file": "examples/c02/brief.json",
+          "quote": "",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B017",
+          "zh": "比表面积与BET方法",
+          "en": "specific surface area and BET method",
+          "source_file": "examples/c02/brief.json",
+          "quote": "",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B018",
+          "zh": "孔容与微孔/介孔孔容",
+          "en": "pore capacity and micro/meso pore capacity",
+          "source_file": "examples/c02/brief.json",
+          "quote": "",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B019",
+          "zh": "孔径分布与计算模型",
+          "en": "pore size distribution and calculation model",
+          "source_file": "examples/c02/brief.json",
+          "quote": "",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B020",
+          "zh": "回滞环与毛细凝聚",
+          "en": "hysteresis loop and capillary condensation",
+          "source_file": "examples/c02/brief.json",
+          "quote": "",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        },
+        {
+          "term_id": "B021",
+          "zh": "沸石与微孔材料的孔宽",
+          "en": "zeolite and microporous material pore width",
+          "source_file": "examples/c02/brief.json",
+          "quote": "",
+          "locator": "",
+          "definition": "",
+          "status": "collected"
+        }
+      ],
+      "issues": [
+        {
+          "issue_id": "B-I01",
+          "kind": "duplicate_zh",
+          "detail": "同一中文词形重复出现，未合并"
+        }
+      ],
+      "wrong": [
+        {
+          "term_id": "B018",
+          "zh": "孔容与微孔/介孔孔容",
+          "en": "pore capacity and micro/meso pore capacity",
+          "expected": "pore volume"
+        }
+      ],
+      "changes": [],
+      "pending": [],
+      "status": "success",
+      "status_reason": "完成抽取并输出完整候选表；未做去重、目标裁剪和证据核验。",
+      "model": "bilingual-termbase-offline-v1",
+      "llm": "none",
+      "skill_loaded": false,
+      "tool": "python-stdlib"
+    },
+    "C03": {
+      "case": "C03",
+      "method": "只做通用定义一致性检查和 DOI 相同判断；没有领域合并、孔宽边界、补证和维护请求状态机。",
+      "term_count": 7,
+      "wrong_count": 1,
+      "pending_count": 0,
+      "issue_count": 1,
+      "change_count": 2,
+      "evidence_verified_count": 0,
+      "requests_total": 6,
+      "requests_handled": [
+        "RQ01",
+        "RQ03"
+      ],
+      "requests_handled_count": 2,
+      "unverified_count": 1,
+      "steps": [
+        "load_library",
+        "load_requests",
+        "generic_definition_check",
+        "generic_doi_check",
+        "score_translations"
+      ],
+      "terms": [
+        {
+          "id": "R01",
+          "zh": "比表面积",
+          "en": "specific surface area",
+          "abbr": "SSA",
+          "domain": "孔结构",
+          "definition": "单位质量固体的总表面积。",
+          "boundary": "必须写“比”，否则可能被理解为总表面积。",
+          "source": "S01",
+          "evidence_ids": [
+            "E01"
+          ],
+          "status": "collected"
+        },
+        {
+          "id": "R02",
+          "zh": "孔容",
+          "en": "pore volume",
+          "abbr": "",
+          "domain": "孔结构",
+          "definition": "单位质量固体的孔道体积。",
+          "source": "S01",
+          "evidence_ids": [
+            "E02"
+          ],
+          "status": "collected"
+        },
+        {
+          "id": "R03",
+          "zh": "孔体积",
+          "en": "pore volume",
+          "abbr": "",
+          "domain": "孔结构",
+          "definition": "",
+          "source": "S01",
+          "evidence_ids": [
+            "E03"
+          ],
+          "status": "collected"
+        },
+        {
+          "id": "R04",
+          "zh": "孔宽",
+          "en": "pore diameter",
+          "abbr": "",
+          "domain": "孔结构",
+          "definition": "狭缝形孔两壁之间的距离。",
+          "source": "S04",
+          "evidence_ids": [
+            "E04"
+          ],
+          "status": "collected"
+        },
+        {
+          "id": "R05",
+          "zh": "回滞环",
+          "en": "hysteresis loop",
+          "abbr": "",
+          "domain": "吸附基础",
+          "definition": "吸附与脱附分支不重合形成的环。",
+          "source": "实验记录本（无文献）",
+          "evidence_ids": [],
+          "status": "collected",
+          "note": "旧笔记，未标文献"
+        },
+        {
+          "id": "R06",
+          "zh": "孔径分布",
+          "en": "pore size distribution",
+          "abbr": "PSD",
+          "domain": "孔结构",
+          "definition": "孔体积随孔径变化的分布。",
+          "source": "S02",
+          "evidence_ids": [
+            "E05"
+          ],
+          "status": "collected"
+        },
+        {
+          "id": "R07",
+          "zh": "微孔孔容",
+          "en": "micropore volume",
+          "abbr": "",
+          "domain": "孔结构",
+          "definition": "微孔贡献的孔容。",
+          "source": "S01",
+          "evidence_ids": [
+            "E06"
+          ],
+          "status": "collected"
+        }
+      ],
+      "issues": [
+        {
+          "issue_id": "B-I01",
+          "kind": "wrong_translation",
+          "detail": "R04 孔宽 → pore diameter，应为 pore width"
+        }
+      ],
+      "wrong": [
+        {
+          "term_id": "R04",
+          "zh": "孔宽",
+          "en": "pore diameter",
+          "expected": "pore width"
+        }
+      ],
+      "changes": [
+        {
+          "change_id": "B-CH01",
+          "term_id": "R02",
+          "op": "update",
+          "field": "en",
+          "before": "pore diameter",
+          "after": "pore volume",
+          "request_id": "RQ01"
+        },
+        {
+          "change_id": "B-CH02",
+          "term_id": "",
+          "op": "dedupe_source",
+          "field": "sources",
+          "before": [
+            "S01",
+            "S06"
+          ],
+          "after": "S01",
+          "request_id": "RQ03"
+        }
+      ],
+      "pending": [],
+      "status": "partial",
+      "status_reason": "只处理了可由通用规则判定的请求，未完成全部维护请求。",
+      "model": "bilingual-termbase-offline-v1",
+      "llm": "none",
+      "skill_loaded": false,
+      "tool": "python-stdlib"
+    }
+  },
+  "skill": {
+    "C01": {
+      "case": "C01",
+      "status": "partial",
+      "term_count": 5,
+      "wrong_count": 0,
+      "pending_count": 1,
+      "issue_count": 4,
+      "change_count": 7,
+      "evidence_verified_count": 5,
+      "requests_total": null,
+      "requests_handled_count": null,
+      "coverage_pool_count": 0,
+      "seconds": 0.138,
+      "steps": 5,
+      "input_dir": "c01",
+      "model": "bilingual-termbase-offline-v1",
+      "llm": "none",
+      "skill_loaded": true,
+      "tool": "bilingual-termbase",
+      "python": "3.13.16",
+      "wrong": []
+    },
+    "C02": {
+      "case": "C02",
+      "status": "success",
+      "term_count": 6,
+      "wrong_count": 0,
+      "pending_count": 0,
+      "issue_count": 0,
+      "change_count": 0,
+      "evidence_verified_count": 12,
+      "requests_total": null,
+      "requests_handled_count": null,
+      "coverage_pool_count": 19,
+      "seconds": 0.137,
+      "steps": 6,
+      "input_dir": "c02",
+      "model": "bilingual-termbase-offline-v1",
+      "llm": "none",
+      "skill_loaded": true,
+      "tool": "bilingual-termbase",
+      "python": "3.13.16",
+      "wrong": []
+    },
+    "C03": {
+      "case": "C03",
+      "status": "partial",
+      "term_count": 6,
+      "wrong_count": 0,
+      "pending_count": 0,
+      "issue_count": 4,
+      "change_count": 9,
+      "evidence_verified_count": 6,
+      "requests_total": 6,
+      "requests_handled_count": 6,
+      "coverage_pool_count": 0,
+      "seconds": 0.134,
+      "steps": 5,
+      "input_dir": "c03",
+      "model": "bilingual-termbase-offline-v1",
+      "llm": "none",
+      "skill_loaded": true,
+      "tool": "bilingual-termbase",
+      "python": "3.13.16",
+      "wrong": []
+    }
+  },
+  "comparison": {
+    "C01": {
+      "term_count": {
+        "baseline": 7,
+        "skill": 5
+      },
+      "wrong_count": {
+        "baseline": 2,
+        "skill": 0
+      },
+      "pending_count": {
+        "baseline": 0,
+        "skill": 1
+      },
+      "change_count": {
+        "baseline": 0,
+        "skill": 7
+      },
+      "evidence_verified_count": {
+        "baseline": 0,
+        "skill": 5
+      }
+    },
+    "C02": {
+      "term_count": {
+        "baseline": 21,
+        "skill": 6
+      },
+      "wrong_count": {
+        "baseline": 1,
+        "skill": 0
+      },
+      "pending_count": {
+        "baseline": 0,
+        "skill": 0
+      },
+      "change_count": {
+        "baseline": 0,
+        "skill": 0
+      },
+      "evidence_verified_count": {
+        "baseline": 0,
+        "skill": 12
+      }
+    },
+    "C03": {
+      "term_count": {
+        "baseline": 7,
+        "skill": 6
+      },
+      "wrong_count": {
+        "baseline": 1,
+        "skill": 0
+      },
+      "pending_count": {
+        "baseline": 0,
+        "skill": 0
+      },
+      "change_count": {
+        "baseline": 2,
+        "skill": 9
+      },
+      "evidence_verified_count": {
+        "baseline": 0,
+        "skill": 6
+      },
+      "requests_handled": {
+        "baseline": "2/6",
+        "skill": "6/6"
+      }
+    }
+  },
+  "comparison_note": "规则参照差异；不是同模型对照，不构成 R05 质量增益。"
+}

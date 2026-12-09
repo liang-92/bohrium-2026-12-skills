@@ -214,9 +214,9 @@ def load_case(input_dir, data):
                 break
     if isinstance(brief, dict):
         if quantity is None:
-            fallback_quantity = first(lower_keys(brief), ["target_terms", "quantity_target", "target", "数量目标"], None)
+            quantity_hint = first(lower_keys(brief), ["target_terms", "quantity_target", "target", "数量目标"], None)
             try:
-                quantity = int(fallback_quantity) if fallback_quantity not in (None, "") else None
+                quantity = int(quantity_hint) if quantity_hint not in (None, "") else None
             except (TypeError, ValueError):
                 quantity = None
         if not domain:

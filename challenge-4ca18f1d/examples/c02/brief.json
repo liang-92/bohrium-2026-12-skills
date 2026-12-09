@@ -10,5 +10,32 @@
     "沸石与微孔材料的孔宽"
   ],
   "target_terms": 6,
+  "core_terms": ["PM006", "PM013", "PM018", "PM022", "PM028", "PM021"],
+  "coverage": [
+    {
+      "topic": "吸附等温线与等温线类型",
+      "term_ids": ["PM006", "PM011", "PM033", "PM035"]
+    },
+    {
+      "topic": "比表面积与BET方法",
+      "term_ids": ["PM013", "PM014"]
+    },
+    {
+      "topic": "孔容与微孔/介孔孔容",
+      "term_ids": ["PM018", "PM017", "PM019"]
+    },
+    {
+      "topic": "孔径分布与计算模型",
+      "term_ids": ["PM022", "PM065", "PM066"]
+    },
+    {
+      "topic": "回滞环与毛细凝聚",
+      "term_ids": ["PM028", "PM029"]
+    },
+    {
+      "topic": "沸石与微孔材料的孔宽",
+      "term_ids": ["PM021", "PM023", "PM026", "PM038", "PM039"]
+    }
+  ],
   "materials_note": "仅使用本目录 source-cards 中的离线材料，不联网检索。"
 }

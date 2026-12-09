@@ -29,7 +29,7 @@ def default_out():
     return os.path.join(os.getcwd(), "output")
 
 
-def write_no_input(out_dir, reason, example=False):
+def write_status_result(out_dir, reason, example=False):
     os.makedirs(out_dir, exist_ok=True)
     result = {
         "status": "cannot_determine",
@@ -51,18 +51,26 @@ def write_no_input(out_dir, reason, example=False):
         "sources": [],
         "evidence": [],
         "uncertainty": [{"item": "输入", "why": reason, "next": "提供含 input.json 的案例目录，或设置 CASE_DIR/INPUT_DIR"}],
-        "change_log": [{"at": now_iso(), "action": "locate_case", "detail": "failed"}],
+        "change_log": [{"action": "locate_case", "detail": "failed"}],
         "run": {
             "input_dir": "",
             "output_dir": ".",
-            "started_at": now_iso(),
-            "seconds": 0,
             "blocks": 0,
             "lexicon_entries": 0,
             "tool": "bilingual-termbase",
+            "model": "bilingual-termbase-offline-v1",
+            "llm": "none",
+            "temperature": 0,
+            "seed": 0,
             "network": "offline",
+            "skill_loaded": True,
         },
     }
+    uncertainty = result["uncertainty"]
+    alias = {key: value for key, value in result.items() if key not in ("result", "uncertainties")}
+    alias["uncertainties"] = list(uncertainty)
+    result["result"] = alias
+    result["uncertainties"] = list(uncertainty)
     if example:
         result["EXAMPLE"] = True
     dump_json(os.path.join(out_dir, "result.json"), result)
@@ -73,13 +81,10 @@ def write_no_input(out_dir, reason, example=False):
         os.path.join(out_dir, "run-log.json"),
         {
             "case_id": "unknown",
-            "started_at": now_iso(),
-            "seconds": 0,
-            "steps": [{"at": now_iso(), "action": "locate_case", "detail": "failed"}],
+            "steps": [{"action": "locate_case", "detail": "failed"}],
             "inputs": {"input_dir": "", "files": []},
             "outputs": ["result.json", "terms.json", "terms.csv", "pending.json", "sources.json", "evidence.json", "changes.json", "run-log.json", "summary.md", "style_rules.md"],
             "limits": {"network": "offline", "files_read": 0, "blocks": 0},
-            "finished_at": now_iso(),
         },
     )
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as handle:
@@ -116,7 +121,7 @@ def main(argv=None):
                 reason = "未找到含 input.json 的案例目录"
             else:
                 reason = "案例选择不唯一或 --case 未匹配，请用 --input 显式指定"
-            result = write_no_input(out_dir, reason, example=args.example)
+            result = write_status_result(out_dir, reason, example=args.example)
             print(f"status={result['status']} case=unknown out={out_dir}")
             return 0
 
@@ -124,7 +129,7 @@ def main(argv=None):
     try:
         result = run_case(input_dir, out_dir, case_data=data, case_hint=args.case, example=args.example, lex_path=args.lexicon)
     except Exception as exc:  # keep a deterministic cannot_determine artifact instead of crashing
-        result = write_no_input(out_dir, f"运行失败：{type(exc).__name__}", example=args.example)
+        result = write_status_result(out_dir, f"运行失败：{type(exc).__name__}", example=args.example)
         print(f"status={result['status']} case=unknown out={out_dir}")
         return 0
     print(

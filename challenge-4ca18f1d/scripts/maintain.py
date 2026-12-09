@@ -113,7 +113,7 @@ def _row_snapshot(term):
     return json.dumps({k: term.get(k) for k in keys if k in term}, ensure_ascii=False, sort_keys=True)
 
 
-def _add_change(changes, term, op, field, before, after, reason, basis):
+def _add_change(changes, term, op, field, before, after, reason, basis, request_id=""):
     changes.append(
         {
             "change_id": f"CH{len(changes) + 1:03d}",
@@ -124,8 +124,59 @@ def _add_change(changes, term, op, field, before, after, reason, basis):
             "after": after,
             "reason": reason,
             "basis": basis,
+            "request_id": request_id,
         }
     )
+
+
+def _tag_audit_changes(requests, terms, changes):
+    """Attach pre-existing audit edits to the request that asked for them.
+
+    The audit stage may already have fixed a pore-volume or pore-width row
+    before the maintenance request is read. Those edits are still the answer
+    to RQ01/RQ04, so they must appear under the request's change_ids instead
+    of looking like an unhandled request.
+    """
+    for request in requests:
+        kind = _classify(request)
+        rid = request["request_id"]
+        if kind == "pore_volume":
+            target_ids = {
+                str(term.get("term_id") or term.get("row_id", ""))
+                for term in terms
+                if norm_match(str(term.get("zh", ""))) in ("孔容", "孔体积")
+            }
+            for change in changes:
+                if change.get("request_id") or change.get("term_id") not in target_ids:
+                    continue
+                if change.get("field") in ("en", "boundary"):
+                    change["request_id"] = rid
+        elif kind == "merge":
+            for change in changes:
+                if not change.get("request_id") and change.get("op") == "merge":
+                    change["request_id"] = rid
+        elif kind == "pore_width":
+            target_ids = {
+                str(term.get("term_id") or term.get("row_id", ""))
+                for term in terms
+                if norm_match(str(term.get("zh", ""))) in ("孔宽", "孔径")
+            }
+            for change in changes:
+                if change.get("request_id") or change.get("term_id") not in target_ids:
+                    continue
+                if change.get("field") in ("en", "boundary", "definition"):
+                    change["request_id"] = rid
+        elif kind == "hysteresis":
+            target_ids = {
+                str(term.get("term_id") or term.get("row_id", ""))
+                for term in terms
+                if "回滞" in str(term.get("zh", "")) or "hysteresis" in str(term.get("en", "")).lower()
+            }
+            for change in changes:
+                if change.get("request_id") or change.get("term_id") not in target_ids:
+                    continue
+                if change.get("field") == "evidence_ids":
+                    change["request_id"] = rid
 
 
 def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_changes):
@@ -170,6 +221,7 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                     None,
                     "按维护请求删除重复且无证据的条目",
                     f"request {request['request_id']}",
+                    request_id=request["request_id"],
                 )
             for item in doomed_pending:
                 _add_change(
@@ -178,6 +230,7 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                     None,
                     "按维护请求删除待补证条目",
                     f"request {request['request_id']}",
+                    request_id=request["request_id"],
                 )
             terms[:] = [t for t in terms if t not in doomed_terms]
             pending[:] = [p for p in pending if p not in doomed_pending]
@@ -223,10 +276,10 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                     row["en"] = standard["en"]
                     row["wrong"] = ["孔径"]
                     row["wrong_reason"] = "孔径是长度尺度，孔容是体积。"
-                    _add_change(changes, row, "replace", "en", before, row["en"], "核对孔容的中英对应", f"lexicon {standard['id']}")
+                    _add_change(changes, row, "replace", "en", before, row["en"], "核对孔容的中英对应", f"lexicon {standard['id']}", request_id=request["request_id"])
                 if not row.get("boundary"):
                     row["boundary"] = "与孔径（长度尺度）区分，报告时注明测试方法。"
-                    _add_change(changes, row, "fill", "boundary", "", row["boundary"], "补使用边界", "lexicon PM016")
+                    _add_change(changes, row, "fill", "boundary", "", row["boundary"], "补使用边界", "lexicon PM016", request_id=request["request_id"])
                 row["status"] = "collected"
             fixed = [c for c in changes if c.get("term_id") in ids and c.get("field") == "en"]
             handled[-1]["note"] = f"核对 {len(rows)} 条孔容/孔体积条目；" + ("英文已按错译表改正" if fixed else "英文已一致")
@@ -250,6 +303,7 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                         f"merged_into:{canonical_id}",
                         "重复词形合并，保留稳定 ID",
                         f"merge request {request['request_id']}",
+                        request_id=request["request_id"],
                     )
                     canonical.setdefault("variants", [])
                     for name in (extra.get("zh"), extra.get("en")):
@@ -300,6 +354,7 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                             str(src.get("source_id") or src.get("id")), str(seen[key]),
                             "同一论文只保留一个来源 ID，另一入口记为别名",
                             f"request {request['request_id']}",
+                            request_id=request["request_id"],
                         )
                     else:
                         seen[key] = src.get("source_id") or src.get("id")
@@ -320,16 +375,16 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                     before = row.get("en", "")
                     if norm_match(before) != norm_match("pore width"):
                         row["en"] = "pore width"
-                        _add_change(changes, row, "replace", "en", before, "pore width", "狭缝孔应用孔宽", "lexicon PM021")
+                        _add_change(changes, row, "replace", "en", before, "pore width", "狭缝孔应用孔宽", "lexicon PM021", request_id=request["request_id"])
                     boundary = "狭缝孔用孔宽；IUPAC 以孔宽定义微孔（≤2 nm）与介孔（2–50 nm）；孔径仅用于圆柱孔模型。"
                     if row.get("boundary") != boundary:
                         before_b = row.get("boundary", "")
                         row["boundary"] = boundary
-                        _add_change(changes, row, "fill", "boundary", before_b, boundary, "写清孔宽与孔径的分界", "IUPAC 2015 / lexicon PM021")
+                        _add_change(changes, row, "fill", "boundary", before_b, boundary, "写清孔宽与孔径的分界", "IUPAC 2015 / lexicon PM021", request_id=request["request_id"])
                     if not row.get("definition"):
                         before_d = row.get("definition", "")
                         row["definition"] = "狭缝形孔两壁之间的距离。"
-                        _add_change(changes, row, "fill", "definition", before_d, row["definition"], "补足一句话定义", "lexicon PM021")
+                        _add_change(changes, row, "fill", "definition", before_d, row["definition"], "补足一句话定义", "lexicon PM021", request_id=request["request_id"])
             handled[-1]["note"] = f"核对 {len(rows)} 条孔宽/孔径条目，边界按 IUPAC 口径写清"
 
         elif kind == "hysteresis":
@@ -353,7 +408,7 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                                 pending.remove(item)
                         first_ev = (term.get("evidence") or [{}])[0]
                         basis = first_ev.get("source_label") or first_ev.get("locator") or "evidence in corpus"
-                        _add_change(changes, term, "promote", "status", "pending", "collected", "按请求用原文补证后转入主表", basis)
+                        _add_change(changes, term, "promote", "status", "pending", "collected", "按请求用原文补证后转入主表", basis, request_id=request["request_id"])
                         promoted_id = term["term_id"]
                         for issue in issues:
                             if issue.get("type") == "missing_evidence" and issue.get("location", {}).get("row_id") == promoted_id:
@@ -365,13 +420,13 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                     else:
                         handled[-1]["note"] = "旧表或待补证表已有回滞环条目，未能构造新条目"
                 else:
-                    handled[-1]["note"] = "旧表或待补证表已有回滞环条目，材料无新增证据，未重复新增"
+                    handled[-1]["note"] = "已有回滞环条目；本次按来源原文补证 evidence_ids，未重复新增"
                 continue
             if occurrences:
                 term = _term_from_entry(entry, occurrences, case.get("domain", ""))
                 if term:
                     terms.append(term)
-                    _add_change(changes, term, "add", "term", "", f"{term['zh']} / {term['en']}", "按请求新增回滞环", "evidence in corpus")
+                    _add_change(changes, term, "add", "term", "", f"{term['zh']} / {term['en']}", "按请求新增回滞环", "evidence in corpus", request_id=request["request_id"])
             else:
                 pending.append(
                     {
@@ -402,6 +457,7 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                     "item": "未取得全文的影响",
                     "why": "本案例只读取了来源卡与摘要级摘录，未读取论文全文；结论仅覆盖已落盘引文，不代表全文核对",
                     "next": "取得全文后复核数值、页码与图表编号",
+                    "request_id": request["request_id"],
                 }
             )
             for term in terms:
@@ -411,6 +467,14 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
         else:
             uncertainty.append({"item": request["request_id"], "why": "未识别的变更请求类型，未自动改动", "next": "人工判断后补录 changes.json"})
             handled[-1]["note"] = "unclassified"
+
+    _tag_audit_changes(requests, terms, changes)
+    for item in handled:
+        item["change_ids"] = [
+            change.get("change_id", "")
+            for change in changes
+            if change.get("request_id") == item["request_id"]
+        ]
 
     return {
         "terms": terms,

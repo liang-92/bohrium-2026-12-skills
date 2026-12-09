@@ -1,6 +1,6 @@
 ---
 name: bilingual-termbase
-description: 专业领域中英术语库建设与维护 Skill：从离线文献与来源卡中抽取候选术语，逐条核对中英概念对应、原文用法与位置，产出带稳定 ID、一句话定义、使用边界、别名、错译辨析和证据 ID 的术语表与待补证表；支持旧表审核（C01）与按变更请求维护（C03）。适用于“建术语库”“中英术语表”“术语核对”“旧表补证”“术语维护”“专业术语翻译统一”等请求；不适用于没有原文证据却要求补写译名、页码或引文的场景。
+description: 专业领域中英术语库建设与维护 Skill：从离线文献与来源卡中抽取候选术语，逐条核对中英概念对应、原文用法与位置，产出带稳定 ID、一句话定义、使用边界、别名、错译辨析和证据 ID 的术语表与待补证表；支持从材料建表（C02）、旧表审核（C01）与按变更请求维护（C03）。适用于“建术语库”“中英术语表”“术语核对”“旧表补证”“术语维护”“专业术语翻译统一”等请求；不适用于没有原文证据却要求补写译名、页码或引文的场景。
 ---
 
 # 专业领域中英术语库建设（bilingual-termbase）
@@ -34,14 +34,14 @@ description: 专业领域中英术语库建设与维护 Skill：从离线文献�
 
 | 文件 | 内容 |
 | --- | --- |
-| `result.json` | 顶层 `status` / `status_reason` / `case_id` / `case_type` / `domain` / `summary` / `terms` / `candidates` / `issues` / `changes` / `style_rules` / `sources` / `evidence` / `uncertainty` / `change_log` / `requests_handled`（C03） / `run` |
+| `result.json` | 顶层 `status` / `status_reason` / `case_id` / `case_type` / `domain` / `summary` / `terms` / `coverage_pool` / `candidates` / `issues` / `changes` / `style_rules` / `sources` / `evidence` / `uncertainty` / `uncertainties` / `result` / `change_log` / `requests_handled`（C03） / `run` / `performance_log` |
 | `terms.json` | 术语主表数组，字段见下 |
 | `terms.csv` | 与 `terms.json` 同内容，UTF-8，逗号分隔 |
 | `pending.json` | 待补证表：`candidate_id` / `zh` / `en` / `reason` / `note` / `evidence_ids` |
 | `sources.json` | 来源索引与实际阅读状态 |
 | `evidence.json` | 逐条证据：`evidence_id` / `source_id` / `quote` / `locator` / `term_ids` |
 | `changes.json` | 修改记录：`change_id` / `term_id` / `op` / `field` / `before` / `after` / `reason` / `basis` |
-| `run-log.json` | 步骤、输入文件、输出文件、限制与耗时 |
+| `run-log.json` | 步骤、输入文件、输出文件、限制与产物 |
 | `summary.md` | 人读摘要：状态、主题覆盖、变更请求、术语表、待补证、问题、修改记录、不确定项 |
 | `style_rules.md` | 本领域译名取舍规则（随包复制） |
 
@@ -66,7 +66,8 @@ description: 专业领域中英术语库建设与维护 Skill：从离线文献�
   "mapping_basis": "parallel_quote",
   "review_status": "unreviewed",
   "status": "collected",
-  "note": ""
+  "note": "",
+  "covered_by": "孔容与微孔/介孔孔容"
 }
 ```
 
@@ -80,7 +81,7 @@ python scripts/run.py --input cases/C02 --out /app/output
 python scripts/run.py --input examples/c02 --out out/c02 --example
 ```
 
-Agent 调用契约：运行 `run.py` 后读输出目录的 `result.json`；**退出码 0 只表示脚本跑完，案例是否成功看 `status`**（`success` / `partial` / `cannot_determine` / `refused`）。`partial` 必须同时读 `uncertainty`，不要把降级结果当成完整成功。
+Agent 调用契约：运行 `run.py` 后读输出目录的 `result.json`；**退出码 0 只表示脚本跑完，案例是否成功看 `status`**（`success` / `partial` / `cannot_determine` / `refused`）。`partial` 必须同时读 `uncertainty`，不要把 partial 结果当成完整成功。
 
 内部顺序固定为：**定位输入 → 建语料索引 → 载入词表与错译表 → 抽取/审核/维护 → 写输出**；自检由 `selfcheck.py` 单独执行，不混在生成流程里。
 
@@ -91,17 +92,17 @@ Agent 调用契约：运行 `run.py` 后读输出目录的 `result.json`；**退
 5. `audit.py`（C01/C03）：查重复、错译、缺证据、悬空证据、引文不可回查、定义过长、边界缺失；重复行合并时把缩写（`abbr`）展开为词表全称并保留在 `variants`，词表外条目若原文有明确中英括注，用原文配对核对，而不是只报 `not_in_lexicon`。
 6. `maintain.py`（C03）：按 7 类请求逐项处理（含删除），保留原始版本与稳定 ID。
 7. `pipeline.py`：组装 `result.json` 等全部文件，并判定 `status`。
-8. `selfcheck.py`：契约、引文、CSV、路径、体量自检。
+8. `selfcheck.py`：契约、引文、CSV、路径、体量、词表/错译表/样式规则/文档引用一致性。
 
 ## 4. 三种案例的差异
 
 - **C01 旧表审核**：以旧表为主，逐行给出 `issues`（位置、原文片段、问题类型、严重度、修正文本）；无法回查的行进 `pending.json`；重复行合并到主 ID，`changes.json` 记 `before` / `after`。
-- **C02 公开建表**：不提供答案表；从材料中抽词、定译名、写定义与边界；达到数量目标但材料不足时如实 `partial`，不凑数。
+- **C02 公开建表**：不提供答案表；从材料中抽词、定译名、写定义与边界；达到数量目标但材料不足时如实 `partial`，不凑数。目标 N 是主表交付条数，主表严格 N 条、每个主题 1 条代表词；超出目标但证据完整的候选放 `coverage_pool`，标注 `in_main=false`，不写入 `terms.json` / `terms.csv`；`summary.md` 逐条列出 `in_main` 与 `covered_by`，杜绝超发混入。
 - **C03 维护**：在旧表上处理变更请求（孔容对应、重复词形、删除条目、同一论文入口、孔宽边界、新增回滞环、未取得全文的影响）；删除请求按显式 ID/完整词形定位，写整行 `before`、`after=null` 与理由，并同步移除主表、待补证与关联问题；保留原版本，输出新版本与 `changes.json`。
 
 ## 5. 证据与判定规则
 
-1. **逐字引句**：`evidence.quote` 必须能在来源材料中逐字找到（允许空白与全半角差异）；找不到就进待补证，不改成“意思相近”。
+1. **逐字引句**：`evidence.quote` 必须能在来源材料中逐字找到（允许空白与全半角差异）；建议 20–120 字、最多 180 字，省略号只能连接同一来源的逐字片段；找不到就进待补证，不改成“意思相近”。
 2. **位置四选一**：页码、章节号、段号、图表编号至少给一个；`source` 字段必须是“文献标题 + 位置”。
 3. **单语证据**：只有中文或只有英文时，`confidence` 不得为 `high`，除非译名来自 IUPAC/GB 标准；`note` 写明单语。
 4. **定义自述**：`definition` 不超过 40 字，不搬原文长句；原文长句只放 `evidence.quote`。
@@ -109,7 +110,7 @@ Agent 调用契约：运行 `run.py` 后读输出目录的 `result.json`；**退
 6. **四类阅读状态**：`missing`（未提供）、`unread`（有但未读）、`access_failed`（读取失败）、`concept_mismatch`（概念确实不对应）；不用“已核对”掩盖未读。
 7. **不编造**：不写没有出处的页码、DOI、作者、数值；找不到就 `not_reported`。
 
-## 6. 四态与降级
+## 6. 四态与异常
 
 | 状态 | 何时使用 | 必须写什么 |
 | --- | --- | --- |
@@ -125,14 +126,44 @@ Agent 调用契约：运行 `run.py` 后读输出目录的 `result.json`；**退
 ```bash
 python scripts/selfcheck.py --result examples/example_result.json
 python scripts/selfcheck.py --selftest
+python scripts/selfcheck.py --consistency
 python scripts/selfcheck.py --result /app/output/result.json --formal
 ```
 
 - 第一条必须 `ok: True` 且退出 0；示例结果带 `EXAMPLE=true`。
-- 第二条用 10 个夹具证明检查器能拦住缺字段、非法状态、重复 ID、悬空证据、假引文、降级无说明、示例标记泄漏、缺证据等错误。
+- 第二条用 20 个夹具证明检查器能拦住缺字段、非法状态、重复 ID、悬空证据、假引文、状态无说明、示例标记泄漏、缺证据、缺 `covered_by`、主题错配、CSV/JSON 不一致、C02 主表超目标、覆盖池缺失/主表标记不一致、C03 请求缺项/乱序等错误。
 - 第三条用于正式产出：不得出现 `EXAMPLE` 标记。
 
-## 8. 资源与限制
+## 8. 提交与运行
+
+- `GITHUB_URL.txt` 第一行是本作品公开目录；当前为单行深链，平台允许第二行可选文件路径。
+- 远程目录由用户统一推送；待推送后以 raw SHA-256 校验，当前包以本地 `SKILL.md` 为准。
+- 包内 50 个文件，单文件不超过 500KB，整包不超过 2MB；只依赖 Python 标准库，不联网、不调外部模型。
+- 快速开始与完整运行说明都在本文件；`README.md` / `SUBMISSION.md` 是辅助入口，内容与本文件同步。
+
+## 9. 输出字段补充
+
+`result.json` 顶层：`status` / `status_reason` / `case_id` / `case_type` / `domain` / `summary` / `terms` / `coverage_pool` / `candidates` / `issues` / `changes` / `style_rules` / `sources` / `evidence` / `uncertainty` / `uncertainties` / `result` / `change_log` / `requests_handled`（C03） / `run` / `performance_log`。
+
+`terms[]`：`term_id` / `zh` / `en` / `abbr` / `domain` / `definition` / `definition_basis` / `boundary` / `variants` / `wrong` / `wrong_reason` / `evidence_ids` / `source` / `confidence` / `mapping_basis` / `review_status` / `status` / `note` / `covered_by`。
+
+`candidates[]`：`candidate_id` / `zh` / `en` / `reason` / `note` / `evidence_ids`。`changes[]`：`change_id` / `term_id` / `op` / `field` / `before` / `after` / `reason` / `basis` / `request_id`。`uncertainty`：`topic` / `detail` / `impact` / `request_id`。C03 `requests_handled[]`：`request_id` / `kind` / `note` / `change_ids`。
+
+C02 主表每条术语必须有 `covered_by`，值是 `brief.coverage[].topic` 之一，且该主题必须出现在 `brief.topics` 中；主表只允许目标条数，每个主题恰好 1 条。`coverage_pool` 是完整证据池，必须与 `brief.coverage` 的 ID 集合一致，每条带 `covered_by` 与布尔 `in_main`；`in_main=true` 的集合必须等于主表，`in_main=false` 的补充条目不得写入 `terms.json` / `terms.csv`。C03 每个维护修改带 `request_id`，并由对应请求的 `change_ids` 回指；没有修改的请求用带同一 `request_id` 的 `uncertainty` 收口。
+
+## 10. 已验证结果
+
+| 案例 | 状态 | 结果 |
+| --- | --- | --- |
+| C01 | `partial` | 6 术语 / 0 待补证 / 6 证据；孔容英文改为 `pore volume`，孔宽改为 `pore width`，孔体积合并到孔容 |
+| C02 | `success` | 主表 6 术语 / 0 待补证 / 12 证据 / 4 来源；覆盖池 19 条（主表 6、补充 13，不混入主表），逐条 `covered_by` 见 `summary.md` |
+| C03 | `partial` | 6 术语 / 0 待补证 / 6 证据；RQ01–RQ06 全部回应，RQ06 以 `uncertainty` 收口 |
+
+`--selftest` 20/20；`--consistency` 五组比对全部通过；C01/C02/C03 与 `examples/example_result.json` 自检均 `ok: True`；C02 正式模式通过 `--formal`。坏输入与无输入统一写 `status=cannot_determine` + `uncertainty`，不伪造结果。三案的完整 `result`、`run-log`、`summary.md`、`terms.csv` 及逐条引文核验汇总见 `examples/three_case_results.json`；该文件为单文件证据包，不替代包内输入。
+
+规则参照（2026-12-09）：`scripts/baseline.py` 不加载任何 Skill 资源，只读三案输入并按固定通用规则产出。它**不是同模型实例**，没有温度/种子记录，不能用于 R05 质量增益；`baseline/result.json#/comparison_role=rule_reference`、`#/gain_claimed=false`、`#/verification/overall=false`。差异观察见 `baseline/BASELINE.md`，仅用于复核字段差异，不换算成百分比增益。R06 的 `performance.md` 只保留 `rework_count` 与实际步骤；`elapsed_us=0.000` 为固定常量，不作为耗时增益证据。
+
+## 11. 资源与限制
 
 - Python 3.8+（实测 3.12 / 3.13），仅标准库；不联网、不调在线模型、不 pip 安装。
 - 术语表规模以“条条有据”为准：宁可 6 条条条有源，不要 30 条一半无源。

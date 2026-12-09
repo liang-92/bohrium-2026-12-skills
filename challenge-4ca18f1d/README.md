@@ -34,8 +34,12 @@ python scripts/run.py
 
 ```bash
 python scripts/selfcheck.py --result examples/example_result.json   # 必须 ok: True，退出 0
-python scripts/selfcheck.py --selftest                              # 10 个夹具
+python scripts/selfcheck.py --selftest                              # 20 个夹具
+python scripts/selfcheck.py --consistency                           # 词表/错译表/样式规则/文档引用/三案输出一致性
 python scripts/selfcheck.py --result /app/output/result.json --formal  # 正式产出不得带 EXAMPLE
+
+# 规则参照：同三案输入、不加载 Skill；不是同模型对照，不主张增益
+python scripts/baseline.py --out baseline/result.json
 ```
 
 ## 2. 输入长什么样
@@ -69,7 +73,7 @@ python scripts/selfcheck.py --result /app/output/result.json --formal  # 正式�
 运行后在输出目录得到：
 
 ```
-result.json      全量结果（status / terms / candidates / issues / changes / evidence / uncertainty / change_log / requests_handled）
+result.json      全量结果（status / terms / candidates / issues / changes / evidence / uncertainty / uncertainties / result / change_log / requests_handled / performance_log）
 terms.json       术语主表
 terms.csv        与 terms.json 同内容，UTF-8
 pending.json     待补证表
@@ -96,7 +100,7 @@ style_rules.md   译名取舍规则
   "wrong": ["孔径"],
   "wrong_reason": "孔径是长度尺度，孔容是体积。",
   "evidence_ids": ["E0001"],
-  "source": "合成示例来源卡一：氮吸附等温线与比表面积（2024） · §2 孔结构参数 ¶1",
+  "source": "Physisorption of gases, with special reference to the evaluation of surface area and pore size distribution (IUPAC Technical Report)（2015） · p.1 §2 孔结构参数 ¶2",
   "confidence": "high",
   "mapping_basis": "parallel_quote",
   "review_status": "unreviewed",
@@ -109,19 +113,19 @@ style_rules.md   译名取舍规则
 | 案例 | 入口 | 主要动作 | 关键产物 |
 | --- | --- | --- | --- |
 | C01 旧表审核 | `existing-library.json`（含 `evidence`，也兼容独立 `existing-evidence.json`） | 查重复、错译、缺证据、悬空证据、引文不可回查、定义/边界缺失 | `issues` + 修订后的 `terms` + `pending` + `changes` |
-| C02 公开建表 | `brief.json` + `source-cards/` | 抽词、定译名、写定义与边界、挂证据 | `terms` + `pending` + `evidence` |
+| C02 公开建表 | `brief.json` + `source-cards/` | 抽词、定译名、写定义与边界、挂证据；主表严格按目标条数，超额候选进 `coverage_pool` | `terms` + `coverage_pool` + `pending` + `evidence` |
 | C03 维护 | 旧表 + `change-requests.json` | 孔容对应、重复词形、删除条目、同一论文入口、孔宽边界、新增回滞环、未取得全文 | 新版本 `terms` + `changes` + `uncertainty` |
 
-`examples/` 下三套输入与来源卡全部是合成材料（标题含“合成示例”，`note` 标明非真实文献），只用于流程演示和自检。C01 埋了孔容/孔宽误写 `pore diameter`、孔体积重复、回滞环无证据等坑；C03 埋了同一论文双入口、回滞环待补证和未取得全文；示例数字（852 m2/g、0.62 cm3/g）不得带进正式结果。
+`examples/` 下三套输入的来源卡均为真实文献阅读卡（S01 DOI `10.1515/pac-2014-1117`、S02 DOI `10.1039/C6CS00391E`、S03 DOI `10.1260/0263617053499032`、S04 DOI `10.3390/nano14020213`），卡内短摘录用于术语核验，不替代出版社原文。示例数字（852 m2/g、0.62/0.41/0.21 cm3/g）仅用于流程自检，不得带进正式结果。C01 埋了孔容/孔宽误写 `pore diameter`、孔体积重复、回滞环无证据等坑；C03 埋了同一论文双入口、回滞环待补证和未取得全文。
 
 ## 5. 判定规则（要点）
 
 1. **引句逐字**：`evidence.quote` 必须能在来源材料中逐字找到；找不到进 `pending`，不改写成“意思相近”。
 2. **位置必填**：页码 / 章节 / 段号 / 图表编号至少一个；`source` 为“文献标题 + 位置”。
-3. **单语降级**：只有中文或只有英文时 `confidence` 不高于 `medium`，除非译名来自 IUPAC/GB 标准。
+3. **单语低置信**：只有中文或只有英文时 `confidence` 不高于 `medium`，除非译名来自 IUPAC/GB 标准。
 4. **别名与错译分开**：`variants` 放可接受写法；`wrong` 放明确错误并写原因。
 5. **不编造**：找不到就 `not_reported`；未读全文就写 `uncertainty`，不冒充已核对。
-6. **四态**：`success` / `partial` / `cannot_determine` / `refused`；降级必须写 `uncertainty`。
+6. **四态**：`success` / `partial` / `cannot_determine` / `refused`；异常或部分结果必须写 `uncertainty`。
 
 完整规则见 `resources/style_rules.md`，字段定义见 `resources/output_schema.md`，证据口径见 `resources/evidence_policy.md`。
 
@@ -139,6 +143,7 @@ style_rules.md   译名取舍规则
 - 引文匹配按空白与全半角归一化，不做语义改写匹配；同义改写不算“逐字”。
 - C03 的请求分类依赖关键词（孔容、合并、删除、入口、孔宽、回滞、全文）；措辞差异过大时可能落到 `unknown`，会在 `uncertainty` 提示人工处理。
 - 数量目标是验收基准，不是凑数配额；材料不足时输出 `partial`，不为了达标编造。
+- `scripts/baseline.py` 与 `baseline/result.json` 是固定规则参照，不是同模型实例；`comparison_role=rule_reference`、`gain_claimed=false`、`verification.overall=false`。它只记录字段差异，不用于 R05 质量增益。
 
 ## 8. 目录
 
@@ -147,9 +152,11 @@ SKILL.md                 技能说明（YAML frontmatter）
 README.md                本文件
 NOTES.md                 设计取舍、自测记录、风险
 SUBMISSION.md            提交说明（好任务 / 好作品 / 好效果）
-scripts/                 common / locate / corpus / lexicon / extract / audit / maintain / pipeline / run / selfcheck
+scripts/                 common / locate / corpus / lexicon / extract / audit / maintain / pipeline / run / selfcheck / baseline
 resources/               lexicon.csv / misconceptions.csv / style_rules.md / output_schema.md / evidence_policy.md
 environment/             resources.yaml 运行时与包体声明
-examples/                c01 / c02 / c03 三个合成示例与 example_result.json
+examples/                c01 / c02 / c03 三个示例；example_result.json；three_case_results.json（三案完整结果、run-log、summary、CSV 与引文核验）
+baseline/                规则参照：result.json / BASELINE.md
+performance.md          三案 rework_count；elapsed_us=0.000 固定常量
 GITHUB_URL.txt           本作品在公开仓库中的位置
 ```

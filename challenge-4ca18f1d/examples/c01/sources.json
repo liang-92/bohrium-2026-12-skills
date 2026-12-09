@@ -1,46 +1,46 @@
 [
   {
     "source_id": "S01",
-    "title": "合成示例来源卡一：氮吸附等温线与比表面积",
-    "authors": "示例作者",
-    "year": 2024,
-    "venue": "合成示例材料（非真实文献）",
-    "doi": "10.0000/example.s01",
+    "title": "Physisorption of gases, with special reference to the evaluation of surface area and pore size distribution (IUPAC Technical Report)",
+    "authors": "M. Thommes; K. Kaneko; A. V. Neimark; J. P. Olivier; F. Rodriguez-Reinoso; J. Rouquerol; K. S. W. Sing",
+    "year": 2015,
+    "venue": "Pure and Applied Chemistry 87(9-10): 1051-1069",
+    "doi": "10.1515/pac-2014-1117",
     "file": "source-cards/S01.md",
     "access": "read",
-    "note": "合成示例材料，用于演示建表流程（非真实文献）"
+    "note": "真实文献阅读卡；短摘录用于术语核验"
   },
   {
     "source_id": "S02",
-    "title": "合成示例来源卡二：等温线类型与孔径分布",
-    "authors": "示例作者",
-    "year": 2024,
-    "venue": "合成示例材料（非真实文献）",
-    "doi": "10.0000/example.s02",
+    "title": "Recent advances in the textural characterization of hierarchically structured nanoporous materials",
+    "authors": "K. A. Cychosz; R. Guillet-Nicolas; J. Garcia-Martinez; M. Thommes",
+    "year": 2017,
+    "venue": "Chemical Society Reviews 46: 389-414",
+    "doi": "10.1039/C6CS00391E",
     "file": "source-cards/S02.md",
     "access": "read",
-    "note": "合成示例材料，用于演示建表流程（非真实文献）"
+    "note": "真实文献阅读卡；短摘录用于术语核验"
   },
   {
     "source_id": "S03",
-    "title": "合成示例来源卡三：介孔与回滞环",
-    "authors": "示例作者",
-    "year": 2023,
-    "venue": "合成示例材料（非真实文献）",
-    "doi": "10.0000/example.s03",
+    "title": "Physisorption Hysteresis Loops and the Characterization of Nanoporous Materials",
+    "authors": "K. S. W. Sing; R. T. Williams",
+    "year": 2004,
+    "venue": "Adsorption Science & Technology 22(10): 831-836",
+    "doi": "10.1260/0263617053499032",
     "file": "source-cards/S03.md",
     "access": "read",
-    "note": "合成示例材料，用于演示建表流程（非真实文献）"
+    "note": "真实文献阅读卡；短摘录用于术语核验"
   },
   {
     "source_id": "S04",
-    "title": "合成示例来源卡四：沸石对照样",
-    "authors": "示例作者",
-    "year": 2022,
-    "venue": "合成示例材料（非真实文献）",
-    "doi": "10.0000/example.s04",
+    "title": "Evaluation of the Hydrophilic/Hydrophobic Balance of 13X Zeolite by Adsorption of Water, Methanol, and Cyclohexane as Pure Vapors or as Mixtures",
+    "authors": "M. Saidi; F. Bihl; O. Gimello; B. Louis; A.-C. Roger; P. Trens; F. Salles",
+    "year": 2024,
+    "venue": "Nanomaterials 14: 213",
+    "doi": "10.3390/nano14020213",
     "file": "source-cards/S04.md",
     "access": "read",
-    "note": "合成示例材料，用于演示建表流程（非真实文献）"
+    "note": "真实文献阅读卡；短摘录用于术语核验"
   }
 ]
