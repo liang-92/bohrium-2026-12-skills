@@ -61,12 +61,16 @@ def build(case):
         if not _clean(item.get("text")):
             continue
         findings.append(dict(item, bucket="finding"))
+    for index, item in enumerate(findings, 1):
+        item["finding_id"] = item.get("id") or "F%02d" % index
 
     negative = []
     for item in case.get("negative", []):
         if not _clean(item.get("text")):
             continue
         negative.append(dict(item, bucket="negative"))
+    for index, item in enumerate(negative, 1):
+        item["finding_id"] = item.get("id") or "N%02d" % index
 
     limitations = []
     for item in case.get("limitations", []):

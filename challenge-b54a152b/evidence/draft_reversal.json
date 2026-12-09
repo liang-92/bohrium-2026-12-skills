@@ -1,0 +1,80 @@
+{
+  "case-01-basic-降低": {
+    "draft_file": "drafts/case-01-basic-降低.md",
+    "returncode": 0,
+    "status": "success",
+    "status_code": "complete_with_notes",
+    "body_chars": 528,
+    "draft_gate_marker": "rejected_draft",
+    "draft_gate_problems": [
+      "negative_missing",
+      "negative_contradiction"
+    ],
+    "rejected_draft_archived": true
+  },
+  "case-01-basic-升高": {
+    "draft_file": "drafts/case-01-basic-升高.md",
+    "returncode": 0,
+    "status": "success",
+    "status_code": "complete_with_notes",
+    "body_chars": 528,
+    "draft_gate_marker": "rejected_draft",
+    "draft_gate_problems": [
+      "negative_missing",
+      "negative_contradiction"
+    ],
+    "rejected_draft_archived": true
+  },
+  "case-02-advanced-降低": {
+    "draft_file": "drafts/case-02-advanced-降低.md",
+    "returncode": 0,
+    "status": "success",
+    "status_code": "complete_with_notes",
+    "body_chars": 674,
+    "draft_gate_marker": "rejected_draft",
+    "draft_gate_problems": [
+      "negative_missing",
+      "negative_contradiction"
+    ],
+    "rejected_draft_archived": true
+  },
+  "case-02-advanced-升高": {
+    "draft_file": "drafts/case-02-advanced-升高.md",
+    "returncode": 0,
+    "status": "success",
+    "status_code": "complete_with_notes",
+    "body_chars": 674,
+    "draft_gate_marker": "rejected_draft",
+    "draft_gate_problems": [
+      "negative_missing",
+      "negative_contradiction"
+    ],
+    "rejected_draft_archived": true
+  },
+  "case-03-challenge-降低": {
+    "draft_file": "drafts/case-03-challenge-降低.md",
+    "returncode": 0,
+    "status": "success",
+    "status_code": "complete_with_notes",
+    "body_chars": 658,
+    "draft_gate_marker": "rejected_draft",
+    "draft_gate_problems": [
+      "negative_missing",
+      "negative_contradiction"
+    ],
+    "rejected_draft_archived": true
+  },
+  "case-03-challenge-升高": {
+    "draft_file": "drafts/case-03-challenge-升高.md",
+    "returncode": 0,
+    "status": "success",
+    "status_code": "complete_with_notes",
+    "body_chars": 658,
+    "draft_gate_marker": "rejected_draft",
+    "draft_gate_problems": [
+      "negative_missing",
+      "negative_contradiction"
+    ],
+    "rejected_draft_archived": true
+  }
+}

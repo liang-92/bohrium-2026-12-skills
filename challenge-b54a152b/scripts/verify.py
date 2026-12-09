@@ -5,6 +5,8 @@ judge prose style; they check the failure modes that make a draft unusable or
 scientifically unsafe:
 
 - a required finding, negative result or limitation disappeared;
+- a negative result was inverted into a significant positive effect while a
+  null-result phrase remained elsewhere;
 - a `to_verify` item was turned into a confirmed defect;
 - an unsupported apology or concession appeared;
 - a number, citation or DOI was invented;
@@ -150,6 +152,73 @@ def _negative_present(draft, item):
     return any(cue in norm(draft) for cue in null_cues)
 
 
+POSITIVE_CLAIM_CUES = (
+    "显著改善", "显著提高", "显著优于", "显著增加", "显著降低", "显著减少",
+    "显著差异", "统计学显著", "significantly improved", "significant improvement",
+    "significantly higher", "significantly lower", "significantly increased",
+    "significantly decreased", "significant difference",
+)
+
+# Direction-only rewrites do not contain a significance word, but still turn a
+# null result into an apparent effect: "fasting glucose was lower than control
+# (p=0.42)".  They are checked only when the sentence does not also state the
+# null result, so "lower, but not significant" remains acceptable.
+DIRECTION_CLAIM_CUES = (
+    "降低", "下降", "减少", "升高", "增加", "改善", "优于", "低于", "高于",
+    "更优", "更差", "lower", "higher", "reduced", "increased", "improved",
+)
+NULL_CLAIM_CUES = (
+    "未见显著差异", "未见差异", "无显著差异", "无统计学差异", "差异无统计学意义",
+    "不显著", "没有显著", "not significantly", "did not differ", "no significant",
+)
+
+
+def _positive_claim_in_clause(clause):
+    """Return a positive significance cue unless it is negated in that clause."""
+    low = norm(clause)
+    for cue in POSITIVE_CLAIM_CUES:
+        pos = low.find(norm(cue))
+        if pos >= 0 and not _has_negation_before(low, pos, 20):
+            return cue
+    return ""
+
+
+def _negative_contradiction(draft, item):
+    """Reject a positive or directional claim attached to a negative finding.
+
+    Keeping a null-result phrase somewhere else in the draft is not enough: a
+    sentence such as "fasting glucose improved significantly (p=0.42)" or
+    "fasting glucose was lower than control (p=0.42)" must not be accepted just
+    because the conclusion later says "no difference".  Clauses are checked
+    separately so a legitimate positive result for another outcome in the same
+    sentence does not trigger this gate.  A clause that explicitly says the
+    difference was not significant is allowed, even when it reports a direction.
+    """
+    outcome = str(item.get("outcome") or item.get("text") or "").strip()
+    p_numbers = set(NUMBER_RE.findall(str(item.get("p_value") or "")))
+    for sentence in sentences(draft):
+        low_sentence = norm(sentence)
+        sentence_has_null = any(norm(cue) in low_sentence for cue in NULL_CLAIM_CUES)
+        for clause in re.split(r"[，,；;：:]", sentence):
+            cue = _positive_claim_in_clause(clause)
+            if cue:
+                if outcome and _covered(clause, outcome):
+                    return True
+                if p_numbers and any(number in clause for number in p_numbers):
+                    return True
+                continue
+            low = norm(clause)
+            if sentence_has_null or any(norm(null) in low for null in NULL_CLAIM_CUES):
+                continue
+            if not any(norm(direction) in low for direction in DIRECTION_CLAIM_CUES):
+                continue
+            if outcome and _covered(clause, outcome):
+                return True
+            if p_numbers and any(number in clause for number in p_numbers):
+                return True
+    return False
+
+
 def _check_findings(draft, items, problems):
     for item in items:
         if not _finding_present(draft, item):
@@ -166,6 +235,12 @@ def _check_negatives(draft, items, problems):
             problems.append({
                 "code": "negative_missing",
                 "message": "negative result incomplete or altered: %s" % str(item.get("outcome") or "")[:80],
+                "anchor": item.get("path", ""),
+            })
+        if _negative_contradiction(draft, item):
+            problems.append({
+                "code": "negative_contradiction",
+                "message": "negative result is claimed as a positive or directional effect: %s" % str(item.get("outcome") or "")[:80],
                 "anchor": item.get("path", ""),
             })
 

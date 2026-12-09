@@ -1,0 +1,751 @@
+{
+  "case_id": "C02",
+  "source_input": "examples\\case-02-advanced\\input.json",
+  "source_result": "evidence\\case-02-advanced-result.json",
+  "number_trace": {
+    "total": 25,
+    "matched": 25,
+    "unmatched": [],
+    "occurrences": [
+      {
+        "token": "24",
+        "normalized": "24",
+        "char_start": 37,
+        "char_end": 39,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.design",
+            "quote": "24周开放标签随机对照试验"
+          },
+          {
+            "path": "research_record.duration",
+            "quote": "24周"
+          },
+          {
+            "path": "research_record.limitations[3]",
+            "quote": "随访24周"
+          }
+        ]
+      },
+      {
+        "token": "60",
+        "normalized": "60",
+        "char_start": 53,
+        "char_end": 55,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.population",
+            "quote": "60名非酒精性脂肪肝成人"
+          },
+          {
+            "path": "research_record.sample_size",
+            "quote": "60"
+          },
+          {
+            "path": "research_record.limitations[2]",
+            "quote": "样本量60例"
+          }
+        ]
+      },
+      {
+        "token": "5",
+        "normalized": "5",
+        "char_start": 70,
+        "char_end": 71,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.intervention",
+            "quote": "5:2间歇性禁食"
+          }
+        ]
+      },
+      {
+        "token": "2",
+        "normalized": "2",
+        "char_start": 72,
+        "char_end": 73,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.intervention",
+            "quote": "5:2间歇性禁食"
+          }
+        ]
+      },
+      {
+        "token": "60",
+        "normalized": "60",
+        "char_start": 128,
+        "char_end": 130,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.population",
+            "quote": "60名非酒精性脂肪肝成人"
+          },
+          {
+            "path": "research_record.sample_size",
+            "quote": "60"
+          },
+          {
+            "path": "research_record.limitations[2]",
+            "quote": "样本量60例"
+          }
+        ]
+      },
+      {
+        "token": "5",
+        "normalized": "5",
+        "char_start": 142,
+        "char_end": 143,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.intervention",
+            "quote": "5:2间歇性禁食"
+          }
+        ]
+      },
+      {
+        "token": "2",
+        "normalized": "2",
+        "char_start": 144,
+        "char_end": 145,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.intervention",
+            "quote": "5:2间歇性禁食"
+          }
+        ]
+      },
+      {
+        "token": "−18.2",
+        "normalized": "-18.2",
+        "char_start": 171,
+        "char_end": 176,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.findings[0].value",
+            "quote": "−18.2% vs −7.9%"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "MRI-PDFF下降−18.2% vs −7.9%，p=0.02"
+          },
+          {
+            "path": "outline[0].evidence",
+            "quote": "MRI-PDFF下降−18.2% vs −7.9%"
+          }
+        ]
+      },
+      {
+        "token": "−7.9",
+        "normalized": "-7.9",
+        "char_start": 181,
+        "char_end": 185,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.findings[0].value",
+            "quote": "−18.2% vs −7.9%"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "MRI-PDFF下降−18.2% vs −7.9%，p=0.02"
+          },
+          {
+            "path": "outline[0].evidence",
+            "quote": "MRI-PDFF下降−18.2% vs −7.9%"
+          }
+        ]
+      },
+      {
+        "token": "0.02",
+        "normalized": "0.02",
+        "char_start": 189,
+        "char_end": 193,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.findings[0].p_value",
+            "quote": "0.02"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "MRI-PDFF下降−18.2% vs −7.9%，p=0.02"
+          }
+        ]
+      },
+      {
+        "token": "5",
+        "normalized": "5",
+        "char_start": 199,
+        "char_end": 200,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.intervention",
+            "quote": "5:2间歇性禁食"
+          }
+        ]
+      },
+      {
+        "token": "2",
+        "normalized": "2",
+        "char_start": 201,
+        "char_end": 202,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.intervention",
+            "quote": "5:2间歇性禁食"
+          }
+        ]
+      },
+      {
+        "token": "−12",
+        "normalized": "-12",
+        "char_start": 218,
+        "char_end": 221,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.findings[1].value",
+            "quote": "−12 U/L vs −4 U/L"
+          },
+          {
+            "path": "research_record.findings[1].text",
+            "quote": "ALT下降−12 U/L vs −4 U/L，p=0.03"
+          }
+        ]
+      },
+      {
+        "token": "−4",
+        "normalized": "-4",
+        "char_start": 229,
+        "char_end": 231,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.findings[1].value",
+            "quote": "−12 U/L vs −4 U/L"
+          },
+          {
+            "path": "research_record.findings[1].text",
+            "quote": "ALT下降−12 U/L vs −4 U/L，p=0.03"
+          }
+        ]
+      },
+      {
+        "token": "0.03",
+        "normalized": "0.03",
+        "char_start": 238,
+        "char_end": 242,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.findings[1].p_value",
+            "quote": "0.03"
+          },
+          {
+            "path": "research_record.findings[1].text",
+            "quote": "ALT下降−12 U/L vs −4 U/L，p=0.03"
+          }
+        ]
+      },
+      {
+        "token": "0.18",
+        "normalized": "0.18",
+        "char_start": 269,
+        "char_end": 273,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.negative_findings[0].p_value",
+            "quote": "0.18"
+          },
+          {
+            "path": "research_record.negative_findings[0].text",
+            "quote": "HOMA-IR变化−0.4 vs −0.2，p=0.18"
+          }
+        ]
+      },
+      {
+        "token": "−0.4",
+        "normalized": "-0.4",
+        "char_start": 277,
+        "char_end": 281,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.negative_findings[0].text",
+            "quote": "HOMA-IR变化−0.4 vs −0.2，p=0.18"
+          }
+        ]
+      },
+      {
+        "token": "−0.2",
+        "normalized": "-0.2",
+        "char_start": 285,
+        "char_end": 289,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.negative_findings[0].text",
+            "quote": "HOMA-IR变化−0.4 vs −0.2，p=0.18"
+          }
+        ]
+      },
+      {
+        "token": "−18.2",
+        "normalized": "-18.2",
+        "char_start": 313,
+        "char_end": 318,
+        "paragraph_index": 2,
+        "source_matches": [
+          {
+            "path": "research_record.findings[0].value",
+            "quote": "−18.2% vs −7.9%"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "MRI-PDFF下降−18.2% vs −7.9%，p=0.02"
+          },
+          {
+            "path": "outline[0].evidence",
+            "quote": "MRI-PDFF下降−18.2% vs −7.9%"
+          }
+        ]
+      },
+      {
+        "token": "60",
+        "normalized": "60",
+        "char_start": 403,
+        "char_end": 405,
+        "paragraph_index": 3,
+        "source_matches": [
+          {
+            "path": "research_record.population",
+            "quote": "60名非酒精性脂肪肝成人"
+          },
+          {
+            "path": "research_record.sample_size",
+            "quote": "60"
+          },
+          {
+            "path": "research_record.limitations[2]",
+            "quote": "样本量60例"
+          }
+        ]
+      },
+      {
+        "token": "24",
+        "normalized": "24",
+        "char_start": 421,
+        "char_end": 423,
+        "paragraph_index": 3,
+        "source_matches": [
+          {
+            "path": "research_record.design",
+            "quote": "24周开放标签随机对照试验"
+          },
+          {
+            "path": "research_record.duration",
+            "quote": "24周"
+          },
+          {
+            "path": "research_record.limitations[3]",
+            "quote": "随访24周"
+          }
+        ]
+      },
+      {
+        "token": "60",
+        "normalized": "60",
+        "char_start": 472,
+        "char_end": 474,
+        "paragraph_index": 3,
+        "source_matches": [
+          {
+            "path": "research_record.population",
+            "quote": "60名非酒精性脂肪肝成人"
+          },
+          {
+            "path": "research_record.sample_size",
+            "quote": "60"
+          },
+          {
+            "path": "research_record.limitations[2]",
+            "quote": "样本量60例"
+          }
+        ]
+      },
+      {
+        "token": "−18.2",
+        "normalized": "-18.2",
+        "char_start": 489,
+        "char_end": 494,
+        "paragraph_index": 4,
+        "source_matches": [
+          {
+            "path": "research_record.findings[0].value",
+            "quote": "−18.2% vs −7.9%"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "MRI-PDFF下降−18.2% vs −7.9%，p=0.02"
+          },
+          {
+            "path": "outline[0].evidence",
+            "quote": "MRI-PDFF下降−18.2% vs −7.9%"
+          }
+        ]
+      },
+      {
+        "token": "2023",
+        "normalized": "2023",
+        "char_start": 651,
+        "char_end": 655,
+        "paragraph_index": 4,
+        "source_matches": [
+          {
+            "path": "locked_text[0]",
+            "quote": "本研究经示例伦理委员会批准（批号2023-017），所有受试者签署知情同意书。"
+          }
+        ]
+      },
+      {
+        "token": "017",
+        "normalized": "017",
+        "char_start": 656,
+        "char_end": 659,
+        "paragraph_index": 4,
+        "source_matches": [
+          {
+            "path": "locked_text[0]",
+            "quote": "本研究经示例伦理委员会批准（批号2023-017），所有受试者签署知情同意书。"
+          }
+        ]
+      }
+    ]
+  },
+  "paragraph_map": {
+    "word_count": 499,
+    "paragraph_count": 4,
+    "sentence_count": 15,
+    "paragraphs": [
+      {
+        "index": 1,
+        "function": "问题/设计",
+        "char_start": 0,
+        "char_end": 290,
+        "sentence_count": 7,
+        "word_count": 194,
+        "sentences": [
+          "本研究探讨的问题是：间歇性禁食能否降低非酒精性脂肪肝患者的肝脂肪含量。",
+          "采用24周开放标签随机对照试验，纳入60名非酒精性脂肪肝成人。",
+          "研究比较5:2间歇性禁食与常规饮食建议。",
+          "研究预设主要终点为MRI-PDFF肝脂肪含量，次要终点为ALT和HOMA-IR。",
+          "在60名非酒精性脂肪肝成人中，5:2间歇性禁食组的MRI-PDFF肝脂肪含量较对照降低，−18.2% vs −7.9%（p=0.02）。",
+          "此外，5:2间歇性禁食组的ALT较对照降低，−12 U/L vs −4 U/L（p=0.03）。",
+          "次要终点HOMA-IR在两组间未见显著差异（p=0.18），变化−0.4 vs −0.2。"
+        ],
+        "text": "本研究探讨的问题是：间歇性禁食能否降低非酒精性脂肪肝患者的肝脂肪含量。采用24周开放标签随机对照试验，纳入60名非酒精性脂肪肝成人。研究比较5:2间歇性禁食与常规饮食建议。研究预设主要终点为MRI-PDFF肝脂肪含量，次要终点为ALT和HOMA-IR。 在60名非酒精性脂肪肝成人中，5:2间歇性禁食组的MRI-PDFF肝脂肪含量较对照降低，−18.2% vs −7.9%（p=0.02）。 此外，5:2间歇性禁食组的ALT较对照降低，−12 U/L vs −4 U/L（p=0.03）。 次要终点HOMA-IR在两组间未见显著差异（p=0.18），变化−0.4 vs −0.2。"
+      },
+      {
+        "index": 2,
+        "function": "结果解释",
+        "char_start": 292,
+        "char_end": 347,
+        "sentence_count": 1,
+        "word_count": 30,
+        "sentences": [
+          "这些结果提示，MRI-PDFF肝脂肪含量（−18.2%）、ALT的变化方向一致，而HOMA-IR未见显著差异。"
+        ],
+        "text": "这些结果提示，MRI-PDFF肝脂肪含量（−18.2%）、ALT的变化方向一致，而HOMA-IR未见显著差异。"
+      },
+      {
+        "index": 3,
+        "function": "边界",
+        "char_start": 349,
+        "char_end": 485,
+        "sentence_count": 2,
+        "word_count": 121,
+        "sentences": [
+          "本研究的解释受以下边界限制：开放标签设计使干预分配对参与者和研究者可见；单中心设计限制了样本的代表性；样本量60例，亚组分析的精度受到限制；随访24周只能反映短期变化；未进行肝活检，纤维化改变只能间接推断。",
+          "综上，本研究观察到上述结果，结论适用于60名非酒精性脂肪肝成人。"
+        ],
+        "text": "本研究的解释受以下边界限制：开放标签设计使干预分配对参与者和研究者可见；单中心设计限制了样本的代表性；样本量60例，亚组分析的精度受到限制；随访24周只能反映短期变化；未进行肝活检，纤维化改变只能间接推断。 综上，本研究观察到上述结果，结论适用于60名非酒精性脂肪肝成人。"
+      },
+      {
+        "index": 4,
+        "function": "待核实",
+        "char_start": 487,
+        "char_end": 674,
+        "sentence_count": 5,
+        "word_count": 154,
+        "sentences": [
+          "围绕−18.2%的观察，提纲将“长期纤维化结局是否改善”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。",
+          "作者在提纲中推测，机制可能与自噬增强有关；该推测尚待本研究数据检验。",
+          "外部报道提到，间歇性禁食可逆转脂肪肝；材料未提供可核验的文献信息。",
+          "后续研究可结合肝活检验证。",
+          "本研究经示例伦理委员会批准（批号2023-017），所有受试者签署知情同意书。"
+        ],
+        "text": "围绕−18.2%的观察，提纲将“长期纤维化结局是否改善”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。 作者在提纲中推测，机制可能与自噬增强有关；该推测尚待本研究数据检验。 外部报道提到，间歇性禁食可逆转脂肪肝；材料未提供可核验的文献信息。 后续研究可结合肝活检验证。 本研究经示例伦理委员会批准（批号2023-017），所有受试者签署知情同意书。"
+      }
+    ]
+  },
+  "claim_audit": {
+    "design": "24周开放标签随机对照试验",
+    "observational": false,
+    "issues": [],
+    "sentences": [
+      {
+        "paragraph_index": 1,
+        "function": "问题/设计",
+        "sentence": "本研究探讨的问题是：间歇性禁食能否降低非酒精性脂肪肝患者的肝脂肪含量。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 1,
+        "function": "问题/设计",
+        "sentence": "采用24周开放标签随机对照试验，纳入60名非酒精性脂肪肝成人。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 1,
+        "function": "问题/设计",
+        "sentence": "研究比较5:2间歇性禁食与常规饮食建议。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 1,
+        "function": "问题/设计",
+        "sentence": "研究预设主要终点为MRI-PDFF肝脂肪含量，次要终点为ALT和HOMA-IR。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 1,
+        "function": "问题/设计",
+        "sentence": "在60名非酒精性脂肪肝成人中，5:2间歇性禁食组的MRI-PDFF肝脂肪含量较对照降低，−18.2% vs −7.9%（p=0.02）。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 1,
+        "function": "问题/设计",
+        "sentence": "此外，5:2间歇性禁食组的ALT较对照降低，−12 U/L vs −4 U/L（p=0.03）。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 1,
+        "function": "问题/设计",
+        "sentence": "次要终点HOMA-IR在两组间未见显著差异（p=0.18），变化−0.4 vs −0.2。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 2,
+        "function": "结果解释",
+        "sentence": "这些结果提示，MRI-PDFF肝脂肪含量（−18.2%）、ALT的变化方向一致，而HOMA-IR未见显著差异。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 3,
+        "function": "边界",
+        "sentence": "本研究的解释受以下边界限制：开放标签设计使干预分配对参与者和研究者可见；单中心设计限制了样本的代表性；样本量60例，亚组分析的精度受到限制；随访24周只能反映短期变化；未进行肝活检，纤维化改变只能间接推断。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": true,
+        "issues": []
+      },
+      {
+        "paragraph_index": 3,
+        "function": "边界",
+        "sentence": "综上，本研究观察到上述结果，结论适用于60名非酒精性脂肪肝成人。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": true,
+        "issues": []
+      },
+      {
+        "paragraph_index": 4,
+        "function": "待核实",
+        "sentence": "围绕−18.2%的观察，提纲将“长期纤维化结局是否改善”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [
+          "改善"
+        ],
+        "trend_words": [],
+        "in_boundary_section": true,
+        "issues": []
+      },
+      {
+        "paragraph_index": 4,
+        "function": "待核实",
+        "sentence": "作者在提纲中推测，机制可能与自噬增强有关；该推测尚待本研究数据检验。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": true,
+        "issues": []
+      },
+      {
+        "paragraph_index": 4,
+        "function": "待核实",
+        "sentence": "外部报道提到，间歇性禁食可逆转脂肪肝；材料未提供可核验的文献信息。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": true,
+        "issues": []
+      },
+      {
+        "paragraph_index": 4,
+        "function": "待核实",
+        "sentence": "后续研究可结合肝活检验证。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": true,
+        "issues": []
+      },
+      {
+        "paragraph_index": 4,
+        "function": "待核实",
+        "sentence": "本研究经示例伦理委员会批准（批号2023-017），所有受试者签署知情同意书。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": true,
+        "issues": []
+      }
+    ]
+  },
+  "render_contract": {
+    "section_count": 4,
+    "ordered_kinds": [
+      "finding",
+      "mechanism",
+      "boundary",
+      "open"
+    ],
+    "four_required": true,
+    "each_anchored": true,
+    "sections": [
+      {
+        "kind": "finding",
+        "anchor": "−18.2%",
+        "finding_ids": [
+          "F1",
+          "F2",
+          "N1"
+        ],
+        "finding_id": "F1",
+        "has_anchor": true,
+        "word_count": 194
+      },
+      {
+        "kind": "mechanism",
+        "anchor": "−18.2%",
+        "finding_ids": [
+          "F1"
+        ],
+        "finding_id": "F1",
+        "has_anchor": true,
+        "word_count": 30
+      },
+      {
+        "kind": "boundary",
+        "anchor": "−18.2%",
+        "finding_ids": [
+          "F1"
+        ],
+        "finding_id": "F1",
+        "has_anchor": true,
+        "word_count": 121
+      },
+      {
+        "kind": "open",
+        "anchor": "−18.2%",
+        "finding_ids": [
+          "F1"
+        ],
+        "finding_id": "F1",
+        "has_anchor": true,
+        "word_count": 154
+      }
+    ]
+  },
+  "contract_audit": {
+    "required": [
+      "case_id",
+      "result",
+      "evidence",
+      "status",
+      "uncertainties"
+    ],
+    "present": {
+      "case_id": true,
+      "result": true,
+      "evidence": true,
+      "status": true,
+      "uncertainties": true
+    },
+    "all_present": true,
+    "result_equals_discussion": true,
+    "uncertainties_equals_uncertainty": true
+  }
+}

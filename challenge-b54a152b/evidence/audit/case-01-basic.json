@@ -1,0 +1,837 @@
+{
+  "case_id": "C01",
+  "source_input": "examples\\case-01-basic\\input.json",
+  "source_result": "evidence\\case-01-basic-result.json",
+  "number_trace": {
+    "total": 29,
+    "matched": 29,
+    "unmatched": [],
+    "occurrences": [
+      {
+        "token": "2",
+        "normalized": "2",
+        "char_start": 18,
+        "char_end": 19,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.research_question",
+            "quote": "限时进食能否改善2型糖尿病患者的血糖控制？"
+          },
+          {
+            "path": "research_record.population",
+            "quote": "84名成年2型糖尿病患者"
+          }
+        ]
+      },
+      {
+        "token": "12",
+        "normalized": "12",
+        "char_start": 33,
+        "char_end": 35,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.design",
+            "quote": "12周随机对照试验"
+          },
+          {
+            "path": "research_record.duration",
+            "quote": "12周"
+          },
+          {
+            "path": "research_record.limitations[2]",
+            "quote": "随访12周"
+          }
+        ]
+      },
+      {
+        "token": "84",
+        "normalized": "84",
+        "char_start": 45,
+        "char_end": 47,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.population",
+            "quote": "84名成年2型糖尿病患者"
+          },
+          {
+            "path": "research_record.sample_size",
+            "quote": "84"
+          },
+          {
+            "path": "research_record.limitations[1]",
+            "quote": "样本量84例"
+          }
+        ]
+      },
+      {
+        "token": "2",
+        "normalized": "2",
+        "char_start": 50,
+        "char_end": 51,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.research_question",
+            "quote": "限时进食能否改善2型糖尿病患者的血糖控制？"
+          },
+          {
+            "path": "research_record.population",
+            "quote": "84名成年2型糖尿病患者"
+          }
+        ]
+      },
+      {
+        "token": "8",
+        "normalized": "8",
+        "char_start": 62,
+        "char_end": 63,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.intervention",
+            "quote": "8小时限时进食"
+          }
+        ]
+      },
+      {
+        "token": "1",
+        "normalized": "1",
+        "char_start": 89,
+        "char_end": 90,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.outcomes",
+            "quote": "主要终点为HbA1c，次要终点为体重和空腹血糖"
+          },
+          {
+            "path": "research_record.findings[0].outcome",
+            "quote": "HbA1c"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+          },
+          {
+            "path": "outline[0].point",
+            "quote": "限时进食可改善HbA1c"
+          },
+          {
+            "path": "outline[0].evidence",
+            "quote": "HbA1c组间差−0.31%"
+          }
+        ]
+      },
+      {
+        "token": "84",
+        "normalized": "84",
+        "char_start": 107,
+        "char_end": 109,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.population",
+            "quote": "84名成年2型糖尿病患者"
+          },
+          {
+            "path": "research_record.sample_size",
+            "quote": "84"
+          },
+          {
+            "path": "research_record.limitations[1]",
+            "quote": "样本量84例"
+          }
+        ]
+      },
+      {
+        "token": "2",
+        "normalized": "2",
+        "char_start": 112,
+        "char_end": 113,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.research_question",
+            "quote": "限时进食能否改善2型糖尿病患者的血糖控制？"
+          },
+          {
+            "path": "research_record.population",
+            "quote": "84名成年2型糖尿病患者"
+          }
+        ]
+      },
+      {
+        "token": "8",
+        "normalized": "8",
+        "char_start": 121,
+        "char_end": 122,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.intervention",
+            "quote": "8小时限时进食"
+          }
+        ]
+      },
+      {
+        "token": "1",
+        "normalized": "1",
+        "char_start": 133,
+        "char_end": 134,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.outcomes",
+            "quote": "主要终点为HbA1c，次要终点为体重和空腹血糖"
+          },
+          {
+            "path": "research_record.findings[0].outcome",
+            "quote": "HbA1c"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+          },
+          {
+            "path": "outline[0].point",
+            "quote": "限时进食可改善HbA1c"
+          },
+          {
+            "path": "outline[0].evidence",
+            "quote": "HbA1c组间差−0.31%"
+          }
+        ]
+      },
+      {
+        "token": "−0.31",
+        "normalized": "-0.31",
+        "char_start": 144,
+        "char_end": 149,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.findings[0].value",
+            "quote": "组间差−0.31%（95% CI −0.52至−0.10）"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+          },
+          {
+            "path": "outline[0].evidence",
+            "quote": "HbA1c组间差−0.31%"
+          }
+        ]
+      },
+      {
+        "token": "95",
+        "normalized": "95",
+        "char_start": 151,
+        "char_end": 153,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.findings[0].value",
+            "quote": "组间差−0.31%（95% CI −0.52至−0.10）"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+          }
+        ]
+      },
+      {
+        "token": "−0.52",
+        "normalized": "-0.52",
+        "char_start": 158,
+        "char_end": 163,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.findings[0].value",
+            "quote": "组间差−0.31%（95% CI −0.52至−0.10）"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+          }
+        ]
+      },
+      {
+        "token": "−0.10",
+        "normalized": "-0.10",
+        "char_start": 164,
+        "char_end": 169,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.findings[0].value",
+            "quote": "组间差−0.31%（95% CI −0.52至−0.10）"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+          }
+        ]
+      },
+      {
+        "token": "0.004",
+        "normalized": "0.004",
+        "char_start": 172,
+        "char_end": 177,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.findings[0].p_value",
+            "quote": "0.004"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+          }
+        ]
+      },
+      {
+        "token": "8",
+        "normalized": "8",
+        "char_start": 183,
+        "char_end": 184,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.intervention",
+            "quote": "8小时限时进食"
+          }
+        ]
+      },
+      {
+        "token": "−2.1",
+        "normalized": "-2.1",
+        "char_start": 200,
+        "char_end": 204,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.findings[1].value",
+            "quote": "−2.1 kg vs −0.6 kg"
+          },
+          {
+            "path": "research_record.findings[1].text",
+            "quote": "体重下降−2.1 kg vs −0.6 kg，p=0.010"
+          }
+        ]
+      },
+      {
+        "token": "−0.6",
+        "normalized": "-0.6",
+        "char_start": 211,
+        "char_end": 215,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.findings[1].value",
+            "quote": "−2.1 kg vs −0.6 kg"
+          },
+          {
+            "path": "research_record.findings[1].text",
+            "quote": "体重下降−2.1 kg vs −0.6 kg，p=0.010"
+          }
+        ]
+      },
+      {
+        "token": "0.010",
+        "normalized": "0.010",
+        "char_start": 221,
+        "char_end": 226,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.findings[1].p_value",
+            "quote": "0.010"
+          },
+          {
+            "path": "research_record.findings[1].text",
+            "quote": "体重下降−2.1 kg vs −0.6 kg，p=0.010"
+          }
+        ]
+      },
+      {
+        "token": "0.42",
+        "normalized": "0.42",
+        "char_start": 250,
+        "char_end": 254,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.negative_findings[0].p_value",
+            "quote": "0.42"
+          },
+          {
+            "path": "research_record.negative_findings[0].text",
+            "quote": "空腹血糖变化−0.3 mmol/L vs −0.2 mmol/L，p=0.42"
+          }
+        ]
+      },
+      {
+        "token": "−0.3",
+        "normalized": "-0.3",
+        "char_start": 258,
+        "char_end": 262,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.negative_findings[0].text",
+            "quote": "空腹血糖变化−0.3 mmol/L vs −0.2 mmol/L，p=0.42"
+          }
+        ]
+      },
+      {
+        "token": "−0.2",
+        "normalized": "-0.2",
+        "char_start": 273,
+        "char_end": 277,
+        "paragraph_index": 1,
+        "source_matches": [
+          {
+            "path": "research_record.negative_findings[0].text",
+            "quote": "空腹血糖变化−0.3 mmol/L vs −0.2 mmol/L，p=0.42"
+          }
+        ]
+      },
+      {
+        "token": "1",
+        "normalized": "1",
+        "char_start": 297,
+        "char_end": 298,
+        "paragraph_index": 2,
+        "source_matches": [
+          {
+            "path": "research_record.outcomes",
+            "quote": "主要终点为HbA1c，次要终点为体重和空腹血糖"
+          },
+          {
+            "path": "research_record.findings[0].outcome",
+            "quote": "HbA1c"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+          },
+          {
+            "path": "outline[0].point",
+            "quote": "限时进食可改善HbA1c"
+          },
+          {
+            "path": "outline[0].evidence",
+            "quote": "HbA1c组间差−0.31%"
+          }
+        ]
+      },
+      {
+        "token": "−0.31",
+        "normalized": "-0.31",
+        "char_start": 300,
+        "char_end": 305,
+        "paragraph_index": 2,
+        "source_matches": [
+          {
+            "path": "research_record.findings[0].value",
+            "quote": "组间差−0.31%（95% CI −0.52至−0.10）"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+          },
+          {
+            "path": "outline[0].evidence",
+            "quote": "HbA1c组间差−0.31%"
+          }
+        ]
+      },
+      {
+        "token": "84",
+        "normalized": "84",
+        "char_start": 364,
+        "char_end": 366,
+        "paragraph_index": 3,
+        "source_matches": [
+          {
+            "path": "research_record.population",
+            "quote": "84名成年2型糖尿病患者"
+          },
+          {
+            "path": "research_record.sample_size",
+            "quote": "84"
+          },
+          {
+            "path": "research_record.limitations[1]",
+            "quote": "样本量84例"
+          }
+        ]
+      },
+      {
+        "token": "12",
+        "normalized": "12",
+        "char_start": 382,
+        "char_end": 384,
+        "paragraph_index": 3,
+        "source_matches": [
+          {
+            "path": "research_record.design",
+            "quote": "12周随机对照试验"
+          },
+          {
+            "path": "research_record.duration",
+            "quote": "12周"
+          },
+          {
+            "path": "research_record.limitations[2]",
+            "quote": "随访12周"
+          }
+        ]
+      },
+      {
+        "token": "84",
+        "normalized": "84",
+        "char_start": 435,
+        "char_end": 437,
+        "paragraph_index": 3,
+        "source_matches": [
+          {
+            "path": "research_record.population",
+            "quote": "84名成年2型糖尿病患者"
+          },
+          {
+            "path": "research_record.sample_size",
+            "quote": "84"
+          },
+          {
+            "path": "research_record.limitations[1]",
+            "quote": "样本量84例"
+          }
+        ]
+      },
+      {
+        "token": "2",
+        "normalized": "2",
+        "char_start": 440,
+        "char_end": 441,
+        "paragraph_index": 3,
+        "source_matches": [
+          {
+            "path": "research_record.research_question",
+            "quote": "限时进食能否改善2型糖尿病患者的血糖控制？"
+          },
+          {
+            "path": "research_record.population",
+            "quote": "84名成年2型糖尿病患者"
+          }
+        ]
+      },
+      {
+        "token": "−0.31",
+        "normalized": "-0.31",
+        "char_start": 452,
+        "char_end": 457,
+        "paragraph_index": 4,
+        "source_matches": [
+          {
+            "path": "research_record.findings[0].value",
+            "quote": "组间差−0.31%（95% CI −0.52至−0.10）"
+          },
+          {
+            "path": "research_record.findings[0].text",
+            "quote": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+          },
+          {
+            "path": "outline[0].evidence",
+            "quote": "HbA1c组间差−0.31%"
+          }
+        ]
+      }
+    ]
+  },
+  "paragraph_map": {
+    "word_count": 391,
+    "paragraph_count": 4,
+    "sentence_count": 12,
+    "paragraphs": [
+      {
+        "index": 1,
+        "function": "问题/设计",
+        "char_start": 0,
+        "char_end": 285,
+        "sentence_count": 7,
+        "word_count": 195,
+        "sentences": [
+          "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。",
+          "采用12周随机对照试验，纳入84名成年2型糖尿病患者。",
+          "研究比较8小时限时进食与常规进食模式。",
+          "研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。",
+          "在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；p=0.004）。",
+          "此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。",
+          "次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。"
+        ],
+        "text": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。采用12周随机对照试验，纳入84名成年2型糖尿病患者。研究比较8小时限时进食与常规进食模式。研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。 在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；p=0.004）。 此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。 次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。"
+      },
+      {
+        "index": 2,
+        "function": "结果解释",
+        "char_start": 287,
+        "char_end": 330,
+        "sentence_count": 1,
+        "word_count": 29,
+        "sentences": [
+          "这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。"
+        ],
+        "text": "这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。"
+      },
+      {
+        "index": 3,
+        "function": "边界",
+        "char_start": 332,
+        "char_end": 448,
+        "sentence_count": 2,
+        "word_count": 102,
+        "sentences": [
+          "本研究的解释受以下边界限制：单中心设计限制了样本的代表性；样本量84例，亚组分析的精度受到限制；随访12周只能反映短期变化；饮食依从性依赖自我报告，存在测量偏倚风险。",
+          "综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。"
+        ],
+        "text": "本研究的解释受以下边界限制：单中心设计限制了样本的代表性；样本量84例，亚组分析的精度受到限制；随访12周只能反映短期变化；饮食依从性依赖自我报告，存在测量偏倚风险。 综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。"
+      },
+      {
+        "index": 4,
+        "function": "待核实",
+        "char_start": 450,
+        "char_end": 528,
+        "sentence_count": 2,
+        "word_count": 65,
+        "sentences": [
+          "围绕−0.31%的观察，提纲将“长期心血管结局是否改善”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。",
+          "后续研究可开展多中心试验。"
+        ],
+        "text": "围绕−0.31%的观察，提纲将“长期心血管结局是否改善”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。 后续研究可开展多中心试验。"
+      }
+    ]
+  },
+  "claim_audit": {
+    "design": "12周随机对照试验",
+    "observational": false,
+    "issues": [],
+    "sentences": [
+      {
+        "paragraph_index": 1,
+        "function": "问题/设计",
+        "sentence": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [
+          "改善"
+        ],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 1,
+        "function": "问题/设计",
+        "sentence": "采用12周随机对照试验，纳入84名成年2型糖尿病患者。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 1,
+        "function": "问题/设计",
+        "sentence": "研究比较8小时限时进食与常规进食模式。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 1,
+        "function": "问题/设计",
+        "sentence": "研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 1,
+        "function": "问题/设计",
+        "sentence": "在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；p=0.004）。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 1,
+        "function": "问题/设计",
+        "sentence": "此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 1,
+        "function": "问题/设计",
+        "sentence": "次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 2,
+        "function": "结果解释",
+        "sentence": "这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": false,
+        "issues": []
+      },
+      {
+        "paragraph_index": 3,
+        "function": "边界",
+        "sentence": "本研究的解释受以下边界限制：单中心设计限制了样本的代表性；样本量84例，亚组分析的精度受到限制；随访12周只能反映短期变化；饮食依从性依赖自我报告，存在测量偏倚风险。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": true,
+        "issues": []
+      },
+      {
+        "paragraph_index": 3,
+        "function": "边界",
+        "sentence": "综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": true,
+        "issues": []
+      },
+      {
+        "paragraph_index": 4,
+        "function": "待核实",
+        "sentence": "围绕−0.31%的观察，提纲将“长期心血管结局是否改善”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [
+          "改善"
+        ],
+        "trend_words": [],
+        "in_boundary_section": true,
+        "issues": []
+      },
+      {
+        "paragraph_index": 4,
+        "function": "待核实",
+        "sentence": "后续研究可开展多中心试验。",
+        "design_strength": "randomized",
+        "claim_strength": "randomized_effect",
+        "causal_words": [],
+        "trend_words": [],
+        "in_boundary_section": true,
+        "issues": []
+      }
+    ]
+  },
+  "render_contract": {
+    "section_count": 4,
+    "ordered_kinds": [
+      "finding",
+      "mechanism",
+      "boundary",
+      "open"
+    ],
+    "four_required": true,
+    "each_anchored": true,
+    "sections": [
+      {
+        "kind": "finding",
+        "anchor": "−0.31%",
+        "finding_ids": [
+          "F1",
+          "F2",
+          "N1"
+        ],
+        "finding_id": "F1",
+        "has_anchor": true,
+        "word_count": 195
+      },
+      {
+        "kind": "mechanism",
+        "anchor": "−0.31%",
+        "finding_ids": [
+          "F1"
+        ],
+        "finding_id": "F1",
+        "has_anchor": true,
+        "word_count": 29
+      },
+      {
+        "kind": "boundary",
+        "anchor": "−0.31%",
+        "finding_ids": [
+          "F1"
+        ],
+        "finding_id": "F1",
+        "has_anchor": true,
+        "word_count": 102
+      },
+      {
+        "kind": "open",
+        "anchor": "−0.31%",
+        "finding_ids": [
+          "F1"
+        ],
+        "finding_id": "F1",
+        "has_anchor": true,
+        "word_count": 65
+      }
+    ]
+  },
+  "contract_audit": {
+    "required": [
+      "case_id",
+      "result",
+      "evidence",
+      "status",
+      "uncertainties"
+    ],
+    "present": {
+      "case_id": true,
+      "result": true,
+      "evidence": true,
+      "status": true,
+      "uncertainties": true
+    },
+    "all_present": true,
+    "result_equals_discussion": true,
+    "uncertainties_equals_uncertainty": true
+  }
+}

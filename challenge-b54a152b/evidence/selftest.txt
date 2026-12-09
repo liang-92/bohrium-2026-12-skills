@@ -1,0 +1,1 @@
+SELFTEST: PASS (3 fixtures, 2 runs each, selfcheck clean, 17 verification gates, empty-input, outline-only and bad-JSON gates)

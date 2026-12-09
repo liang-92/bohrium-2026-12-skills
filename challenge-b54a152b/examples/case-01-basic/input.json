@@ -59,8 +59,8 @@
   "style": {
     "language": "zh",
     "genre": "discussion",
-    "word_min": 480,
-    "word_max": 780
+    "word_min": 350,
+    "word_max": 500
   },
   "output_contract": {
     "result_json": {

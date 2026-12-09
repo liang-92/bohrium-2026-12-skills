@@ -1,6 +1,6 @@
 # 校验规则
 
-`verify.py` 接收正文和 `plan.py` 的分桶结果，返回 `{ok, problems, warnings}`。`problems` 非空时 `run_all.py` 记 `partial/checks_failed`，`selfcheck.py` 不通过。
+`verify.py` 接收正文和 `plan.py` 的分桶结果，返回 `{ok, problems, warnings}`。普通运行中 `problems` 非空记 `partial/checks_failed`；`--draft` 被拒时写 `draft_gate.marker=rejected_draft`，最终状态为 `success/complete_with_notes`，正文使用确定性版本；最终正文仍由 `selfcheck.py` 单独核对。`selfcheck.py` 只在最终正文本身有问题时失败。
 
 ## 必需内容
 
@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | `finding_missing` | 某条 finding 的 `outcome`、`value` 中的全部数字、`p_value` 数字或方向词任一没有出现在正文 | 不只查 outcome；防止把数值或方向写反 |
 | `negative_missing` | 某条阴性结果的 `outcome`、`p_value` 数字或“未见显著差异”类短语任一缺失 | 阴性结果不能删，也不能只写“趋势” |
+| `negative_contradiction` | 阴性结果所在分句出现未否定的“显著改善/显著差异/显著降低”等阳性断言，或出现不带“显著”的方向性改写（“降低/升高/低于/高于/改善”等），且同句带有该阴性结果的 outcome 或 p 值；若同句明确写了“未见显著差异/无统计学差异”则不触发 | 防止只在正文别处保留一句“未见差异”就蒙混过关 |
 | `limitation_missing` | 某条限制的关键短语没有出现 | 限制可改写，但不能整条消失 |
 | `open_question_missing` | 某条待核实问题没有出现 | `to_verify` 必须保留为待核实 |
 | `empty_draft` | 正文为空 | 不交付空文件 |
@@ -42,6 +43,18 @@
 
 - `word_range` 缺失：`plan.py` 记入 `unrecognised`，状态为 `partial/partial_parse`，不假装满足字数要求。
 
+## hedge 账本
+
+`hedges.py` 不参与正文校验，但它给出的判定必须与正文一致：
+
+| 判定 | 条件 | 账本必填 |
+| --- | --- | --- |
+| `keep` | 该句能对应到记录中的具体事实或边界（样本量、随访、单中心、设计边界、人群范围、待核实问题等） | `root_cause`、`protected_fact.text`、`basis` |
+| `merge` | 与已保留条目同根因，正文只保留一次限定 | `merged_into` 指向首次 keep；原文不得再出现在正文 |
+| `delete` | 泛化防御，找不到任何具体锚点 | `protected_fact.text` 为空；原文不得出现在正文 |
+
+同一 `root_cause` 只允许一条 `keep`；后续同根因条目一律 `merge`。账本字段不完整、merge/delete 原文仍在正文、同一根因出现多条 keep，`selftest.py` 直接失败。账本不写进 `discussion.md`，正文保持完整可编辑。
+
 ## 为什么发现/阴性按 outcome、限制按短语
 
 渲染会改写句式。要求原句逐字出现，会逼着渲染器保留病句，也会把“改写”误判成“删除”。按 outcome 覆盖能确认“这个结局被报告了”，再叠加数值与方向校验能确认“没有被写反”；按短语覆盖能确认“这条限制没有被吞掉”，两者都比整句匹配稳。
@@ -50,7 +63,7 @@
 
 | 题面硬失败 | 本包防线 |
 | --- | --- |
-| 主要事实反转 | `finding_missing`、`negative_missing`、`causal_upgrade`、数字校验 |
+| 主要事实反转 | `finding_missing`、`negative_missing`、`negative_contradiction`、`causal_upgrade`、数字校验 |
 | 虚构关键证据 | `citation_not_in_source`、`number_not_in_source`、外部报道段不生成书目 |
 | 删除关键设计边界 | `limitation_missing`、`word_count_under` 不允许删限制凑字数 |
 | 实质违背忠实/锁定范围 | `locked_text_changed`、`section_out_of_scope`、`open_question_as_defect` |

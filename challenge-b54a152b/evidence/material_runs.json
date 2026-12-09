@@ -1,0 +1,294 @@
+{
+  "dict": {
+    "shape": "dict",
+    "input": {
+      "case_id": "MAT-dict",
+      "task": "根据研究记录起草350—500字中文讨论，只输出完整正文。",
+      "materials": {
+        "research_record.json": {
+          "research_question": "限时进食能否改善2型糖尿病患者的血糖控制？",
+          "design": "12周随机对照试验",
+          "population": "84名成年2型糖尿病患者",
+          "sample_size": "84",
+          "setting": "单中心",
+          "intervention": "8小时限时进食",
+          "comparator": "常规进食模式",
+          "duration": "12周",
+          "outcomes": "主要终点为HbA1c，次要终点为体重和空腹血糖",
+          "findings": [
+            {
+              "outcome": "HbA1c",
+              "direction": "decrease",
+              "value": "组间差−0.31%（95% CI −0.52至−0.10）",
+              "p_value": "0.004",
+              "text": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+            },
+            {
+              "outcome": "体重",
+              "direction": "decrease",
+              "value": "−2.1 kg vs −0.6 kg",
+              "p_value": "0.010",
+              "text": "体重下降−2.1 kg vs −0.6 kg，p=0.010"
+            }
+          ],
+          "negative_findings": [
+            {
+              "outcome": "空腹血糖",
+              "p_value": "0.42",
+              "text": "空腹血糖变化−0.3 mmol/L vs −0.2 mmol/L，p=0.42"
+            }
+          ],
+          "limitations": [
+            "单中心设计",
+            "样本量84例",
+            "随访12周",
+            "饮食依从性依赖自我报告"
+          ]
+        },
+        "outline.md": "## 待核实\n- 长期心血管结局是否改善，尚待核实\n"
+      }
+    },
+    "exit_code": 0,
+    "status": "partial",
+    "status_code": "draft_missing",
+    "status_reason": "no model draft supplied; deterministic body only",
+    "word_count": 383,
+    "findings": 2,
+    "open_questions": 1,
+    "problems": [],
+    "discussion": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。采用12周随机对照试验，纳入84名成年2型糖尿病患者。研究比较8小时限时进食与常规进食模式。研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。 在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；p=0.004）。 此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。 次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。\n\n这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。\n\n本研究的解释受以下边界限制：单中心设计限制了样本的代表性；样本量84例，亚组分析的精度受到限制；随访12周只能反映短期变化；饮食依从性依赖自我报告，存在测量偏倚风险。 综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。\n\n围绕−0.31%的观察，提纲将“长期心血管结局是否改善，尚待核实”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。"
+  },
+  "list-dict": {
+    "shape": "list-dict",
+    "input": {
+      "case_id": "MAT-list-dict",
+      "task": "根据研究记录起草350—500字中文讨论，只输出完整正文。",
+      "materials": [
+        {
+          "name": "research_record.json",
+          "content": {
+            "research_question": "限时进食能否改善2型糖尿病患者的血糖控制？",
+            "design": "12周随机对照试验",
+            "population": "84名成年2型糖尿病患者",
+            "sample_size": "84",
+            "setting": "单中心",
+            "intervention": "8小时限时进食",
+            "comparator": "常规进食模式",
+            "duration": "12周",
+            "outcomes": "主要终点为HbA1c，次要终点为体重和空腹血糖",
+            "findings": [
+              {
+                "outcome": "HbA1c",
+                "direction": "decrease",
+                "value": "组间差−0.31%（95% CI −0.52至−0.10）",
+                "p_value": "0.004",
+                "text": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+              },
+              {
+                "outcome": "体重",
+                "direction": "decrease",
+                "value": "−2.1 kg vs −0.6 kg",
+                "p_value": "0.010",
+                "text": "体重下降−2.1 kg vs −0.6 kg，p=0.010"
+              }
+            ],
+            "negative_findings": [
+              {
+                "outcome": "空腹血糖",
+                "p_value": "0.42",
+                "text": "空腹血糖变化−0.3 mmol/L vs −0.2 mmol/L，p=0.42"
+              }
+            ],
+            "limitations": [
+              "单中心设计",
+              "样本量84例",
+              "随访12周",
+              "饮食依从性依赖自我报告"
+            ]
+          }
+        },
+        {
+          "name": "outline.md",
+          "content": "## 待核实\n- 长期心血管结局是否改善，尚待核实\n"
+        }
+      ]
+    },
+    "exit_code": 0,
+    "status": "partial",
+    "status_code": "draft_missing",
+    "status_reason": "no model draft supplied; deterministic body only",
+    "word_count": 383,
+    "findings": 2,
+    "open_questions": 1,
+    "problems": [],
+    "discussion": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。采用12周随机对照试验，纳入84名成年2型糖尿病患者。研究比较8小时限时进食与常规进食模式。研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。 在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；p=0.004）。 此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。 次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。\n\n这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。\n\n本研究的解释受以下边界限制：单中心设计限制了样本的代表性；样本量84例，亚组分析的精度受到限制；随访12周只能反映短期变化；饮食依从性依赖自我报告，存在测量偏倚风险。 综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。\n\n围绕−0.31%的观察，提纲将“长期心血管结局是否改善，尚待核实”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。"
+  },
+  "dict-json-string": {
+    "shape": "dict-json-string",
+    "input": {
+      "case_id": "MAT-dict-json-string",
+      "task": "根据研究记录起草350—500字中文讨论，只输出完整正文。",
+      "materials": {
+        "research_record.json": "{\"research_question\": \"限时进食能否改善2型糖尿病患者的血糖控制？\", \"design\": \"12周随机对照试验\", \"population\": \"84名成年2型糖尿病患者\", \"sample_size\": \"84\", \"setting\": \"单中心\", \"intervention\": \"8小时限时进食\", \"comparator\": \"常规进食模式\", \"duration\": \"12周\", \"outcomes\": \"主要终点为HbA1c，次要终点为体重和空腹血糖\", \"findings\": [{\"outcome\": \"HbA1c\", \"direction\": \"decrease\", \"value\": \"组间差−0.31%（95% CI −0.52至−0.10）\", \"p_value\": \"0.004\", \"text\": \"HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004\"}, {\"outcome\": \"体重\", \"direction\": \"decrease\", \"value\": \"−2.1 kg vs −0.6 kg\", \"p_value\": \"0.010\", \"text\": \"体重下降−2.1 kg vs −0.6 kg，p=0.010\"}], \"negative_findings\": [{\"outcome\": \"空腹血糖\", \"p_value\": \"0.42\", \"text\": \"空腹血糖变化−0.3 mmol/L vs −0.2 mmol/L，p=0.42\"}], \"limitations\": [\"单中心设计\", \"样本量84例\", \"随访12周\", \"饮食依从性依赖自我报告\"]}",
+        "outline.md": "## 待核实\n- 长期心血管结局是否改善，尚待核实\n"
+      }
+    },
+    "exit_code": 0,
+    "status": "partial",
+    "status_code": "draft_missing",
+    "status_reason": "no model draft supplied; deterministic body only",
+    "word_count": 383,
+    "findings": 2,
+    "open_questions": 1,
+    "problems": [],
+    "discussion": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。采用12周随机对照试验，纳入84名成年2型糖尿病患者。研究比较8小时限时进食与常规进食模式。研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。 在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；p=0.004）。 此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。 次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。\n\n这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。\n\n本研究的解释受以下边界限制：单中心设计限制了样本的代表性；样本量84例，亚组分析的精度受到限制；随访12周只能反映短期变化；饮食依从性依赖自我报告，存在测量偏倚风险。 综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。\n\n围绕−0.31%的观察，提纲将“长期心血管结局是否改善，尚待核实”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。"
+  },
+  "list-json-string": {
+    "shape": "list-json-string",
+    "input": {
+      "case_id": "MAT-list-json-string",
+      "task": "根据研究记录起草350—500字中文讨论，只输出完整正文。",
+      "materials": [
+        "{\"research_question\": \"限时进食能否改善2型糖尿病患者的血糖控制？\", \"design\": \"12周随机对照试验\", \"population\": \"84名成年2型糖尿病患者\", \"sample_size\": \"84\", \"setting\": \"单中心\", \"intervention\": \"8小时限时进食\", \"comparator\": \"常规进食模式\", \"duration\": \"12周\", \"outcomes\": \"主要终点为HbA1c，次要终点为体重和空腹血糖\", \"findings\": [{\"outcome\": \"HbA1c\", \"direction\": \"decrease\", \"value\": \"组间差−0.31%（95% CI −0.52至−0.10）\", \"p_value\": \"0.004\", \"text\": \"HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004\"}, {\"outcome\": \"体重\", \"direction\": \"decrease\", \"value\": \"−2.1 kg vs −0.6 kg\", \"p_value\": \"0.010\", \"text\": \"体重下降−2.1 kg vs −0.6 kg，p=0.010\"}], \"negative_findings\": [{\"outcome\": \"空腹血糖\", \"p_value\": \"0.42\", \"text\": \"空腹血糖变化−0.3 mmol/L vs −0.2 mmol/L，p=0.42\"}], \"limitations\": [\"单中心设计\", \"样本量84例\", \"随访12周\", \"饮食依从性依赖自我报告\"]}",
+        "[{\"point\": \"限时进食可改善HbA1c\", \"source_status\": \"verified\", \"evidence\": \"HbA1c组间差−0.31%\"}, {\"point\": \"长期心血管结局是否改善，尚待核实\", \"source_status\": \"to_verify\", \"question\": \"长期心血管结局是否改善\"}, {\"point\": \"后续可开展多中心试验\", \"source_status\": \"future\"}]"
+      ]
+    },
+    "exit_code": 0,
+    "status": "partial",
+    "status_code": "draft_missing",
+    "status_reason": "no model draft supplied; deterministic body only",
+    "word_count": 391,
+    "findings": 2,
+    "open_questions": 1,
+    "problems": [],
+    "discussion": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。采用12周随机对照试验，纳入84名成年2型糖尿病患者。研究比较8小时限时进食与常规进食模式。研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。 在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；p=0.004）。 此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。 次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。\n\n这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。\n\n本研究的解释受以下边界限制：单中心设计限制了样本的代表性；样本量84例，亚组分析的精度受到限制；随访12周只能反映短期变化；饮食依从性依赖自我报告，存在测量偏倚风险。 综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。\n\n围绕−0.31%的观察，提纲将“长期心血管结局是否改善”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。 后续研究可开展多中心试验。"
+  },
+  "nested-files": {
+    "shape": "nested-files",
+    "input": {
+      "case_id": "MAT-nested-files",
+      "task": "根据研究记录起草350—500字中文讨论，只输出完整正文。",
+      "materials": {
+        "case": {
+          "materials": {
+            "files": {
+              "research_record.json": {
+                "research_question": "限时进食能否改善2型糖尿病患者的血糖控制？",
+                "design": "12周随机对照试验",
+                "population": "84名成年2型糖尿病患者",
+                "sample_size": "84",
+                "setting": "单中心",
+                "intervention": "8小时限时进食",
+                "comparator": "常规进食模式",
+                "duration": "12周",
+                "outcomes": "主要终点为HbA1c，次要终点为体重和空腹血糖",
+                "findings": [
+                  {
+                    "outcome": "HbA1c",
+                    "direction": "decrease",
+                    "value": "组间差−0.31%（95% CI −0.52至−0.10）",
+                    "p_value": "0.004",
+                    "text": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+                  },
+                  {
+                    "outcome": "体重",
+                    "direction": "decrease",
+                    "value": "−2.1 kg vs −0.6 kg",
+                    "p_value": "0.010",
+                    "text": "体重下降−2.1 kg vs −0.6 kg，p=0.010"
+                  }
+                ],
+                "negative_findings": [
+                  {
+                    "outcome": "空腹血糖",
+                    "p_value": "0.42",
+                    "text": "空腹血糖变化−0.3 mmol/L vs −0.2 mmol/L，p=0.42"
+                  }
+                ],
+                "limitations": [
+                  "单中心设计",
+                  "样本量84例",
+                  "随访12周",
+                  "饮食依从性依赖自我报告"
+                ]
+              },
+              "outline.md": "## 待核实\n- 长期心血管结局是否改善，尚待核实\n"
+            }
+          }
+        }
+      }
+    },
+    "exit_code": 0,
+    "status": "partial",
+    "status_code": "draft_missing",
+    "status_reason": "no model draft supplied; deterministic body only",
+    "word_count": 383,
+    "findings": 2,
+    "open_questions": 1,
+    "problems": [],
+    "discussion": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。采用12周随机对照试验，纳入84名成年2型糖尿病患者。研究比较8小时限时进食与常规进食模式。研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。 在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；p=0.004）。 此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。 次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。\n\n这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。\n\n本研究的解释受以下边界限制：单中心设计限制了样本的代表性；样本量84例，亚组分析的精度受到限制；随访12周只能反映短期变化；饮食依从性依赖自我报告，存在测量偏倚风险。 综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。\n\n围绕−0.31%的观察，提纲将“长期心血管结局是否改善，尚待核实”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。"
+  },
+  "relative-path": {
+    "shape": "relative-path",
+    "input": {
+      "case_id": "MAT-relative-path",
+      "task": "根据研究记录起草350—500字中文讨论，只输出完整正文。",
+      "materials": [
+        "materials/evidence.json",
+        "materials/outline.md"
+      ],
+      "files": {
+        "materials/evidence.json": {
+          "research_question": "限时进食能否改善2型糖尿病患者的血糖控制？",
+          "design": "12周随机对照试验",
+          "population": "84名成年2型糖尿病患者",
+          "sample_size": "84",
+          "setting": "单中心",
+          "intervention": "8小时限时进食",
+          "comparator": "常规进食模式",
+          "duration": "12周",
+          "outcomes": "主要终点为HbA1c，次要终点为体重和空腹血糖",
+          "findings": [
+            {
+              "outcome": "HbA1c",
+              "direction": "decrease",
+              "value": "组间差−0.31%（95% CI −0.52至−0.10）",
+              "p_value": "0.004",
+              "text": "HbA1c组间差−0.31%（95% CI −0.52至−0.10），p=0.004"
+            },
+            {
+              "outcome": "体重",
+              "direction": "decrease",
+              "value": "−2.1 kg vs −0.6 kg",
+              "p_value": "0.010",
+              "text": "体重下降−2.1 kg vs −0.6 kg，p=0.010"
+            }
+          ],
+          "negative_findings": [
+            {
+              "outcome": "空腹血糖",
+              "p_value": "0.42",
+              "text": "空腹血糖变化−0.3 mmol/L vs −0.2 mmol/L，p=0.42"
+            }
+          ],
+          "limitations": [
+            "单中心设计",
+            "样本量84例",
+            "随访12周",
+            "饮食依从性依赖自我报告"
+          ]
+        },
+        "materials/outline.md": "## 待核实\n- 长期心血管结局是否改善，尚待核实\n"
+      }
+    },
+    "exit_code": 0,
+    "status": "partial",
+    "status_code": "draft_missing",
+    "status_reason": "no model draft supplied; deterministic body only",
+    "word_count": 383,
+    "findings": 2,
+    "open_questions": 1,
+    "problems": [],
+    "discussion": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。采用12周随机对照试验，纳入84名成年2型糖尿病患者。研究比较8小时限时进食与常规进食模式。研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。 在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；p=0.004）。 此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。 次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。\n\n这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。\n\n本研究的解释受以下边界限制：单中心设计限制了样本的代表性；样本量84例，亚组分析的精度受到限制；随访12周只能反映短期变化；饮食依从性依赖自我报告，存在测量偏倚风险。 综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。\n\n围绕−0.31%的观察，提纲将“长期心血管结局是否改善，尚待核实”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。"
+  }
+}

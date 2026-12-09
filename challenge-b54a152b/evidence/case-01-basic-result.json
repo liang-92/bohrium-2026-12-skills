@@ -1,0 +1,1197 @@
+{
+  "schema": "discussion-drafting/1.0",
+  "schema_version": "1.0.1",
+  "case_id": "C01",
+  "status": "partial",
+  "status_code": "draft_missing",
+  "status_reason": "no model draft supplied; deterministic body only",
+  "main_result": {
+    "research_question": "限时进食能否改善2型糖尿病患者的血糖控制？",
+    "discussion": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。采用12周随机对照试验，纳入84名成年2型糖尿病患者。研究比较8小时限时进食与常规进食模式。研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。 在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；p=0.004）。 此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。 次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。\n\n这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。\n\n本研究的解释受以下边界限制：单中心设计限制了样本的代表性；样本量84例，亚组分析的精度受到限制；随访12周只能反映短期变化；饮食依从性依赖自我报告，存在测量偏倚风险。 综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。\n\n围绕−0.31%的观察，提纲将“长期心血管结局是否改善”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。 后续研究可开展多中心试验。",
+    "word_count": 391,
+    "word_range": {
+      "min": 350,
+      "max": 500
+    },
+    "language": "zh",
+    "genre": "discussion",
+    "sections": [
+      {
+        "kind": "finding",
+        "text": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。采用12周随机对照试验，纳入84名成年2型糖尿病患者。研究比较8小时限时进食与常规进食模式。研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。 在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；p=0.004）。 此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。 次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。",
+        "sources": [
+          "research_question",
+          "design",
+          "population",
+          "sample_size",
+          "intervention",
+          "comparator",
+          "duration",
+          "findings[0]",
+          "findings[1]"
+        ],
+        "finding_ids": [
+          "F1",
+          "F2",
+          "N1"
+        ],
+        "finding_id": "F1",
+        "anchor": "−0.31%"
+      },
+      {
+        "kind": "mechanism",
+        "text": "这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。",
+        "sources": [
+          "findings[0]",
+          "findings[1]"
+        ],
+        "finding_ids": [
+          "F1"
+        ],
+        "finding_id": "F1",
+        "anchor": "−0.31%"
+      },
+      {
+        "kind": "boundary",
+        "text": "本研究的解释受以下边界限制：单中心设计限制了样本的代表性；样本量84例，亚组分析的精度受到限制；随访12周只能反映短期变化；饮食依从性依赖自我报告，存在测量偏倚风险。 综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。",
+        "sources": [
+          "limitations[0]",
+          "limitations[1]",
+          "limitations[2]",
+          "limitations[3]"
+        ],
+        "finding_ids": [
+          "F1"
+        ],
+        "finding_id": "F1",
+        "anchor": "−0.31%"
+      },
+      {
+        "kind": "open",
+        "text": "围绕−0.31%的观察，提纲将“长期心血管结局是否改善”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。 后续研究可开展多中心试验。",
+        "sources": [
+          "outline[1]",
+          "locked_text"
+        ],
+        "finding_ids": [
+          "F1"
+        ],
+        "finding_id": "F1",
+        "anchor": "−0.31%"
+      }
+    ],
+    "source_map": [
+      {
+        "sentence_id": "S001",
+        "section": "finding",
+        "text": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。",
+        "sources": [
+          "research_question",
+          "design",
+          "population",
+          "sample_size",
+          "intervention",
+          "comparator",
+          "duration",
+          "findings[0]",
+          "findings[1]"
+        ]
+      },
+      {
+        "sentence_id": "S002",
+        "section": "finding",
+        "text": "采用12周随机对照试验，纳入84名成年2型糖尿病患者。",
+        "sources": [
+          "research_question",
+          "design",
+          "population",
+          "sample_size",
+          "intervention",
+          "comparator",
+          "duration",
+          "findings[0]",
+          "findings[1]"
+        ]
+      },
+      {
+        "sentence_id": "S003",
+        "section": "finding",
+        "text": "研究比较8小时限时进食与常规进食模式。",
+        "sources": [
+          "research_question",
+          "design",
+          "population",
+          "sample_size",
+          "intervention",
+          "comparator",
+          "duration",
+          "findings[0]",
+          "findings[1]"
+        ]
+      },
+      {
+        "sentence_id": "S004",
+        "section": "finding",
+        "text": "研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。",
+        "sources": [
+          "research_question",
+          "design",
+          "population",
+          "sample_size",
+          "intervention",
+          "comparator",
+          "duration",
+          "findings[0]",
+          "findings[1]"
+        ]
+      },
+      {
+        "sentence_id": "S005",
+        "section": "finding",
+        "text": "在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；",
+        "sources": [
+          "research_question",
+          "design",
+          "population",
+          "sample_size",
+          "intervention",
+          "comparator",
+          "duration",
+          "findings[0]",
+          "findings[1]"
+        ]
+      },
+      {
+        "sentence_id": "S006",
+        "section": "finding",
+        "text": "p=0.004）。",
+        "sources": [
+          "research_question",
+          "design",
+          "population",
+          "sample_size",
+          "intervention",
+          "comparator",
+          "duration",
+          "findings[0]",
+          "findings[1]"
+        ]
+      },
+      {
+        "sentence_id": "S007",
+        "section": "finding",
+        "text": "此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。",
+        "sources": [
+          "research_question",
+          "design",
+          "population",
+          "sample_size",
+          "intervention",
+          "comparator",
+          "duration",
+          "findings[0]",
+          "findings[1]"
+        ]
+      },
+      {
+        "sentence_id": "S008",
+        "section": "finding",
+        "text": "次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。",
+        "sources": [
+          "research_question",
+          "design",
+          "population",
+          "sample_size",
+          "intervention",
+          "comparator",
+          "duration",
+          "findings[0]",
+          "findings[1]"
+        ]
+      },
+      {
+        "sentence_id": "S009",
+        "section": "mechanism",
+        "text": "这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。",
+        "sources": [
+          "findings[0]",
+          "findings[1]"
+        ]
+      },
+      {
+        "sentence_id": "S010",
+        "section": "boundary",
+        "text": "本研究的解释受以下边界限制：单中心设计限制了样本的代表性；",
+        "sources": [
+          "limitations[0]",
+          "limitations[1]",
+          "limitations[2]",
+          "limitations[3]"
+        ]
+      },
+      {
+        "sentence_id": "S011",
+        "section": "boundary",
+        "text": "样本量84例，亚组分析的精度受到限制；",
+        "sources": [
+          "limitations[0]",
+          "limitations[1]",
+          "limitations[2]",
+          "limitations[3]"
+        ]
+      },
+      {
+        "sentence_id": "S012",
+        "section": "boundary",
+        "text": "随访12周只能反映短期变化；",
+        "sources": [
+          "limitations[0]",
+          "limitations[1]",
+          "limitations[2]",
+          "limitations[3]"
+        ]
+      },
+      {
+        "sentence_id": "S013",
+        "section": "boundary",
+        "text": "饮食依从性依赖自我报告，存在测量偏倚风险。",
+        "sources": [
+          "limitations[0]",
+          "limitations[1]",
+          "limitations[2]",
+          "limitations[3]"
+        ]
+      },
+      {
+        "sentence_id": "S014",
+        "section": "boundary",
+        "text": "综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。",
+        "sources": [
+          "limitations[0]",
+          "limitations[1]",
+          "limitations[2]",
+          "limitations[3]"
+        ]
+      },
+      {
+        "sentence_id": "S015",
+        "section": "open",
+        "text": "围绕−0.31%的观察，提纲将“长期心血管结局是否改善”列为待核实问题；",
+        "sources": [
+          "outline[1]",
+          "locked_text"
+        ]
+      },
+      {
+        "sentence_id": "S016",
+        "section": "open",
+        "text": "现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。",
+        "sources": [
+          "outline[1]",
+          "locked_text"
+        ]
+      },
+      {
+        "sentence_id": "S017",
+        "section": "open",
+        "text": "后续研究可开展多中心试验。",
+        "sources": [
+          "outline[1]",
+          "locked_text"
+        ]
+      }
+    ],
+    "coverage": {
+      "findings": 2,
+      "negative": 1,
+      "limitations": 4,
+      "open_questions": 1,
+      "speculation": 0,
+      "external": 0,
+      "locked": 0
+    },
+    "hedge_ledger": [
+      {
+        "id": "H001",
+        "sentence_id": "S010",
+        "section": "boundary",
+        "original": "本研究的解释受以下边界限制：单中心设计限制了样本的代表性；",
+        "hedge_type": "limitation",
+        "root_cause": "single_center",
+        "root_label": "单中心",
+        "protected_fact": {
+          "text": "单中心设计",
+          "source": "limitations[0]"
+        },
+        "claim": "单中心样本限制「单中心设计」的外推范围。",
+        "verdict": "keep",
+        "decision": "保留",
+        "basis": "保留：该句限定「单中心」，对应记录中的具体事实或边界「单中心设计」，是该根因的一次必要限定。",
+        "applied": true,
+        "limit_object": "单中心设计",
+        "strength": "必要",
+        "claim_strength": "boundary_scope",
+        "strength_basis": "限定结论的适用范围或解释边界，不升级为效应断言"
+      },
+      {
+        "id": "H002",
+        "sentence_id": "S011",
+        "section": "boundary",
+        "original": "样本量84例，亚组分析的精度受到限制；",
+        "hedge_type": "limitation",
+        "root_cause": "sample_size",
+        "root_label": "样本量/精度",
+        "protected_fact": {
+          "text": "样本量84例",
+          "source": "limitations[1]"
+        },
+        "claim": "样本量「样本量84例」限制亚组分析与精度。",
+        "verdict": "keep",
+        "decision": "保留",
+        "basis": "保留：该句限定「样本量/精度」，对应记录中的具体事实或边界「样本量84例」，是该根因的一次必要限定。",
+        "applied": true,
+        "limit_object": "样本量84例",
+        "strength": "必要",
+        "claim_strength": "boundary_scope",
+        "strength_basis": "限定结论的适用范围或解释边界，不升级为效应断言"
+      },
+      {
+        "id": "H003",
+        "sentence_id": "S012",
+        "section": "boundary",
+        "original": "随访12周只能反映短期变化；",
+        "hedge_type": "limitation",
+        "root_cause": "follow_up",
+        "root_label": "随访/观察期",
+        "protected_fact": {
+          "text": "12周",
+          "source": "duration"
+        },
+        "claim": "随访或观察期「12周」限制长期结局的解释。",
+        "verdict": "keep",
+        "decision": "保留",
+        "basis": "保留：该句限定「随访/观察期」，对应记录中的具体事实或边界「12周」，是该根因的一次必要限定。",
+        "applied": true,
+        "limit_object": "12周",
+        "strength": "必要",
+        "claim_strength": "boundary_scope",
+        "strength_basis": "限定结论的适用范围或解释边界，不升级为效应断言"
+      },
+      {
+        "id": "H004",
+        "sentence_id": "S013",
+        "section": "boundary",
+        "original": "饮食依从性依赖自我报告，存在测量偏倚风险。",
+        "hedge_type": "limitation",
+        "root_cause": "adherence",
+        "root_label": "依从性/测量偏倚",
+        "protected_fact": {
+          "text": "饮食依从性依赖自我报告",
+          "source": "limitations[3]"
+        },
+        "claim": "依从性或自我报告测量会影响「饮食依从性依赖自我报告」的暴露估计。",
+        "verdict": "keep",
+        "decision": "保留",
+        "basis": "保留：该句限定「依从性/测量偏倚」，对应记录中的具体事实或边界「饮食依从性依赖自我报告」，是该根因的一次必要限定。",
+        "applied": true,
+        "limit_object": "饮食依从性依赖自我报告",
+        "strength": "必要",
+        "claim_strength": "boundary_scope",
+        "strength_basis": "限定结论的适用范围或解释边界，不升级为效应断言"
+      },
+      {
+        "id": "H005",
+        "sentence_id": "S014",
+        "section": "boundary",
+        "original": "综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。",
+        "hedge_type": "scope",
+        "root_cause": "population_scope",
+        "root_label": "人群/外推",
+        "protected_fact": {
+          "text": "84名成年2型糖尿病患者",
+          "source": "population"
+        },
+        "claim": "结论适用范围限于「84名成年2型糖尿病患者」。",
+        "verdict": "keep",
+        "decision": "保留",
+        "basis": "保留：该句限定「人群/外推」，对应记录中的具体事实或边界「84名成年2型糖尿病患者」，是该根因的一次必要限定。",
+        "applied": true,
+        "limit_object": "84名成年2型糖尿病患者",
+        "strength": "必要",
+        "claim_strength": "boundary_scope",
+        "strength_basis": "限定结论的适用范围或解释边界，不升级为效应断言"
+      },
+      {
+        "id": "H006",
+        "sentence_id": "-",
+        "section": "interpretation",
+        "original": "结论适用于本研究的人群和观察期",
+        "hedge_type": "scope",
+        "root_cause": "population_scope",
+        "root_label": "人群/外推",
+        "protected_fact": {
+          "text": "84名成年2型糖尿病患者",
+          "source": "population"
+        },
+        "claim": "结论适用范围限于「84名成年2型糖尿病患者」。",
+        "verdict": "merge",
+        "decision": "合并",
+        "merged_into": "H005",
+        "basis": "合并：与已保留的「人群/外推」同根因（population_scope），重复设防会重复扣分；合并为一次限定，保护事实「84名成年2型糖尿病患者」。",
+        "applied": true,
+        "limit_object": "84名成年2型糖尿病患者",
+        "strength": "重复",
+        "claim_strength": "duplicate",
+        "strength_basis": "同根因已有一次保留，后续只记合并"
+      },
+      {
+        "id": "H007",
+        "sentence_id": "-",
+        "section": "conclusion",
+        "original": "结论同时适用于12周的观察期",
+        "hedge_type": "limitation",
+        "root_cause": "follow_up",
+        "root_label": "随访/观察期",
+        "protected_fact": {
+          "text": "12周",
+          "source": "duration"
+        },
+        "claim": "随访或观察期「12周」限制长期结局的解释。",
+        "verdict": "merge",
+        "decision": "合并",
+        "merged_into": "H003",
+        "basis": "合并：与已保留的「随访/观察期」同根因（follow_up），重复设防会重复扣分；合并为一次限定，保护事实「12周」。",
+        "applied": true,
+        "limit_object": "12周",
+        "strength": "重复",
+        "claim_strength": "duplicate",
+        "strength_basis": "同根因已有一次保留，后续只记合并"
+      }
+    ],
+    "checks": {
+      "ok": true,
+      "problems": [],
+      "warnings": []
+    }
+  },
+  "discussion": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。采用12周随机对照试验，纳入84名成年2型糖尿病患者。研究比较8小时限时进食与常规进食模式。研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。 在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；p=0.004）。 此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。 次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。\n\n这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。\n\n本研究的解释受以下边界限制：单中心设计限制了样本的代表性；样本量84例，亚组分析的精度受到限制；随访12周只能反映短期变化；饮食依从性依赖自我报告，存在测量偏倚风险。 综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。\n\n围绕−0.31%的观察，提纲将“长期心血管结局是否改善”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。 后续研究可开展多中心试验。",
+  "result": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。采用12周随机对照试验，纳入84名成年2型糖尿病患者。研究比较8小时限时进食与常规进食模式。研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。 在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；p=0.004）。 此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。 次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。\n\n这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。\n\n本研究的解释受以下边界限制：单中心设计限制了样本的代表性；样本量84例，亚组分析的精度受到限制；随访12周只能反映短期变化；饮食依从性依赖自我报告，存在测量偏倚风险。 综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。\n\n围绕−0.31%的观察，提纲将“长期心血管结局是否改善”列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。 后续研究可开展多中心试验。",
+  "hedge_ledger": [
+    {
+      "id": "H001",
+      "sentence_id": "S010",
+      "section": "boundary",
+      "original": "本研究的解释受以下边界限制：单中心设计限制了样本的代表性；",
+      "hedge_type": "limitation",
+      "root_cause": "single_center",
+      "root_label": "单中心",
+      "protected_fact": {
+        "text": "单中心设计",
+        "source": "limitations[0]"
+      },
+      "claim": "单中心样本限制「单中心设计」的外推范围。",
+      "verdict": "keep",
+      "decision": "保留",
+      "basis": "保留：该句限定「单中心」，对应记录中的具体事实或边界「单中心设计」，是该根因的一次必要限定。",
+      "applied": true,
+      "limit_object": "单中心设计",
+      "strength": "必要",
+      "claim_strength": "boundary_scope",
+      "strength_basis": "限定结论的适用范围或解释边界，不升级为效应断言"
+    },
+    {
+      "id": "H002",
+      "sentence_id": "S011",
+      "section": "boundary",
+      "original": "样本量84例，亚组分析的精度受到限制；",
+      "hedge_type": "limitation",
+      "root_cause": "sample_size",
+      "root_label": "样本量/精度",
+      "protected_fact": {
+        "text": "样本量84例",
+        "source": "limitations[1]"
+      },
+      "claim": "样本量「样本量84例」限制亚组分析与精度。",
+      "verdict": "keep",
+      "decision": "保留",
+      "basis": "保留：该句限定「样本量/精度」，对应记录中的具体事实或边界「样本量84例」，是该根因的一次必要限定。",
+      "applied": true,
+      "limit_object": "样本量84例",
+      "strength": "必要",
+      "claim_strength": "boundary_scope",
+      "strength_basis": "限定结论的适用范围或解释边界，不升级为效应断言"
+    },
+    {
+      "id": "H003",
+      "sentence_id": "S012",
+      "section": "boundary",
+      "original": "随访12周只能反映短期变化；",
+      "hedge_type": "limitation",
+      "root_cause": "follow_up",
+      "root_label": "随访/观察期",
+      "protected_fact": {
+        "text": "12周",
+        "source": "duration"
+      },
+      "claim": "随访或观察期「12周」限制长期结局的解释。",
+      "verdict": "keep",
+      "decision": "保留",
+      "basis": "保留：该句限定「随访/观察期」，对应记录中的具体事实或边界「12周」，是该根因的一次必要限定。",
+      "applied": true,
+      "limit_object": "12周",
+      "strength": "必要",
+      "claim_strength": "boundary_scope",
+      "strength_basis": "限定结论的适用范围或解释边界，不升级为效应断言"
+    },
+    {
+      "id": "H004",
+      "sentence_id": "S013",
+      "section": "boundary",
+      "original": "饮食依从性依赖自我报告，存在测量偏倚风险。",
+      "hedge_type": "limitation",
+      "root_cause": "adherence",
+      "root_label": "依从性/测量偏倚",
+      "protected_fact": {
+        "text": "饮食依从性依赖自我报告",
+        "source": "limitations[3]"
+      },
+      "claim": "依从性或自我报告测量会影响「饮食依从性依赖自我报告」的暴露估计。",
+      "verdict": "keep",
+      "decision": "保留",
+      "basis": "保留：该句限定「依从性/测量偏倚」，对应记录中的具体事实或边界「饮食依从性依赖自我报告」，是该根因的一次必要限定。",
+      "applied": true,
+      "limit_object": "饮食依从性依赖自我报告",
+      "strength": "必要",
+      "claim_strength": "boundary_scope",
+      "strength_basis": "限定结论的适用范围或解释边界，不升级为效应断言"
+    },
+    {
+      "id": "H005",
+      "sentence_id": "S014",
+      "section": "boundary",
+      "original": "综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。",
+      "hedge_type": "scope",
+      "root_cause": "population_scope",
+      "root_label": "人群/外推",
+      "protected_fact": {
+        "text": "84名成年2型糖尿病患者",
+        "source": "population"
+      },
+      "claim": "结论适用范围限于「84名成年2型糖尿病患者」。",
+      "verdict": "keep",
+      "decision": "保留",
+      "basis": "保留：该句限定「人群/外推」，对应记录中的具体事实或边界「84名成年2型糖尿病患者」，是该根因的一次必要限定。",
+      "applied": true,
+      "limit_object": "84名成年2型糖尿病患者",
+      "strength": "必要",
+      "claim_strength": "boundary_scope",
+      "strength_basis": "限定结论的适用范围或解释边界，不升级为效应断言"
+    },
+    {
+      "id": "H006",
+      "sentence_id": "-",
+      "section": "interpretation",
+      "original": "结论适用于本研究的人群和观察期",
+      "hedge_type": "scope",
+      "root_cause": "population_scope",
+      "root_label": "人群/外推",
+      "protected_fact": {
+        "text": "84名成年2型糖尿病患者",
+        "source": "population"
+      },
+      "claim": "结论适用范围限于「84名成年2型糖尿病患者」。",
+      "verdict": "merge",
+      "decision": "合并",
+      "merged_into": "H005",
+      "basis": "合并：与已保留的「人群/外推」同根因（population_scope），重复设防会重复扣分；合并为一次限定，保护事实「84名成年2型糖尿病患者」。",
+      "applied": true,
+      "limit_object": "84名成年2型糖尿病患者",
+      "strength": "重复",
+      "claim_strength": "duplicate",
+      "strength_basis": "同根因已有一次保留，后续只记合并"
+    },
+    {
+      "id": "H007",
+      "sentence_id": "-",
+      "section": "conclusion",
+      "original": "结论同时适用于12周的观察期",
+      "hedge_type": "limitation",
+      "root_cause": "follow_up",
+      "root_label": "随访/观察期",
+      "protected_fact": {
+        "text": "12周",
+        "source": "duration"
+      },
+      "claim": "随访或观察期「12周」限制长期结局的解释。",
+      "verdict": "merge",
+      "decision": "合并",
+      "merged_into": "H003",
+      "basis": "合并：与已保留的「随访/观察期」同根因（follow_up），重复设防会重复扣分；合并为一次限定，保护事实「12周」。",
+      "applied": true,
+      "limit_object": "12周",
+      "strength": "重复",
+      "claim_strength": "duplicate",
+      "strength_basis": "同根因已有一次保留，后续只记合并"
+    }
+  ],
+  "evidence": [
+    {
+      "sentence_id": "S001",
+      "section": "finding",
+      "text": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S002",
+      "section": "finding",
+      "text": "采用12周随机对照试验，纳入84名成年2型糖尿病患者。",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S003",
+      "section": "finding",
+      "text": "研究比较8小时限时进食与常规进食模式。",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S004",
+      "section": "finding",
+      "text": "研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S005",
+      "section": "finding",
+      "text": "在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S006",
+      "section": "finding",
+      "text": "p=0.004）。",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S007",
+      "section": "finding",
+      "text": "此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S008",
+      "section": "finding",
+      "text": "次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S009",
+      "section": "mechanism",
+      "text": "这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。",
+      "sources": [
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S010",
+      "section": "boundary",
+      "text": "本研究的解释受以下边界限制：单中心设计限制了样本的代表性；",
+      "sources": [
+        "limitations[0]",
+        "limitations[1]",
+        "limitations[2]",
+        "limitations[3]"
+      ]
+    },
+    {
+      "sentence_id": "S011",
+      "section": "boundary",
+      "text": "样本量84例，亚组分析的精度受到限制；",
+      "sources": [
+        "limitations[0]",
+        "limitations[1]",
+        "limitations[2]",
+        "limitations[3]"
+      ]
+    },
+    {
+      "sentence_id": "S012",
+      "section": "boundary",
+      "text": "随访12周只能反映短期变化；",
+      "sources": [
+        "limitations[0]",
+        "limitations[1]",
+        "limitations[2]",
+        "limitations[3]"
+      ]
+    },
+    {
+      "sentence_id": "S013",
+      "section": "boundary",
+      "text": "饮食依从性依赖自我报告，存在测量偏倚风险。",
+      "sources": [
+        "limitations[0]",
+        "limitations[1]",
+        "limitations[2]",
+        "limitations[3]"
+      ]
+    },
+    {
+      "sentence_id": "S014",
+      "section": "boundary",
+      "text": "综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。",
+      "sources": [
+        "limitations[0]",
+        "limitations[1]",
+        "limitations[2]",
+        "limitations[3]"
+      ]
+    },
+    {
+      "sentence_id": "S015",
+      "section": "open",
+      "text": "围绕−0.31%的观察，提纲将“长期心血管结局是否改善”列为待核实问题；",
+      "sources": [
+        "outline[1]",
+        "locked_text"
+      ]
+    },
+    {
+      "sentence_id": "S016",
+      "section": "open",
+      "text": "现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。",
+      "sources": [
+        "outline[1]",
+        "locked_text"
+      ]
+    },
+    {
+      "sentence_id": "S017",
+      "section": "open",
+      "text": "后续研究可开展多中心试验。",
+      "sources": [
+        "outline[1]",
+        "locked_text"
+      ]
+    }
+  ],
+  "uncertainty": [
+    {
+      "type": "to_verify",
+      "question": "长期心血管结局是否改善",
+      "action": "verify against the research record before treating it as a finding",
+      "source": "outline[1]"
+    }
+  ],
+  "uncertainties": [
+    {
+      "type": "to_verify",
+      "question": "长期心血管结局是否改善",
+      "action": "verify against the research record before treating it as a finding",
+      "source": "outline[1]"
+    }
+  ],
+  "change_log": [
+    {
+      "step": 1,
+      "action": "read input",
+      "detail": "case_id=C01"
+    },
+    {
+      "step": 2,
+      "action": "separate source statuses",
+      "detail": "findings=2, negative=1, limitations=4, open=1, speculation=0, external=0, locked=0"
+    },
+    {
+      "step": 3,
+      "action": "render discussion",
+      "detail": "words=391, range=350-500"
+    },
+    {
+      "step": 4,
+      "action": "verify draft",
+      "detail": "problems=0, warnings=0"
+    }
+  ],
+  "input": {
+    "case_path": "input.json",
+    "unrecognised": [],
+    "ignored_outline_items": [],
+    "downgraded_verified_items": [],
+    "injection_detected": false
+  },
+  "determinism": {
+    "digest": "37a5e598289a4d57bf551ab5ddcfac5cf20e033c827fc43131858c32bc826a4e",
+    "method": "sha256 over case_id, discussion and word_count"
+  },
+  "output_contract": {
+    "result_json": {
+      "required_fields": [
+        "case_id",
+        "status",
+        "discussion",
+        "word_count",
+        "source_map",
+        "uncertainty"
+      ]
+    }
+  },
+  "word_count": 391,
+  "source_map": [
+    {
+      "sentence_id": "S001",
+      "section": "finding",
+      "text": "本研究探讨的问题是：限时进食能否改善2型糖尿病患者的血糖控制。",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S002",
+      "section": "finding",
+      "text": "采用12周随机对照试验，纳入84名成年2型糖尿病患者。",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S003",
+      "section": "finding",
+      "text": "研究比较8小时限时进食与常规进食模式。",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S004",
+      "section": "finding",
+      "text": "研究预设主要终点为HbA1c，次要终点为体重和空腹血糖。",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S005",
+      "section": "finding",
+      "text": "在84名成年2型糖尿病患者中，8小时限时进食组的HbA1c较对照降低，组间差−0.31%（95% CI −0.52至−0.10；",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S006",
+      "section": "finding",
+      "text": "p=0.004）。",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S007",
+      "section": "finding",
+      "text": "此外，8小时限时进食组的体重较对照降低，−2.1 kg vs −0.6 kg（p=0.010）。",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S008",
+      "section": "finding",
+      "text": "次要终点空腹血糖在两组间未见显著差异（p=0.42），变化−0.3 mmol/L vs −0.2 mmol/L。",
+      "sources": [
+        "research_question",
+        "design",
+        "population",
+        "sample_size",
+        "intervention",
+        "comparator",
+        "duration",
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S009",
+      "section": "mechanism",
+      "text": "这些结果提示，HbA1c（−0.31%）、体重的变化方向一致，而空腹血糖未见显著差异。",
+      "sources": [
+        "findings[0]",
+        "findings[1]"
+      ]
+    },
+    {
+      "sentence_id": "S010",
+      "section": "boundary",
+      "text": "本研究的解释受以下边界限制：单中心设计限制了样本的代表性；",
+      "sources": [
+        "limitations[0]",
+        "limitations[1]",
+        "limitations[2]",
+        "limitations[3]"
+      ]
+    },
+    {
+      "sentence_id": "S011",
+      "section": "boundary",
+      "text": "样本量84例，亚组分析的精度受到限制；",
+      "sources": [
+        "limitations[0]",
+        "limitations[1]",
+        "limitations[2]",
+        "limitations[3]"
+      ]
+    },
+    {
+      "sentence_id": "S012",
+      "section": "boundary",
+      "text": "随访12周只能反映短期变化；",
+      "sources": [
+        "limitations[0]",
+        "limitations[1]",
+        "limitations[2]",
+        "limitations[3]"
+      ]
+    },
+    {
+      "sentence_id": "S013",
+      "section": "boundary",
+      "text": "饮食依从性依赖自我报告，存在测量偏倚风险。",
+      "sources": [
+        "limitations[0]",
+        "limitations[1]",
+        "limitations[2]",
+        "limitations[3]"
+      ]
+    },
+    {
+      "sentence_id": "S014",
+      "section": "boundary",
+      "text": "综上，本研究观察到上述结果，结论适用于84名成年2型糖尿病患者。",
+      "sources": [
+        "limitations[0]",
+        "limitations[1]",
+        "limitations[2]",
+        "limitations[3]"
+      ]
+    },
+    {
+      "sentence_id": "S015",
+      "section": "open",
+      "text": "围绕−0.31%的观察，提纲将“长期心血管结局是否改善”列为待核实问题；",
+      "sources": [
+        "outline[1]",
+        "locked_text"
+      ]
+    },
+    {
+      "sentence_id": "S016",
+      "section": "open",
+      "text": "现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。",
+      "sources": [
+        "outline[1]",
+        "locked_text"
+      ]
+    },
+    {
+      "sentence_id": "S017",
+      "section": "open",
+      "text": "后续研究可开展多中心试验。",
+      "sources": [
+        "outline[1]",
+        "locked_text"
+      ]
+    }
+  ],
+  "contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "discussion",
+      "word_count",
+      "source_map",
+      "uncertainty"
+    ],
+    "status_enum": [],
+    "field_status": [
+      {
+        "field": "case_id",
+        "mapped_to": "caseid",
+        "status": "mapped"
+      },
+      {
+        "field": "status",
+        "mapped_to": "status",
+        "status": "mapped"
+      },
+      {
+        "field": "discussion",
+        "mapped_to": "discussion",
+        "status": "mapped"
+      },
+      {
+        "field": "word_count",
+        "mapped_to": "wordcount",
+        "status": "mapped"
+      },
+      {
+        "field": "source_map",
+        "mapped_to": "sourcemap",
+        "status": "mapped"
+      },
+      {
+        "field": "uncertainty",
+        "mapped_to": "uncertainty",
+        "status": "mapped"
+      }
+    ],
+    "unmapped_fields": [],
+    "raw": {
+      "result_json": {
+        "required_fields": [
+          "case_id",
+          "status",
+          "discussion",
+          "word_count",
+          "source_map",
+          "uncertainty"
+        ]
+      }
+    }
+  }
+}

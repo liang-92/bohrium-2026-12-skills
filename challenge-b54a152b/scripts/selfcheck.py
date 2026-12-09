@@ -1,8 +1,9 @@
 """Delivery gate for the discussion-drafting skill.
 
-Exit 0 only when the result is structurally complete and either the body passes
-`verify.py` or the result is a documented `unable` with an empty body. Also
-checks the word count, locked text, and that no local absolute path leaked.
+Exit 0 only when the result is structurally complete and the body passes
+`verify.py`; unreadable input still yields a non-empty partial body plus
+uncertainty. Also checks the word count, locked text, and that no local absolute
+path leaked.
 """
 
 import argparse
@@ -28,29 +29,38 @@ def check(result, case):
     if result.get("case_id") != case.get("case_id"):
         problems.append({"code": "case_id_mismatch",
                          "message": "result case_id %r != input %r" % (result.get("case_id"), case.get("case_id"))})
-    if result.get("status") not in ("success", "partial", "unable"):
+    if result.get("status") not in ("success", "partial"):
         problems.append({"code": "bad_status", "message": "unexpected status %r" % result.get("status")})
+    if result.get("status_code") == "draft_rejected":
+        gate = result.get("draft_gate") or {}
+        if gate.get("marker") != "rejected_draft" or not gate.get("problems"):
+            problems.append({"code": "draft_gate_missing",
+                             "message": "draft_rejected result lacks rejected_draft marker or failed checks"})
 
     main = result.get("main_result") or {}
     draft = main.get("discussion") or result.get("discussion") or ""
-    unable = result.get("status") == "unable"
+    for field in ("case_id", "result", "evidence", "status", "uncertainties"):
+        if field not in result:
+            problems.append({"code": "contract_field_missing",
+                             "message": "required top-level field missing: %s" % field})
+    if result.get("result") != draft:
+        problems.append({"code": "result_alias_mismatch",
+                         "message": "top-level result is not the discussion body"})
+    if result.get("uncertainties") != result.get("uncertainty"):
+        problems.append({"code": "uncertainties_alias_mismatch",
+                         "message": "top-level uncertainties is not the uncertainty list"})
     if not draft.strip():
-        if not unable:
-            problems.append({"code": "empty_discussion", "message": "discussion body is empty"})
-    elif unable:
-        problems.append({"code": "unable_with_body",
-                         "message": "unable result must not carry a discussion body"})
+        problems.append({"code": "empty_discussion", "message": "discussion body is empty"})
     actual_words = word_count(draft)
     if main.get("word_count") != actual_words:
         problems.append({"code": "word_count_mismatch",
                          "message": "reported %r, actual %d" % (main.get("word_count"), actual_words)})
 
-    if not unable:
-        checks = verify.verify(draft, plan)
-        for problem in checks.get("problems", []):
-            problems.append({"code": "verify_" + problem.get("code", "unknown"),
-                             "message": problem.get("message", "")})
-        warnings.extend(checks.get("warnings", []))
+    checks = verify.verify(draft, plan)
+    for problem in checks.get("problems", []):
+        problems.append({"code": "verify_" + problem.get("code", "unknown"),
+                         "message": problem.get("message", "")})
+    warnings.extend(checks.get("warnings", []))
 
     if result.get("status") == "success" and not main.get("source_map"):
         problems.append({"code": "source_map_empty",

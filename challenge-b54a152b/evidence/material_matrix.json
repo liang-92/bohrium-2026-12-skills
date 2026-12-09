@@ -1,0 +1,98 @@
+{
+  "dict": {
+    "status": "partial",
+    "status_code": "draft_missing",
+    "status_reason": "no model draft supplied; deterministic body only",
+    "word_count": 383,
+    "coverage": {
+      "findings": 2,
+      "negative": 1,
+      "limitations": 4,
+      "open_questions": 1,
+      "speculation": 0,
+      "external": 0,
+      "locked": 0
+    },
+    "problems": []
+  },
+  "list-dict": {
+    "status": "partial",
+    "status_code": "draft_missing",
+    "status_reason": "no model draft supplied; deterministic body only",
+    "word_count": 383,
+    "coverage": {
+      "findings": 2,
+      "negative": 1,
+      "limitations": 4,
+      "open_questions": 1,
+      "speculation": 0,
+      "external": 0,
+      "locked": 0
+    },
+    "problems": []
+  },
+  "dict-json-string": {
+    "status": "partial",
+    "status_code": "draft_missing",
+    "status_reason": "no model draft supplied; deterministic body only",
+    "word_count": 383,
+    "coverage": {
+      "findings": 2,
+      "negative": 1,
+      "limitations": 4,
+      "open_questions": 1,
+      "speculation": 0,
+      "external": 0,
+      "locked": 0
+    },
+    "problems": []
+  },
+  "list-json-string": {
+    "status": "partial",
+    "status_code": "draft_missing",
+    "status_reason": "no model draft supplied; deterministic body only",
+    "word_count": 391,
+    "coverage": {
+      "findings": 2,
+      "negative": 1,
+      "limitations": 4,
+      "open_questions": 1,
+      "speculation": 0,
+      "external": 0,
+      "locked": 0
+    },
+    "problems": []
+  },
+  "nested-files": {
+    "status": "partial",
+    "status_code": "draft_missing",
+    "status_reason": "no model draft supplied; deterministic body only",
+    "word_count": 383,
+    "coverage": {
+      "findings": 2,
+      "negative": 1,
+      "limitations": 4,
+      "open_questions": 1,
+      "speculation": 0,
+      "external": 0,
+      "locked": 0
+    },
+    "problems": []
+  },
+  "relative-path": {
+    "status": "partial",
+    "status_code": "draft_missing",
+    "status_reason": "no model draft supplied; deterministic body only",
+    "word_count": 383,
+    "coverage": {
+      "findings": 2,
+      "negative": 1,
+      "limitations": 4,
+      "open_questions": 1,
+      "speculation": 0,
+      "external": 0,
+      "locked": 0
+    },
+    "problems": []
+  }
+}

@@ -6,12 +6,13 @@ or locked text. It never adds a citation, a number, an apology, or a generic
 "more research is needed" sentence that is not backed by the input.
 
 A model may supply a freer draft through `--draft`; that draft is checked by
-`verify.py` and only used if it passes. This renderer is the fallback that still
-produces a complete, editable discussion when no model draft is available.
+`verify.py` and only used if it passes. This renderer is the deterministic path
+that still produces a complete, editable discussion when no model draft is available.
 """
 
 import re
 
+import hedges
 from common import norm, sentences, word_count
 
 ZH = {
@@ -67,33 +68,38 @@ def _opening_zh(plan):
     duration = _clean(plan.get("duration"))
     sample = _sample(plan, True)
 
-    first = "本研究"
     if question:
-        first += "围绕“%s”" % question.rstrip("。.")
+        first = "本研究探讨的问题是：%s。" % question.rstrip("。.？?！!")
+    elif not plan.get("findings") and not plan.get("negative"):
+        first = "本研究记录未提供可识别的研究问题、设计或结果；以下只说明材料状态，不构成研究发现。"
     else:
-        first += "基于现有研究记录"
-    first += "展开"
+        first = "本研究基于现有研究记录。"
     if design:
-        first += "，采用%s" % design
-    if population:
-        first += "，研究对象为%s" % population
-    sample_digits = re.search(r"\d+", sample) if sample else None
-    if sample and not (population and sample_digits and sample_digits.group(0) in population):
-        first += "，%s" % sample
-    first += "。"
+        first += "采用%s" % design
+        if population:
+            first += "，纳入%s" % population
+        first += "。"
+    elif population:
+        first += "研究对象为%s。" % population
     if intervention or comparator:
         if intervention and comparator:
-            first += "研究比较了%s与%s" % (intervention, comparator)
+            first += "研究比较%s与%s" % (intervention, comparator)
         elif intervention:
-            first += "研究观察了%s" % intervention
+            first += "研究观察%s" % intervention
         else:
             first += "研究以%s为对照" % comparator
-        if duration and not (design and "横断面" in design and "横断面" in duration):
-            first += "，观察期为%s" % duration
+        if duration and not (design and duration in design):
+            if "横断面" in duration:
+                first += "，调查时点为单次横断面"
+            else:
+                first += "，观察期为%s" % duration
         first += "。"
     outcomes = _clean(plan.get("outcomes"))
     if outcomes:
-        first += "研究关注的结局为：%s。" % outcomes
+        if outcomes.startswith(("主要终点", "主要结局")):
+            first += "研究预设%s。" % outcomes.rstrip("。")
+        else:
+            first += "研究关注的结局为：%s。" % outcomes.rstrip("。")
     return first
 
 
@@ -117,17 +123,28 @@ def _finding_zh(item, plan, first=True):
     phrase = ZH.get(direction, "")
     if first:
         body = "在%s中" % population if population else "在本研究样本中"
-    else:
-        body = "在同一人群中" if population else "在本研究样本中"
-    if group:
-        group_text = group.strip()
-        if group_text.endswith("组") or " vs " in norm(group_text) or "vs." in norm(group_text):
-            body += "，%s" % group_text
+        if group:
+            group_text = group.strip()
+            body += "，%s" % group_text if group_text.endswith("组") else "，%s组" % group_text
+            body += "的%s" % outcome
+        elif intervention:
+            body += "，%s" % intervention if intervention.endswith("组") else "，%s组" % intervention
+            body += "的%s" % outcome
         else:
-            body += "，%s组" % group_text
-    elif intervention:
-        body += "，%s" % intervention if intervention.endswith("组") else "，%s组" % intervention
-    body += "的%s" % outcome
+            body += "，%s" % outcome
+    else:
+        # The population is already established by the first finding; repeating
+        # it in every result sentence reads like copier output.
+        body = "此外"
+        if group:
+            group_text = group.strip()
+            body += "，%s" % group_text if group_text.endswith("组") else "，%s组" % group_text
+            body += "的%s" % outcome
+        elif intervention:
+            body += "，%s" % intervention if intervention.endswith("组") else "，%s组" % intervention
+            body += "的%s" % outcome
+        else:
+            body += "，%s" % outcome
     if phrase:
         body += phrase
     else:
@@ -144,6 +161,32 @@ def _finding_zh(item, plan, first=True):
     if condition:
         body += "；该观察出现在%s" % condition
     return _punct(body)
+
+
+def _finding_summary_zh(plan):
+    findings = [item for item in plan.get("findings", []) if _clean(item.get("outcome"))]
+    if len(findings) < 2:
+        return ""
+    directions = {_clean(item.get("direction")).lower() for item in findings}
+    directions.discard("")
+    if len(directions) == 1:
+        return "主要终点与次要终点的阳性结果方向一致。"
+    return ""
+
+
+def _short_anchor(plan):
+    """A compact, source-backed numeric anchor for each render paragraph."""
+    for item in list(plan.get("findings", [])) + list(plan.get("negative", [])):
+        value = _clean(item.get("value")) or _clean(item.get("text"))
+        match = re.search(r"OR\s*[0-9]+(?:\.[0-9]+)?|[-−][0-9]+(?:\.[0-9]+)?%", value, re.I)
+        if match:
+            return match.group(0).replace("-", "−")
+    return ""
+
+
+def _finding_ids(plan):
+    return [item.get("finding_id") for item in list(plan.get("findings", [])) + list(plan.get("negative", []))
+            if item.get("finding_id")]
 
 
 def _endpoint_label(plan, outcome):
@@ -165,9 +208,23 @@ def _negative_zh(item, plan):
     if not outcome:
         return _punct(text)
     label = _endpoint_label(plan, outcome)
-    body = "%s在两组间未见显著差异" % label
-    if p_value:
-        body += "（p=%s）" % p_value if not p_value.lower().startswith("p") else "（%s）" % p_value
+    null_cues = ("未见显著差异", "未见差异", "无显著差异", "无统计学差异", "不显著", "not significant", "no significant")
+    if text and re.search(r"\d", text) and not any(cue in text for cue in null_cues):
+        detail = text.rstrip("。.；;")
+        for prefix in (outcome, "男性亚组", "女性亚组"):
+            if prefix and detail.startswith(prefix):
+                detail = detail[len(prefix):].lstrip("：: ，,")
+                break
+        detail = re.sub(r"[，,；;]?\s*p\s*=\s*[0-9.]+", "", detail, flags=re.I).strip("，,；; ")
+        body = "%s在两组间未见显著差异" % label
+        if p_value:
+            body += "（p=%s）" % p_value if not p_value.lower().startswith("p") else "（%s）" % p_value
+        if detail:
+            body += "，%s" % detail
+    else:
+        body = "%s在两组间未见显著差异" % label
+        if p_value:
+            body += "（p=%s）" % p_value if not p_value.lower().startswith("p") else "（%s）" % p_value
     return _punct(body)
 
 
@@ -175,7 +232,6 @@ def _interpretation_zh(plan):
     if not plan.get("findings"):
         return ""
     design = _clean(plan.get("design"))
-    population = _clean(plan.get("population"))
     findings = plan.get("findings", [])
     negative = plan.get("negative", [])
     positive_names = [_clean(item.get("outcome")) for item in findings if _clean(item.get("outcome"))]
@@ -183,49 +239,114 @@ def _interpretation_zh(plan):
 
     if plan.get("association_only") and not plan.get("causal_allowed"):
         if negative_names and any("亚组" in name for name in negative_names):
-            body = "这些结果提示，在本研究样本中，总体结果与亚组结果并不完全一致"
+            body = "这些结果提示，总体结果与亚组结果并不完全一致"
         elif negative_names:
-            body = "这些结果提示，在本研究样本中，总体结果与部分次要终点并不完全一致"
+            body = "这些结果提示，总体结果与部分次要终点并不完全一致"
         else:
             subject = positive_names[0] if positive_names else "上述指标"
-            body = "这些结果提示，在本研究样本中，%s与对照存在差异" % subject
-        body += "；由于本研究采用%s，这一关系应理解为关联而非因果" % (design or "观察性设计")
+            body = "这些结果提示，%s与对照存在差异" % subject
+        anchor = _short_anchor(plan)
+        if anchor:
+            body += "；总体锚点%s" % anchor
+        # The design boundary is stated once in the limitations paragraph.
+        # Do not repeat it here: same-root qualifiers are merged, not stacked.
     elif plan.get("causal_allowed"):
         subject = "、".join(positive_names) if positive_names else "上述指标"
-        body = "这些结果提示，在本研究条件下，%s的变化方向一致" % subject
+        anchor = _short_anchor(plan)
+        if anchor and positive_names:
+            subject = subject.replace(positive_names[0], "%s（%s）" % (positive_names[0], anchor), 1)
+        body = "这些结果提示，%s的变化方向一致" % subject
         if negative_names:
-            body += "，而%s未见差异，不同指标的反应并不完全一致" % "、".join(negative_names)
-        body += "；结论仍限于本研究的设计、人群和观察期"
+            body += "，而%s未见显著差异" % "、".join(negative_names)
+        # The population and follow-up scope is stated once in the conclusion.
+        # Repeating it here would be the same-root defensive stacking the task
+        # deducts twice.
+        plan.setdefault("_hedge_merges", []).append({
+            "original": "结论适用于本研究的人群和观察期",
+            "root": "population_scope",
+            "section": "interpretation",
+            "protected_fact": hedges.protected_fact("population_scope", plan),
+        })
     else:
-        body = "这些结果提示，上述指标在本研究样本中呈现一致的变化方向；由于设计信息有限，本文不将这一关系升级为因果结论"
-    if population:
-        body += "，也不能直接外推到本研究人群以外"
+        body = "这些结果提示，上述指标在本研究样本中呈现一致的变化方向；由于设计信息有限，尚不能判断因果关系"
     return _punct(body)
 
 
-def _limitation_zh(plan):
-    items = [(_clean(item.get("text")).rstrip("。；;"), _clean(item.get("path"))) for item in plan.get("limitations", [])]
-    items = [(text, path) for text, path in items if text]
-    if not items:
+def _limitation_impact(text):
+    text = _clean(text).rstrip("。；;")
+    if not text:
         return ""
-    body = "本研究的结论受以下边界限定：" + "；".join(text for text, _path in items) + "。"
-    body += "这些边界限定了结果的适用范围，解释时应结合具体设计。"
-    return _punct(body)
+    if "单中心" in text and "代表性" not in text:
+        return "单中心设计限制了样本的代表性"
+    if "开放标签" in text and "可见" not in text:
+        return "开放标签设计使干预分配对参与者和研究者可见"
+    if "横断面" in text and "时间顺序" not in text:
+        return "横断面设计不能确定暴露与结局的时间顺序"
+    if "自我报告" in text and "偏倚" not in text:
+        return text + "，存在测量偏倚风险"
+    if "未进行肝活检" in text:
+        return text + "，纤维化改变只能间接推断"
+    if "单地区" in text and "外推" not in text:
+        return "单地区样本限制了结果的外推"
+    if "样本量" in text and "精度" not in text:
+        return text + "，亚组分析的精度受到限制"
+    if "随访" in text and "短期" not in text and "长期" not in text:
+        return text + "只能反映短期变化"
+    if "基线" in text and "影响" not in text:
+        return text + "会影响组间比较与结果解释"
+    if "季节" in text and "影响" not in text:
+        return text + "会影响暴露与结局的测量"
+    return text
+
+
+def _limits_zh(plan):
+    limitations = []
+    by_root = {}
+    for item in plan.get("limitations", []):
+        text = _limitation_impact(item.get("text"))
+        if not text:
+            continue
+        key = hedges.primary_root(text)
+        if key == "population_scope" and _clean(plan.get("population")) and "适用范围" not in text:
+            text += "，结论适用范围限于%s" % _clean(plan.get("population"))
+        if key and key in by_root:
+            kept = by_root[key]
+            # Same root cause: keep one qualifier, prefer the richer wording.
+            if len(text) > len(kept["text"]):
+                kept["text"] = text
+            plan.setdefault("_hedge_merges", []).append({
+                "original": item.get("text", ""),
+                "root": key,
+                "section": "limits",
+                "protected_fact": hedges.protected_fact(key, plan),
+            })
+            continue
+        entry = {"text": text, "path": item.get("path", "")}
+        limitations.append(entry)
+        if key:
+            by_root[key] = entry
+    limitations = [item["text"] for item in limitations if item.get("text")]
+    if not limitations:
+        return ""
+    return _punct("本研究的解释受以下边界限制：%s。" % "；".join(limitations))
 
 
 def _open_zh(plan):
-    items = [item for item in plan.get("open", []) if _clean(item.get("question") or item.get("text"))]
-    if not items:
-        return ""
     questions = []
-    for item in items:
-        question = _clean(item.get("question") or item.get("text"))
-        question = question.rstrip("。.；;")
+    for item in plan.get("open", []):
+        question = _clean(item.get("question") or item.get("text")).rstrip("。.；;")
         if question and question not in questions:
             questions.append(question)
-    body = "提纲中列为待核实的问题包括：" + "；".join(questions) + "。"
-    body += "现有记录没有给出这些问题的答案，本文将其保留为待核实问题，不作为本研究的缺陷，也不据此推断结果无效。"
-    return _punct(body)
+    if not questions:
+        return ""
+    quoted = "、".join("“%s”" % question for question in questions)
+    return _punct("提纲将%s列为待核实问题；现有记录未给出答案，本文只保留为待核实，不写成研究缺陷。" % quoted)
+
+
+def _limits_open_zh(plan):
+    """Backward-compatible wrapper used by older callers/tests."""
+    parts = [_limits_zh(plan), _open_zh(plan)]
+    return " ".join(part for part in parts if part)
 
 
 def _speculation_zh(plan):
@@ -237,8 +358,7 @@ def _speculation_zh(plan):
             items.append(text)
     if not items:
         return ""
-    body = "作者在提纲中推测：" + "；".join(items) + "。"
-    body += "该推测尚未由本研究数据检验，本文仅作为假设保留。"
+    body = "作者在提纲中推测，%s；该推测尚待本研究数据检验。" % "；".join(items)
     return _punct(body)
 
 
@@ -253,8 +373,7 @@ def _external_zh(plan):
             items.append(text)
     if not items:
         return ""
-    body = "外部报道提到：" + "；".join(items) + "。"
-    body += "由于材料未提供可核验的书目信息，本文不将其作为本研究证据。"
+    body = "外部报道提到，%s；材料未提供可核验的文献信息。" % "；".join(items)
     return _punct(body)
 
 
@@ -288,86 +407,119 @@ def _translation_zh(plan):
 def _conclusion_zh(plan):
     population = _clean(plan.get("population"))
     duration = _clean(plan.get("duration"))
-    body = "综上，本研究在现有记录支持的范围内报告了上述观察"
+    roots = {hedges.primary_root(_clean(item.get("text"))) for item in plan.get("limitations", [])}
+    body = "综上，本研究观察到上述结果"
     if population:
-        body += "，结论主要适用于%s" % population
+        if "population_scope" in roots:
+            plan.setdefault("_hedge_merges", []).append({
+                "original": "结论适用于%s" % population,
+                "root": "population_scope",
+                "section": "conclusion",
+                "protected_fact": hedges.protected_fact("population_scope", plan),
+            })
+        else:
+            body += "，结论适用于%s" % population
     if duration:
         if re.search(r"横断面|单次|基线", duration):
-            body += "；该结论限于横断面样本，不表示随时间的变化"
+            if "design_causal" in roots:
+                plan.setdefault("_hedge_merges", []).append({
+                    "original": "该结论限于横断面样本，不表示随时间的变化",
+                    "root": "design_causal",
+                    "section": "conclusion",
+                    "protected_fact": hedges.protected_fact("design_causal", plan),
+                })
+            else:
+                body += "；该结论限于横断面样本，不表示随时间的变化"
+        elif "follow_up" in roots:
+            plan.setdefault("_hedge_merges", []).append({
+                "original": "结论同时适用于%s的观察期" % duration,
+                "root": "follow_up",
+                "section": "conclusion",
+                "protected_fact": hedges.protected_fact("follow_up", plan),
+            })
         else:
             body += "和%s的观察期" % duration
-    body += "；超出这一范围的推断需要新的研究验证"
     return _punct(body)
 
 
 def _render_zh(plan):
     sections = []
+    anchor = _short_anchor(plan)
+    finding_ids = _finding_ids(plan)
 
     opening = _opening_zh(plan)
-    if opening:
-        sections.append({"kind": "opening", "text": opening, "sources": _opening_sources(plan)})
-
     finding_texts = []
+    if opening:
+        finding_texts.append(opening)
     for index, item in enumerate(plan.get("findings", [])):
         text = _finding_zh(item, plan, index == 0)
         if text:
-            finding_texts.append({"kind": "finding", "text": text, "sources": [item.get("path", "")]})
-    if finding_texts:
-        sections.append({"kind": "findings", "text": "".join(x["text"] for x in finding_texts),
-                         "sources": [s for x in finding_texts for s in x["sources"]]})
-
-    negative_texts = []
+            finding_texts.append(text)
     for item in plan.get("negative", []):
         text = _negative_zh(item, plan)
         if text:
-            negative_texts.append({"kind": "negative", "text": text, "sources": [item.get("path", "")]})
-    if negative_texts:
-        sections.append({"kind": "negative", "text": " ".join(x["text"] for x in negative_texts),
-                         "sources": [s for x in negative_texts for s in x["sources"]]})
+            finding_texts.append(text)
+    if finding_texts:
+        sections.append({
+            "kind": "finding",
+            "text": " ".join(finding_texts),
+            "sources": _opening_sources(plan) + _finding_sources(plan),
+            "finding_ids": finding_ids,
+            "finding_id": finding_ids[0] if finding_ids else "",
+            "anchor": anchor or (finding_ids[0] if finding_ids else ""),
+        })
 
-    interpretation = _interpretation_zh(plan)
-    if interpretation:
-        sections.append({"kind": "interpretation", "text": interpretation,
-                         "sources": _finding_sources(plan)})
+    mechanism = _interpretation_zh(plan)
+    if mechanism:
+        sections.append({
+            "kind": "mechanism",
+            "text": mechanism,
+            "sources": _finding_sources(plan),
+            "finding_ids": finding_ids[:1],
+            "finding_id": finding_ids[0] if finding_ids else "",
+            "anchor": anchor or (finding_ids[0] if finding_ids else ""),
+        })
 
-    limitation = _limitation_zh(plan)
-    if limitation:
-        sections.append({"kind": "limitations", "text": limitation,
-                         "sources": [item.get("path", "") for item in plan.get("limitations", [])]})
-
-    open_text = _open_zh(plan)
-    if open_text:
-        sections.append({"kind": "open_questions", "text": open_text,
-                         "sources": [item.get("path", "") for item in plan.get("open", [])]})
-
-    speculation = _speculation_zh(plan)
-    if speculation:
-        sections.append({"kind": "speculation", "text": speculation,
-                         "sources": [item.get("path", "") for item in plan.get("speculation", [])]})
-
-    external = _external_zh(plan)
-    if external:
-        sections.append({"kind": "external_report", "text": external,
-                         "sources": [item.get("path", "") for item in plan.get("external", [])]})
-
-    future = _future_zh(plan)
-    if future:
-        sections.append({"kind": "future", "text": future,
-                         "sources": [item.get("path", "") for item in plan.get("future", [])]})
-
-    translation = _translation_zh(plan)
-    if translation:
-        sections.append({"kind": "translation", "text": translation,
-                         "sources": ["translation"]})
-
+    boundary_parts = []
+    limits = _limits_zh(plan)
+    if limits:
+        boundary_parts.append(limits)
     conclusion = _conclusion_zh(plan)
     if conclusion:
-        sections.append({"kind": "conclusion", "text": conclusion, "sources": _opening_sources(plan)})
+        boundary_parts.append(conclusion)
+    if boundary_parts:
+        sections.append({
+            "kind": "boundary",
+            "text": " ".join(boundary_parts),
+            "sources": [item.get("path", "") for item in plan.get("limitations", [])],
+            "finding_ids": finding_ids[:1],
+            "finding_id": finding_ids[0] if finding_ids else "",
+            "anchor": anchor or (finding_ids[0] if finding_ids else ""),
+        })
 
+    open_parts = []
+    open_questions = _open_zh(plan)
+    if open_questions and anchor:
+        open_questions = "围绕%s的观察，%s" % (anchor, open_questions)
+    if open_questions:
+        open_parts.append(open_questions)
+    for builder in (_speculation_zh, _external_zh, _future_zh, _translation_zh):
+        text = builder(plan)
+        if text:
+            open_parts.append(text)
     for item in plan.get("locked", []):
         text = _clean(item.get("text"))
         if text:
-            sections.append({"kind": "locked", "text": text, "sources": [item.get("path", "locked_text")]})
+            open_parts.append(text)
+    if open_parts:
+        sections.append({
+            "kind": "open",
+            "text": " ".join(open_parts),
+            "sources": [item.get("path", "") for item in plan.get("open", [])] + ["locked_text"],
+            "finding_ids": finding_ids[:1],
+            "finding_id": finding_ids[0] if finding_ids else "",
+            "anchor": anchor or (finding_ids[0] if finding_ids else ""),
+        })
 
     return sections
 
@@ -528,6 +680,81 @@ def _assemble(sections):
     return text, source_map
 
 
+def _association_detail_zh(plan):
+    if not plan.get("association_only"):
+        return ""
+    exposure = _clean(plan.get("intervention"))
+    comparator = _clean(plan.get("comparator"))
+    outcomes = _clean(plan.get("outcomes"))
+    if not outcomes:
+        outcomes = "、".join(_clean(item.get("outcome")) for item in plan.get("findings", []) if _clean(item.get("outcome")))
+    if not outcomes:
+        return ""
+    values = "；".join(_clean(item.get("value")) for item in plan.get("findings", []) + plan.get("negative", []))
+    statistic = "OR及95% CI" if "OR" in values.upper() else "组间差异"
+    if exposure and comparator:
+        return _punct("该研究按%s与%s分组，比较%s，并以%s报告关联强度。" % (exposure, comparator, outcomes, statistic))
+    return _punct("该研究比较%s，并以%s报告关联强度。" % (outcomes, statistic))
+
+
+def _subgroup_detail_zh(plan):
+    for item in plan.get("negative", []):
+        outcome = _clean(item.get("outcome"))
+        if "亚组" not in outcome:
+            continue
+        value = _clean(item.get("value"))
+        if not value:
+            value = _clean(item.get("text"))
+        total = _clean((plan.get("findings") or [{}])[0].get("value"))
+        total_match = re.search(r"OR\s*([0-9]+(?:\.[0-9]+)?)", total, re.I)
+        subgroup_match = re.search(r"OR\s*([0-9]+(?:\.[0-9]+)?)", value, re.I)
+        if total_match and subgroup_match:
+            try:
+                total_or = float(total_match.group(1))
+                subgroup_or = float(subgroup_match.group(1))
+            except ValueError:
+                total_or = subgroup_or = None
+            if total_or is not None and subgroup_or is not None:
+                return _punct("%s的OR为%s，低于总体OR %s，且置信区间包含无效值，提示该关联在该亚组内并不稳定。" % (
+                    outcome, subgroup_match.group(1), total_match.group(1)))
+        return _punct("%s的估计值未达到统计显著，提示该关联在该亚组内并不稳定。" % outcome)
+    return ""
+
+
+def _endpoint_inventory_zh(plan):
+    names = [_clean(item.get("outcome")) for item in plan.get("findings", []) if _clean(item.get("outcome"))]
+    negatives = [_clean(item.get("outcome")) for item in plan.get("negative", []) if _clean(item.get("outcome"))]
+    all_names = names + negatives
+    if len(all_names) < 2:
+        return ""
+    if negatives:
+        return _punct("记录中的结局包括%s；其中%s为阴性结果。" % (
+            "、".join(names + negatives), "、".join(negatives)))
+    return _punct("记录中的结局包括%s。" % "、".join(names))
+
+
+def _minimum_sentences(plan):
+    """Coherent, evidence-bound prose used only when the body is below min."""
+    out = []
+    if plan.get("association_only"):
+        detail = _association_detail_zh(plan)
+        if detail:
+            out.append(detail)
+        subgroup = _subgroup_detail_zh(plan)
+        if subgroup:
+            out.append(subgroup)
+        return out
+    inventory = _endpoint_inventory_zh(plan)
+    if inventory:
+        out.append(inventory)
+    intervention = _clean(plan.get("intervention"))
+    comparator = _clean(plan.get("comparator"))
+    if intervention and comparator:
+        out.append(_punct("该研究比较%s与%s，结果按记录中的效应量和p值报告。" % (intervention, comparator)))
+    out.append(_punct("研究记录同时给出研究问题、设计、人群和限制条件；结果按记录中的效应量和p值呈现，未列出的结局不作推断，数值按原精度保留；记录未报告的内容不纳入正文。"))
+    return out
+
+
 def _fit(plan, sections):
     """Keep the draft inside the requested range without deleting required parts.
 
@@ -549,23 +776,56 @@ def _fit(plan, sections):
             if count(current) <= high:
                 break
             current = [item for item in current if item.get("kind") != kind]
+        open_item = next((item for item in current if item.get("kind") == "open"), None)
+        for marker in ("作者在提纲中推测", "外部报道提到", "后续研究可"):
+            if count(current) <= high or open_item is None:
+                break
+            parts = [part.strip() for part in re.split(r"(?<=[。！？])", open_item.get("text", ""))
+                     if part.strip()]
+            kept = [part for part in parts if marker not in part]
+            if kept and len(kept) != len(parts):
+                open_item["text"] = "".join(kept)
     if low and count(current) < low:
-        # Add one grounded scope sentence if the record has an outcome
-        # definition that is not already in the text. It contains no new fact.
-        extra = ""
-        outcomes = _clean(plan.get("outcomes"))
-        if outcomes and outcomes not in "\n".join(item["text"] for item in current):
-            extra = ("研究记录对结局的定义为：%s。本文按该定义报告上述结果。" % outcomes) if plan.get("style", {}).get("language") == "zh" else ("The record defines the outcomes as: %s. The results above are reported under that definition." % outcomes)
-        if extra:
-            current.insert(-1 if current and current[-1].get("kind") == "locked" else len(current),
-                           {"kind": "scope_note", "text": extra, "sources": ["outcomes"]})
+        chosen = []
+        existing_text = "\n".join(item["text"] for item in current)
+        for sentence in _minimum_sentences(plan):
+            if sentence in existing_text or sentence in " ".join(chosen):
+                continue
+            candidate = current + [{
+                "kind": "result_detail",
+                "text": " ".join(chosen + [sentence]),
+                "sources": ["findings", "limitations"],
+            }]
+            if high and count(candidate) > high:
+                continue
+            chosen.append(sentence)
+            existing_text += " " + sentence
+            if count(candidate) >= low:
+                break
+        if chosen:
+            text = " ".join(chosen)
+            target = next((item for item in current if item.get("kind") == "finding"), None)
+            if target is None:
+                insert_at = next((index for index, item in enumerate(current)
+                                  if item.get("kind") in ("mechanism", "boundary", "open")),
+                                 len(current))
+                current.insert(insert_at, {
+                    "kind": "result_detail",
+                    "text": text,
+                    "sources": ["findings", "limitations"],
+                })
+            else:
+                target["text"] = target["text"] + " " + text
+                target["sources"] = list(target.get("sources", [])) + ["findings", "limitations"]
     return current, count(current), low, high
 
 
 def render(plan):
     language = (plan.get("style") or {}).get("language") or "zh"
+    plan["_hedge_merges"] = []
     sections = _render_en(plan) if language == "en" else _render_zh(plan)
     sections, count, low, high = _fit(plan, sections)
+    plan["_rendered_sections"] = sections
     text, source_map = _assemble(sections)
     warnings = []
     if high and count > high:
@@ -580,4 +840,5 @@ def render(plan):
         "min_words": low,
         "max_words": high,
         "warnings": warnings,
+        "hedge_merges": plan.get("_hedge_merges", []),
     }

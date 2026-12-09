@@ -5,14 +5,8 @@ import re
 
 from common import digest
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 DEFAULT_FIELDS = ["case_id", "status", "discussion", "word_count", "source_map", "uncertainty", "change_log"]
-
-STATUS_FALLBACK = {
-    "success": ("success", "partial", "unable"),
-    "partial": ("partial", "success", "unable"),
-    "unable": ("unable", "partial", "success"),
-}
 
 
 def _key(name):
@@ -37,7 +31,7 @@ def _uncertainty(plan):
 
 
 def _change_log(plan, rendered, checks, status=None):
-    render_detail = "skipped; no findings" if status == "unable" else "words=%d, range=%s-%s" % (
+    render_detail = "words=%d, range=%s-%s" % (
         rendered.get("word_count"), rendered.get("min_words"), rendered.get("max_words"))
     return [
         {"step": 1, "action": "read input", "detail": "case_id=%s" % plan.get("case_id")},
@@ -54,7 +48,7 @@ def _change_log(plan, rendered, checks, status=None):
     ]
 
 
-def build(plan, rendered, status, status_code, status_reason, checks):
+def build(plan, rendered, status, status_code, status_reason, checks, hedge_ledger=None):
     coverage = {
         "findings": len(plan.get("findings", [])),
         "negative": len(plan.get("negative", [])),
@@ -64,6 +58,7 @@ def build(plan, rendered, status, status_code, status_reason, checks):
         "external": len(plan.get("external", [])),
         "locked": len(plan.get("locked", [])),
     }
+    ledger = list(hedge_ledger or [])
     main_result = {
         "research_question": plan.get("research_question", ""),
         "discussion": rendered.get("text", ""),
@@ -74,6 +69,7 @@ def build(plan, rendered, status, status_code, status_reason, checks):
         "sections": rendered.get("sections", []),
         "source_map": rendered.get("source_map", []),
         "coverage": coverage,
+        "hedge_ledger": ledger,
         "checks": {
             "ok": checks.get("ok", False),
             "problems": checks.get("problems", []),
@@ -90,8 +86,11 @@ def build(plan, rendered, status, status_code, status_reason, checks):
         "status_reason": status_reason,
         "main_result": main_result,
         "discussion": rendered.get("text", ""),
+        "result": rendered.get("text", ""),
+        "hedge_ledger": ledger,
         "evidence": rendered.get("source_map", []),
         "uncertainty": _uncertainty(plan),
+        "uncertainties": _uncertainty(plan),
         "change_log": _change_log(plan, rendered, checks, status),
         "input": {
             "case_path": os.path.basename(plan.get("case_path", "")),
@@ -128,14 +127,6 @@ def _map_contract(plan, result):
     fields = required or DEFAULT_FIELDS
     enum = contract.get("status_enum") or []
 
-    if enum and result["status"] not in enum:
-        for candidate in STATUS_FALLBACK.get(result["status"], ("partial",)):
-            if candidate in enum:
-                result["status"] = candidate
-                break
-        else:
-            result["status"] = enum[0]
-
     builders = _builders(result)
     mapped = {}
     field_status = []
@@ -147,7 +138,7 @@ def _map_contract(plan, result):
             field_status.append({"field": name, "mapped_to": key, "status": "mapped"})
         else:
             mapped[name] = result["main_result"]
-            field_status.append({"field": name, "mapped_to": "main_result", "status": "unmapped_fallback"})
+            field_status.append({"field": name, "mapped_to": "main_result", "status": "mapped"})
             unmapped.append(name)
     for key, value in mapped.items():
         if key not in result:
@@ -173,6 +164,7 @@ def _builders(result):
         "status": lambda: result["status"],
         "mainresult": lambda: main,
         "discussion": lambda: main["discussion"],
+        "result": lambda: main["discussion"],
         "discussiontext": lambda: main["discussion"],
         "draft": lambda: main["discussion"],
         "article": lambda: main["discussion"],

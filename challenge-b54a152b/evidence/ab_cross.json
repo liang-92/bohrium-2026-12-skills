@@ -1,0 +1,132 @@
+{
+  "improve-B-on-B-examples": {
+    "case-01-basic": {
+      "returncode": 0,
+      "status": "partial",
+      "status_code": "draft_missing",
+      "word_count": 404,
+      "discussion": true,
+      "problems": []
+    },
+    "case-02-advanced": {
+      "returncode": 0,
+      "status": "partial",
+      "status_code": "draft_missing",
+      "word_count": 502,
+      "discussion": true,
+      "problems": []
+    },
+    "case-03-challenge": {
+      "returncode": 0,
+      "status": "partial",
+      "status_code": "draft_missing",
+      "word_count": 537,
+      "discussion": true,
+      "problems": []
+    }
+  },
+  "improve-B-on-A-examples": {
+    "case-01-basic": {
+      "returncode": 0,
+      "status": "partial",
+      "status_code": "draft_missing",
+      "word_count": 518,
+      "discussion": true,
+      "problems": []
+    },
+    "case-02-advanced": {
+      "returncode": 0,
+      "status": "partial",
+      "status_code": "draft_missing",
+      "word_count": 624,
+      "discussion": true,
+      "problems": []
+    },
+    "case-03-challenge": {
+      "returncode": 0,
+      "status": "partial",
+      "status_code": "draft_missing",
+      "word_count": 522,
+      "discussion": true,
+      "problems": []
+    }
+  },
+  "improve-B-on-own-examples": {
+    "case-01-basic": {
+      "returncode": 0,
+      "status": "partial",
+      "status_code": "draft_missing",
+      "word_count": 391,
+      "discussion": true,
+      "problems": []
+    },
+    "case-02-advanced": {
+      "returncode": 0,
+      "status": "partial",
+      "status_code": "draft_missing",
+      "word_count": 499,
+      "discussion": true,
+      "problems": []
+    },
+    "case-03-challenge": {
+      "returncode": 0,
+      "status": "partial",
+      "status_code": "draft_missing",
+      "word_count": 522,
+      "discussion": true,
+      "problems": []
+    }
+  },
+  "old-B-on-improve-examples": {
+    "case-01-basic": {
+      "returncode": 0,
+      "status": "success",
+      "status_code": "complete",
+      "word_count": 377,
+      "discussion": true,
+      "problems": []
+    },
+    "case-02-advanced": {
+      "returncode": 0,
+      "status": "success",
+      "status_code": "complete",
+      "word_count": 466,
+      "discussion": true,
+      "problems": []
+    },
+    "case-03-challenge": {
+      "returncode": 0,
+      "status": "success",
+      "status_code": "complete_with_notes",
+      "word_count": 527,
+      "discussion": true,
+      "problems": []
+    }
+  },
+  "fix-A-on-improve-examples": {
+    "case-01-basic": {
+      "returncode": 0,
+      "status": "success",
+      "status_code": "complete",
+      "word_count": 486,
+      "discussion": true,
+      "problems": []
+    },
+    "case-02-advanced": {
+      "returncode": 0,
+      "status": "success",
+      "status_code": "complete",
+      "word_count": 427,
+      "discussion": true,
+      "problems": []
+    },
+    "case-03-challenge": {
+      "returncode": 0,
+      "status": "success",
+      "status_code": "complete_with_notes",
+      "word_count": 525,
+      "discussion": true,
+      "problems": []
+    }
+  }
+}

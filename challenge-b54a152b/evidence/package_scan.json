@@ -1,0 +1,17 @@
+{
+  "files_excluding_scan": 49,
+  "bytes_excluding_scan": 635739,
+  "max_file": {
+    "path": "evidence/case-audit.json",
+    "bytes": 80009
+  },
+  "over_500kb": [],
+  "binary": [],
+  "absolute_path_hits": [],
+  "limits": {
+    "files": 50,
+    "single_file_bytes": 512000,
+    "total_bytes": 2097152
+  },
+  "pass": true
+}

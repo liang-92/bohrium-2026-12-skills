@@ -248,19 +248,143 @@ def _range_from_task(text):
     return None, None
 
 
-def _material_paths(root):
-    for key in ("materials", "material_files", "resource_files", "attachments"):
-        value = root.get(key)
-        if isinstance(value, str) and value.strip():
-            return [value.strip()]
-        if isinstance(value, list):
-            return [item.strip() for item in value if isinstance(item, str) and item.strip()]
-        if isinstance(value, dict):
-            for inner in ("files", "paths", "items"):
-                nested = value.get(inner)
-                if isinstance(nested, list):
-                    return [item.strip() for item in nested if isinstance(item, str) and item.strip()]
+def _is_path(text):
+    text = str(text or "").strip()
+    if not text or "\n" in text:
+        return False
+    stripped = text.lstrip()
+    if stripped.startswith(("{", "[", "#")):
+        return False
+    if len(text) > 240:
+        return False
+    return bool(re.search(r"(?:^|[/\\])[^/\\]+\.(?:json|md|txt|csv|yaml|yml)$", text, re.I)) \
+        or bool(re.search(r"^(?:materials?|resources?|inputs?)/", text, re.I))
+
+
+def _material_values(root):
+    """Collect every `materials`-like value anywhere in the input tree."""
+    values = []
+    seen = set()
+    queue = [(root, 0)]
+    while queue:
+        view, depth = queue.pop(0)
+        if depth > 6 or view in (None, "", [], {}):
+            continue
+        if isinstance(view, dict):
+            for key, value in view.items():
+                low = str(key).lower()
+                if low in ("materials", "material_files", "resource_files", "attachments"):
+                    if value not in (None, "", [], {}):
+                        marker = id(value)
+                        if marker not in seen:
+                            seen.add(marker)
+                            values.append(value)
+                        if isinstance(value, (dict, list)):
+                            queue.append((value, depth + 1))
+                    continue
+                if isinstance(value, (dict, list)):
+                    queue.append((value, depth + 1))
+        elif isinstance(view, list):
+            for value in view:
+                if isinstance(value, (dict, list)):
+                    queue.append((value, depth + 1))
+    return values
+
+
+def _material_paths_from(value, depth=0):
+    """Return file paths from a string/list/dict materials declaration."""
+    if depth > 4 or value in (None, "", [], {}):
+        return []
+    if isinstance(value, str):
+        return [value.strip()] if _is_path(value) else []
+    if isinstance(value, list):
+        paths = []
+        for item in value:
+            if isinstance(item, str):
+                if _is_path(item):
+                    paths.append(item.strip())
+            elif isinstance(item, dict):
+                inline = any(
+                    item.get(key) not in (None, "", [], {})
+                    for key in ("content", "text", "data", "json", "record", "body", "value")
+                )
+                if not inline:
+                    for key in ("path", "file", "filename", "name", "src", "source"):
+                        candidate = item.get(key)
+                        if isinstance(candidate, str) and _is_path(candidate):
+                            paths.append(candidate.strip())
+                            break
+                for key in ("files", "paths", "items"):
+                    if key in item:
+                        paths.extend(_material_paths_from(item[key], depth + 1))
+        return paths
+    if isinstance(value, dict):
+        paths = []
+        for key, item in value.items():
+            if str(key).lower() in ("files", "paths", "items"):
+                paths.extend(_material_paths_from(item, depth + 1))
+            elif isinstance(item, str) and _is_path(item):
+                paths.append(item.strip())
+        return paths
     return []
+
+
+def _inline_materials_from(value, prefix="material", depth=0):
+    """Flatten inline material content from dict/list/JSON-string shapes."""
+    if depth > 5 or value in (None, "", [], {}):
+        return []
+    entries = []
+
+    def add(name, content):
+        if content in (None, "", [], {}):
+            return
+        entries.append((str(name or prefix), content))
+
+    if isinstance(value, dict):
+        for key, item in value.items():
+            low = str(key).lower()
+            if low in ("files", "paths", "items"):
+                entries.extend(_inline_materials_from(item, prefix, depth + 1))
+            elif isinstance(item, (dict, list)):
+                add(key, item)
+            elif isinstance(item, str) and (item.strip().startswith(("{", "[")) or "\n" in item or not _is_path(item)):
+                add(key, item)
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            if isinstance(item, (dict, list)):
+                if isinstance(item, dict):
+                    name = item.get("name") or item.get("path") or item.get("filename") or item.get("id") or "%s-%d" % (prefix, index)
+                    content = None
+                    for key in ("content", "text", "data", "json", "record", "body", "value"):
+                        if key in item and item[key] not in (None, "", [], {}):
+                            content = item[key]
+                            break
+                    if content is not None:
+                        add(name, content)
+                    else:
+                        entries.extend(_inline_materials_from(item, str(name), depth + 1))
+                else:
+                    add("%s-%d" % (prefix, index), item)
+            elif isinstance(item, str) and (item.strip().startswith(("{", "[")) or "\n" in item or not _is_path(item)):
+                add("%s-%d" % (prefix, index), item)
+    elif isinstance(value, str):
+        add(prefix, value)
+    return entries
+
+
+def _inline_materials(root):
+    """Yield (name, content) for materials embedded anywhere in input.json."""
+    entries = []
+    seen = set()
+    for index, value in enumerate(_material_values(root)):
+        for name, content in _inline_materials_from(value, "material-%d" % index):
+            marker = (str(name), json.dumps(content, ensure_ascii=False, sort_keys=True, default=str)
+                      if isinstance(content, (dict, list)) else str(content))
+            if marker in seen:
+                continue
+            seen.add(marker)
+            entries.append((name, content))
+    return entries
 
 
 def _safe_material_path(input_dir, relative):
@@ -364,52 +488,132 @@ def _load_materials(input_dir, root):
     limitations = []
     text_parts = []
     missing = []
-    seen = set()
-    for relative in _material_paths(root):
-        path = _safe_material_path(input_dir, relative)
-        if not path or path in seen:
-            continue
-        seen.add(path)
-        if not os.path.exists(path):
-            missing.append(relative)
-            continue
-        suffix = os.path.splitext(path)[1].lower()
-        if suffix == ".json":
-            try:
-                data = read_json(path)
-            except Exception:
-                missing.append(relative + " (unreadable JSON)")
+    seen_paths = set()
+    seen_nodes = set()
+
+    def add_finding(item, path, negative=False):
+        got = _finding(item, len(findings) + len(limitations) + len(outline), path)
+        if got and got["text"]:
+            if negative:
+                got["kind"] = "negative"
+                got["significant"] = False
+            findings.append(got)
+
+    def add_limitation(item, path):
+        got = _limitation(item, len(limitations), path)
+        if got and got["text"]:
+            limitations.append(got)
+
+    def add_outline(item, path):
+        got = _outline_item(item, len(outline), path)
+        if got and (got["text"] or got["question"]):
+            outline.append(got)
+
+    def walk(node, path, depth=0):
+        if depth > 7 or node in (None, "", [], {}):
+            return
+        if isinstance(node, dict):
+            marker = id(node)
+            if marker in seen_nodes:
+                return
+            seen_nodes.add(marker)
+            if any(key in node for key in ("research_question", "study_design", "design", "population",
+                                           "findings", "limitations", "negative_findings", "outcomes")):
+                views.append({"research_record": node})
+            views.append(node)
+            for key, value in node.items():
+                low = str(key).lower()
+                if low in FINDING_KEYS and isinstance(value, (list, dict)):
+                    for index, item in enumerate(listify(value)):
+                        add_finding(item, "%s.%s[%d]" % (path, key, index))
+                    continue
+                if low in NEGATIVE_KEYS and isinstance(value, (list, dict)):
+                    for index, item in enumerate(listify(value)):
+                        add_finding(item, "%s.%s[%d]" % (path, key, index), negative=True)
+                    continue
+                if low in LIMITATION_KEYS and isinstance(value, (list, dict)):
+                    for index, item in enumerate(listify(value)):
+                        add_limitation(item, "%s.%s[%d]" % (path, key, index))
+                    continue
+                if low in OUTLINE_KEYS and isinstance(value, (list, dict)):
+                    for index, item in enumerate(listify(value)):
+                        add_outline(item, "%s.%s[%d]" % (path, key, index))
+                    continue
+                if isinstance(value, (dict, list)):
+                    walk(value, "%s.%s" % (path, key), depth + 1)
+            if _looks_like_finding(node):
+                add_finding(node, path)
+            elif _looks_like_limitation(node):
+                add_limitation(node, path)
+            elif _looks_like_outline(node):
+                add_outline(node, path)
+        elif isinstance(node, list):
+            marker = id(node)
+            if marker in seen_nodes:
+                return
+            seen_nodes.add(marker)
+            for index, item in enumerate(node):
+                if isinstance(item, (dict, list)):
+                    walk(item, "%s[%d]" % (path, index), depth + 1)
+                elif isinstance(item, str) and item.strip():
+                    text = item.strip()
+                    low = norm(text)
+                    if re.search(r"p\s*=|\bor\s*[=:]|hr\s*[=:]|降低|升高|下降|增加|无显著|未见显著|not significant", low):
+                        add_finding(item, "%s[%d]" % (path, index))
+                    elif _status(text) != "unclassified" or "待核实" in text or "推测" in text or "外部报道" in text:
+                        add_outline(item, "%s[%d]" % (path, index))
+                    else:
+                        text_parts.append(text)
+
+    def consume_json(data, name):
+        text_parts.append(json.dumps(data, ensure_ascii=False))
+        walk(data, name)
+
+    for value in _material_values(root):
+        for relative in _material_paths_from(value):
+            path = _safe_material_path(input_dir, relative)
+            if not path or path in seen_paths:
                 continue
-            text_parts.append(json.dumps(data, ensure_ascii=False))
-            if isinstance(data, dict):
-                views.append(data)
-            elif isinstance(data, list):
-                for item in data:
-                    if not isinstance(item, dict):
-                        continue
-                    views.append(item)
-                    if _looks_like_finding(item):
-                        got = _finding(item, len(findings), relative)
-                        if got and got["text"]:
-                            findings.append(got)
-                    elif _looks_like_limitation(item):
-                        got = _limitation(item, len(limitations), relative)
-                        if got and got["text"]:
-                            limitations.append(got)
-                    elif _looks_like_outline(item):
-                        got = _outline_item(item, len(outline), relative)
-                        if got and (got["text"] or got["question"]):
-                            outline.append(got)
-        else:
-            try:
-                text = read_text(path)
-            except Exception:
-                missing.append(relative + " (unreadable text)")
+            seen_paths.add(path)
+            if not os.path.exists(path):
+                missing.append(relative)
                 continue
-            text_parts.append(text)
-            name = os.path.basename(path).lower()
-            if "outline" in name or "提纲" in name:
-                outline.extend(_markdown_outline(text, relative))
+            suffix = os.path.splitext(path)[1].lower()
+            if suffix == ".json":
+                try:
+                    data = read_json(path)
+                except Exception:
+                    missing.append(relative + " (unreadable JSON)")
+                    continue
+                consume_json(data, relative)
+            else:
+                try:
+                    text = read_text(path)
+                except Exception:
+                    missing.append(relative + " (unreadable text)")
+                    continue
+                text_parts.append(text)
+                name = os.path.basename(path).lower()
+                if "outline" in name or "提纲" in name:
+                    outline.extend(_markdown_outline(text, relative))
+
+    for name, content in _inline_materials(root):
+        if isinstance(content, (dict, list)):
+            consume_json(content, name)
+            continue
+        text = as_text(content)
+        if not text.strip():
+            continue
+        low_name = str(name).lower()
+        if low_name.endswith(".json") or text.lstrip().startswith(("{", "[")):
+            try:
+                consume_json(json.loads(text), name)
+                continue
+            except Exception:
+                pass
+        text_parts.append(text)
+        if low_name.endswith(".md") or "outline" in low_name or "提纲" in low_name or text.lstrip().startswith("#") or "待核实" in text:
+            outline.extend(_markdown_outline(text, name))
     return {
         "views": views,
         "outline": outline,
@@ -560,7 +764,9 @@ def load_case(input_dir):
         case_path = os.path.join(input_dir, candidates[0])
 
     root = read_json(case_path)
-    if not isinstance(root, dict):
+    if isinstance(root, list):
+        root = {"materials": root, "items": root}
+    elif not isinstance(root, dict):
         root = {"case": root}
     task_text = ""
     for name in ("task.md", "task.txt", "output-requirements.md"):
