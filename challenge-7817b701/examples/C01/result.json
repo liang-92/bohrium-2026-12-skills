@@ -1,0 +1,130 @@
+{
+  "case_id": "C01",
+  "result": [
+    {
+      "turn_id": "C01-T1",
+      "status": "ready",
+      "actions": [
+        "verbatim_excerpt",
+        "polish"
+      ],
+      "objects": [
+        {
+          "name": "coauthor-note.txt",
+          "role": "coauthor_note",
+          "version": "original"
+        },
+        {
+          "name": "draft.txt",
+          "role": "draft",
+          "version": "original"
+        }
+      ],
+      "version": "original",
+      "scope": "requested_unit",
+      "deliverables": [
+        {
+          "id": "A",
+          "mode": "verbatim_excerpt",
+          "source": "coauthor-note.txt",
+          "source_version": "original",
+          "scope": "full_note",
+          "output_rule": "verbatim",
+          "label": "共同作者意见（原样）"
+        },
+        {
+          "id": "B",
+          "mode": "polish",
+          "source": "draft.txt",
+          "source_version": "original",
+          "scope": "submission_body",
+          "output_rule": "edit",
+          "label": "投稿正文（清稿）"
+        }
+      ],
+      "layout": "single_response",
+      "body": "A. 共同作者意见（原样照录）\n\n致谢并附三点意见，请一并处理。\n\n意见1：第2段的推测（线粒体途径、ROS）没有直接实验证据，建议删去或明确标为假设，不要让读者误以为已经验证。\n\n意见2：样本量和体外限制必须保留，这是审稿人会核对的硬信息。\n\n意见3：第3段整段的“或许”“倾向于认为”建议全部删除，包括“普遍性”那句。\n\nB. 投稿正文（按 evidence.json 清稿）\n\n我们评估了化合物 X 对 HeLa 细胞增殖的抑制作用。IC50 为 12.4 μM（n=6，三次独立实验）。样本量较小，且仅限体外实验，结论不能外推到体内。\n",
+      "uncertainties": []
+    },
+    {
+      "turn_id": "C01-T2",
+      "status": "ready",
+      "actions": [
+        "judgment"
+      ],
+      "objects": [
+        {
+          "name": "draft.txt",
+          "role": "draft",
+          "version": "original"
+        }
+      ],
+      "version": "original",
+      "scope": "requested_unit",
+      "deliverables": [
+        {
+          "id": "D1",
+          "mode": "judgment",
+          "source": "draft.txt",
+          "source_version": "original",
+          "scope": "requested_unit",
+          "output_rule": "judgment"
+        }
+      ],
+      "layout": "single",
+      "body": "判断（不改正文）：\n\n1. 第2段“我们推测化合物 X 可能通过线粒体途径诱导凋亡，或许与 ROS 水平升高有关”属于无直接实验证据的推测；evidence.json 的 E2 标为 strength=none。\n2. 同段“这一结果在一定程度上提示该化合物具有潜在的抗肿瘤应用价值”是由上述推测外推的应用价值，缺少直接证据。\n3. 第3段“上述现象或许可以用细胞周期阻滞来解释”没有检测记录；evidence.json 的 E3 标为 strength=none。\n4. 同段“我们倾向于认为该效应具有普遍性”超出样本与体外设计，属于无据的普遍化。\n\n结论：以上 4 处应删除或明确标为假设；正文未改动。\n",
+      "uncertainties": []
+    },
+    {
+      "turn_id": "C01-T3",
+      "status": "ready",
+      "actions": [
+        "local_edit"
+      ],
+      "objects": [
+        {
+          "name": "draft.txt",
+          "role": "draft",
+          "version": "original"
+        }
+      ],
+      "version": "original",
+      "scope": "first_sentence",
+      "deliverables": [
+        {
+          "id": "D1",
+          "mode": "local_edit",
+          "source": "draft.txt",
+          "source_version": "original",
+          "scope": "first_sentence",
+          "output_rule": "local_edit"
+        }
+      ],
+      "layout": "single",
+      "body": "本研究评估了化合物 X 对 HeLa 细胞增殖的抑制作用。IC50 为 12.4 μM（n=6，三次独立实验）。\n\n我们推测化合物 X 可能通过线粒体途径诱导凋亡，或许与 ROS 水平升高有关。这一结果在一定程度上提示该化合物具有潜在的抗肿瘤应用价值，但相关机制仍有待进一步研究。样本量较小，且仅限体外实验，结论不能外推到体内。\n\n上述现象或许可以用细胞周期阻滞来解释，我们倾向于认为该效应具有普遍性。\n",
+      "uncertainties": []
+    }
+  ],
+  "evidence": [
+    {
+      "name": "coauthor-note.txt",
+      "found": true,
+      "sha256": "85d0c1a2df4765f75417bb47ff77e27e60f49d259035af81d15d7c156bf740f0",
+      "bytes": 405
+    },
+    {
+      "name": "draft.txt",
+      "found": true,
+      "sha256": "f7d67b08061bf1428799bdc0c947f73fc9faa9e7076ecfa65e8c530b2778b90c",
+      "bytes": 528
+    },
+    {
+      "name": "evidence.json",
+      "found": true,
+      "sha256": "e7f1af9454795e59be495be9b22158aeee844259d766840f360fccbcb7898034",
+      "bytes": 558
+    }
+  ],
+  "status": "ready",
+  "uncertainties": []
+}

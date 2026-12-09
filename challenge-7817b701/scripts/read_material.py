@@ -4,7 +4,7 @@
 Case materials may arrive as .docx even though the submission package itself
 must stay text-only. This reader opens the docx zip, takes word/document.xml,
 keeps paragraph breaks, and drops formatting. Text formats are read as UTF-8
-(with a GB18030 fallback for legacy Chinese files).
+(with GB18030 as the legacy-Chinese alternative).
 
 CLI
   python3 scripts/read_material.py <path> [--json]

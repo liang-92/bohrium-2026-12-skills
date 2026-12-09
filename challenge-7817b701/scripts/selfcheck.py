@@ -144,10 +144,16 @@ def check_entry() -> None:
     if not os.path.exists(github):
         warn("缺少 GITHUB_URL.txt（公开链接 5 分项）")
     else:
-        first = read_text(github).strip().splitlines()[0] if read_text(github).strip() else ""
+        lines = read_text(github).strip().splitlines()
+        first = lines[0] if lines else ""
+        placeholder = re.search(r"(?:OWNER|owner)\s*/\s*(?:REPO|repo)", first)
         if (not first.startswith("https://github.com/")
-                or "OWNER/REPO" in first or "<owner>" in first.lower()):
+                or placeholder or "<owner>" in first.lower()):
             warn("GITHUB_URL.txt 第一行还不是可用的 GitHub 链接，需主控替换")
+        elif len(lines) > 1 and lines[1].strip():
+            rel = lines[1].strip()
+            if not os.path.exists(os.path.join(ROOT, rel)):
+                warn("GITHUB_URL.txt 第二行指向的文件不在包内：%s" % rel)
 
 
 def run_cases() -> None:
@@ -501,6 +507,84 @@ def run_probes() -> None:
     stats["probes_ok"] = ok
 
 
+def run_rule_checks() -> None:
+    """Targeted checks for the 2026-12-05 boundary fixes and translation split."""
+    checks = [
+        {
+            "id": "R1",
+            "request": "Quote the following paragraph verbatim and clean it up.",
+            "attachments": ["quote.txt"],
+            "status": "ready", "actions": {"verbatim_excerpt"}, "deliverables": 1,
+        },
+        {
+            "id": "R2",
+            "request": "把引文清理一下，删掉多余内容。",
+            "attachments": ["quote.txt"],
+            "status": "ready", "actions": {"verbatim_excerpt"}, "deliverables": 1,
+        },
+        {
+            "id": "R3",
+            "request": "把改稿译成英文。",
+            "attachments": ["source.txt", "draft.txt"],
+            "status": "needs_clarification", "actions": {"clarify"}, "deliverables": 0,
+        },
+        {
+            "id": "R4",
+            "request": "把这段原样翻译成英文。",
+            "attachments": ["source.txt"],
+            "status": "ready", "actions": {"faithful_translation"}, "deliverables": 1,
+        },
+        {
+            "id": "R5",
+            "request": "请逐字翻译这一段。",
+            "attachments": ["source.txt"],
+            "status": "ready", "actions": {"faithful_translation"}, "deliverables": 1,
+        },
+        {
+            "id": "T7",
+            "request": "把引文清理一下，删掉多余内容。",
+            "attachments": ["quote.txt", "draft.txt"],
+            "status": "ready", "actions": {"verbatim_excerpt"},
+            "deliverables": 1, "object": "quote.txt",
+        },
+        {
+            "id": "T9",
+            "request": "把改稿译成英文。",
+            "attachments": ["source.txt", "draft.txt"],
+            "status": "needs_clarification", "actions": {"clarify"}, "deliverables": 0,
+        },
+        {
+            "id": "T10",
+            "request": "Quote the following paragraph verbatim and clean it up.",
+            "attachments": ["quote.txt"],
+            "status": "ready", "actions": {"verbatim_excerpt"},
+            "deliverables": 1, "object": "quote.txt",
+        },
+    ]
+    ok = 0
+    for check in checks:
+        ctx = {"case_id": "R", "turn_id": check["id"], "request": check["request"],
+               "attachments": check["attachments"]}
+        plan = boundary.build_plan(ctx)
+        deliverables = plan.get("deliverables") or []
+        object_ok = True
+        if check.get("object"):
+            object_ok = bool(deliverables) and deliverables[0].get("source") == check["object"]
+        matched = (plan.get("status") == check["status"]
+                   and set(plan.get("actions") or []) == check["actions"]
+                   and len(deliverables) == check["deliverables"]
+                   and object_ok)
+        problems = boundary.validate_plan(plan, ctx)
+        if matched and not problems:
+            ok += 1
+        else:
+            fail("规则检查 %s 失败：%s/%s/%s" % (
+                check["id"], plan.get("status"), "+".join(plan.get("actions") or []),
+                problems))
+    stats["rule_checks"] = len(checks)
+    stats["rule_checks_ok"] = ok
+
+
 def run_reader_test() -> None:
     """docx is read at runtime; the package itself must stay text-only."""
     import tempfile
@@ -691,6 +775,7 @@ def main(argv: list[str] | None = None) -> int:
     check_entry()
     run_cases()
     run_probes()
+    run_rule_checks()
     run_reader_test()
     run_guard_fixtures()
     run_negative_plans()
@@ -701,6 +786,7 @@ def main(argv: list[str] | None = None) -> int:
     print("cases: turns=%d action_ok=%d violations=%d" % (
         stats["turns"], stats["turns_ok"], stats["violations"]))
     print("probes: total=%d ok=%d" % (stats["probes"], stats["probes_ok"]))
+    print("rules: checks=%d ok=%d" % (stats["rule_checks"], stats["rule_checks_ok"]))
     print("reader: cases=%d ok=%d" % (stats["reader_cases"], stats["reader_ok"]))
     print("guard: fixtures=%d caught=%d false_alarms=%d" % (
         stats["guard_fixtures"], stats["guard_caught"], stats["false_alarms"]))

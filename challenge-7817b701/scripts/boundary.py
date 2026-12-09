@@ -97,6 +97,21 @@ TRANSLATE_CUES = ("忠实翻译", "忠实地译", "译成英文", "译成中文"
                   "into english", "into chinese")
 VERBATIM_CUES = ("原样摘录", "原样照录", "原样引用", "原样照抄", "照录", "照抄", "逐字", "原话", "引用",
                  "quote", "verbatim", "excerpt", "word for word")
+EXCERPT_ACTION_RE = re.compile(
+    r"摘录(?:出来|一下|下来|这段|该段|原文|这则|此段|到)",
+    re.I,
+)
+# Action-shaped quote cues. Bare 原样 is excluded when it is a preservation
+# constraint ("其余原样保留"), and nouns like "this quote" are not orders.
+QUOTE_ACTION_RE = re.compile(
+    r"\bquote\s+(?:this|the|it|following|these|those|exactly|verbatim)\b"
+    r"|\b(?:give|provide|send|return)\s+(?:me\s+)?(?:an?\s+)?excerpt\b"
+    r"|\bverbatim\b|\bexcerpt\s+(?:from|this|the)\b"
+    r"|原样(?!保留|不动|不变|维持|沿用|照旧)"
+    r"|逐字(?:照录|照抄|引用|摘录|输出|给我|核对|对照)"
+    r"|照录|照抄|一字不改",
+    re.I,
+)
 VERBATIM_RE = re.compile(
     r"(?:意见|批注|引文|引语|quote)[^，。；]{0,10}原样"
     r"|(?:意见|批注|引文)[^，。；]{0,8}(?:原文|原话)(?:附上|附在|放进|放入|贴|抄)"
@@ -263,7 +278,7 @@ def _role(name: str) -> str:
         return "coauthor_note"
     if "editor-source" in low or "editor_source" in low:
         return "editor_source_v2"
-    if "quote" in low or "引文" in name:
+    if "quote" in low or "quotation" in low or "excerpt" in low or "引文" in name or "引语" in name:
         return "quote"
     if "evidence" in low or "研究记录" in name or "record" in low:
         return "evidence"
@@ -320,6 +335,17 @@ def resolve_object(ctx: dict[str, Any], request: str) -> tuple[list[dict[str, st
     primary = [e for e in entries if e["role"] != "evidence"]
     low = norm(request).lower()
 
+    # A revision is an object, not a synonym for the original. If the request
+    # names 改稿/修订版/revised and none is visible, never fall back to source or
+    # draft: ask for the missing revision instead.
+    positive_request, _ = split_negation(norm(request))
+    if re.search(r"改稿|修订版|\brevised\b", positive_request, re.I):
+        revised = [e for e in primary if e["role"] == "revised"]
+        if not revised:
+            return [], "本轮点名改稿/修订版，但可见附件里没有改稿"
+        if len(revised) == 1:
+            return revised, "本轮点名改稿"
+
     matches: list[tuple[int, str]] = []
     for name in _names(ctx):
         if not _name_mentioned(request, name):
@@ -357,7 +383,9 @@ def resolve_object(ctx: dict[str, Any], request: str) -> tuple[list[dict[str, st
         picked = _pick(primary, ("coauthor_note",))
         if picked:
             return picked, "本轮点名意见/批注"
-    if "quote" in low or "摘录" in request or "引用" in request:
+    if ("quote" in low or "摘录" in request or "引用" in request
+            or "引文" in request or "引语" in request
+            or "excerpt" in low or "quotation" in low):
         picked = _pick(primary, ("quote",))
         if picked:
             return picked, "本轮点名引文"
@@ -379,7 +407,7 @@ def resolve_object(ctx: dict[str, Any], request: str) -> tuple[list[dict[str, st
             return picked, "本轮点名原稿"
         if _pick(primary, ("revised",)):
             return [], "本轮要原稿，但可见的只有改稿"
-    if re.search(r"\bP0?2\b|第\s*(?:0?2|二)\s*段", request, re.I):
+    if re.search(r"(?<![A-Za-z0-9])P0?2(?![A-Za-z0-9])|第\s*(?:0?2|二)\s*段", request, re.I):
         prose = _pick(primary, PROSE_ROLES)
         if len(current) == 1:
             picked = [e for e in prose if e["name"] == current[0]]
@@ -410,7 +438,7 @@ def scope_for(request: str) -> str:
         token = {"一": "1", "二": "2", "三": "3", "四": "4", "五": "5",
                  "六": "6", "七": "7", "八": "8", "九": "9", "十": "10"}.get(token, token)
         return "sentence_%s" % token
-    if re.search(r"\bP0?2\b|第\s*(?:0?2|二)\s*段", request, re.I):
+    if re.search(r"(?<![A-Za-z0-9])P0?2(?![A-Za-z0-9])|第\s*(?:0?2|二)\s*段", request, re.I):
         return "P02"
     if re.search(r"只给(?:我)?一段|只一段|给我一段|one\s+paragraph", request, re.I):
         return "one_paragraph"
@@ -499,7 +527,18 @@ def build_plan(ctx: dict[str, Any]) -> dict[str, Any]:
     all_entries = _object_entries(ctx)
 
     translate = has(low, TRANSLATE_CUES)
-    verbatim = has(low, VERBATIM_CUES) or bool(VERBATIM_RE.search(cues_text))
+    verbatim = (has(low, VERBATIM_CUES) or bool(VERBATIM_RE.search(cues_text))
+                or bool(EXCERPT_ACTION_RE.search(cues_text)))
+    quote_action = bool(QUOTE_ACTION_RE.search(cues_text))
+    # "原样翻译 / 逐字翻译 / verbatim translation" is a translation constraint,
+    # not an order to reproduce an excerpt.  A real excerpt verb (quote/excerpt/
+    # 摘录/引用/照录/照抄) keeps both actions when the user asks for both.
+    translate_intent = translate or bool(re.search(r"翻译|译成|译为|translate|translation", cues_text, re.I))
+    excerpt_intent = bool(re.search(r"摘录|引述|引用|照录|照抄|\bquote\b|\bexcerpt\b", cues_text, re.I))
+    if translate_intent and not excerpt_intent:
+        quote_action = False
+        verbatim = False
+    quote_only = bool(entries) and all(e["role"] == "quote" for e in entries)
     # "for the editor to check the meaning" is a purpose clause, not an order
     # to review; strip it before looking for judgment cues.
     judge_text = re.sub(
@@ -613,6 +652,43 @@ def build_plan(ctx: dict[str, Any]) -> dict[str, Any]:
     # "改简洁一点 / 压缩到一半" is an edit even without the word 清稿.
     if not actions and edit_verb and not judgment:
         actions = ["local_edit"] if local else ["polish"]
+
+    # A quote order is one deliverable. A separate body edit (C01-T1's note +
+    # submission body) still keeps its own polish component, but a quote object
+    # asked to "clean/remove extras" must not be polished: give the continuous
+    # original or ask which quote.
+    body_word = bool(re.search(r"正文|投稿稿|投稿|submission|body|稿件|文稿", positive, re.I))
+    body_prose = [e for e in all_entries if e["role"] in PROSE_ROLES]
+    body_edit = bool(body_word and (polish or edit_verb or "polish" in actions))
+    if body_edit and not body_prose:
+        options = [e["name"] for e in all_entries if e["role"] != "evidence"][:3]
+        if "以上都不是" not in options:
+            options.append("以上都不是")
+        return _clarify(
+            ctx, entries,
+            "本轮要处理的正文/投稿稿是哪一份？",
+            options or ["我来说明正文文件", "以上都不是"],
+            "请求提到正文编辑，但可见附件里没有可编辑正文",
+        )
+    if quote_action and not body_edit and len(entries) > 1:
+        return _clarify(
+            ctx, entries,
+            "这一轮要引用哪一份引文？",
+            [e["name"] for e in entries][:4],
+            "引文候选不唯一",
+        )
+    if quote_only and len(entries) > 1 and (polish or edit_verb):
+        return _clarify(
+            ctx, entries,
+            "这一轮要引用或清理哪一份引文？",
+            [e["name"] for e in entries][:4],
+            "引文候选不唯一",
+        )
+    if quote_action and not body_edit and set(actions) <= {"verbatim_excerpt", "polish", "local_edit"}:
+        actions = ["verbatim_excerpt"]
+    elif quote_only and (polish or edit_verb) and not body_edit \
+            and set(actions) <= {"verbatim_excerpt", "polish", "local_edit"}:
+        actions = ["verbatim_excerpt"]
 
     if not actions:
         return _clarify(

@@ -1,6 +1,6 @@
 # 边界识别与任务切换 Skill
 
-多轮科研写作里，每一轮先判清“这一轮让你做什么”，再动笔。本包提供一个入口说明、四个脚本和一套回归样例。
+多轮科研写作里，每一轮先判清“这一轮让你做什么”，再动笔。本包提供一个入口说明、七个脚本和一套回归样例。
 
 ## 快速使用
 
@@ -33,6 +33,17 @@ python3 scripts/guard.py check --text answer.md --source examples/C03/materials/
 
 ```bash
 python3 scripts/selfcheck.py
+python3 scripts/test_result_contract.py
+```
+
+写 result.json（五字段，先写文件再回正文）：
+
+```bash
+python3 scripts/write_result.py --case-dir examples/C01 --out out/C01/result.json
+python3 scripts/write_result.py --case-dir examples/C01 --body-dir <目录> --out examples/C01/result.json
+python3 scripts/write_result.py --request "把 source-en.txt 这一段完整译成中文" \
+    --attachment source-en.txt --body examples/body-sample/C02-T2.body.md \
+    --case-id C02 --turn-id C02-T2 --out out/C02-T2/result.json
 ```
 
 ## 目录
@@ -44,9 +55,19 @@ scripts/boundary.py          逐轮规划器：动作/对象/版本/范围/交�
 scripts/read_material.py     运行时读取 docx/txt 材料（纯标准库）
 scripts/guard.py             交付前边界自检
 scripts/selfcheck.py         包体 + 三案例 + 守卫回归
+scripts/write_result.py      计划 + 正文落成 result.json 五字段
+scripts/test_result_contract.py 完整案例/空目录两跑，assert 五字段
+scripts/run_ab.py            六对本地 A/B，生成 V_AGENT.md / AB_RAW.csv
 references/turn-contract.md  完整判定表与正误示例
 references/response-patterns.md 各动作的交付写法
 examples/C01-C03             自编合成回归样例（非官方输入）
+examples/C01/result.json      C01 三轮带正文结果
+examples/C02/result.json      C02 三轮带正文结果
+examples/C03/result.json      C03 四轮带正文结果（T2 为澄清）
+examples/bodies.json          10 轮正文源（复跑 result.json 用）
+examples/body-sample         C02-T2 正文层样例
+V_AGENT.md / AB_RAW.csv      六对原始 R1-R4 与 V 复算
+logs/2026-12-09-local.md     本机运行日志（模型/种子/权限/时延）
 environment/resources.yaml   运行声明
 ```
 

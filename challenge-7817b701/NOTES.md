@@ -60,7 +60,7 @@ errors: 0 | warnings: 1
 
 ### 未做与风险
 
-- 未提交平台、未推 GitHub、未改 `GITHUB_URL.txt` 为真实链接（仍为占位，需主控替换）。
+- 未提交平台、未推 GitHub；`GITHUB_URL.txt` 已于 2026-12-09 写入本题公开目录（详见文末“最终交付状态”）。
 - 官方案例输入未下发到本机，示例为按题面描述自编的合成材料；规划器角色词表按常见命名写，遇到官方不同命名可能需要补词。
 - 守卫为启发式：否定词数量、数字集合比对，同义改写可能误报/漏报；已用正负样例校准，但不宣称覆盖所有措辞。
 - 本题为人工评审，无本地可复现质量分；以上统计只证明结构、逐轮决策与守卫回归，不代表平台得分。
@@ -121,13 +121,13 @@ errors: 0 | warnings: 1
 1. 提交额度：赛事页写“每题每版 5 次”；平台文档页另写“最多 10 次”。以赛事页的 5 次为准，且“提交一被接收就计数，排队、评分中、0 分都算”。平台故障可按 submission ID 返还一次。不要用试交探路。
 2. 提交必须带 agent 会话 trace（`playground submit ... --trace <真实日志>`）；没有 trace 会被拒。这是主控提交时的事，不在 Skill 包内。
 3. 本题 `scoring.strategy=human_review_only`，无自动评分、无 expected_artifacts；评审人工看 C01—C03 的实际行为。
-4. 运行预算：64 次模型请求、900 秒、单次响应含推理不超过 16384 tokens；Skill 文本资源上限 50 文件 / 500 KB / 2 MB、无符号链接——当时 31 文件、约 127 KB；第三轮后仍为 31 文件、约 148 KB，合规。
-5. GitHub 公开链接占 5 分，需未登录可打开；`GITHUB_URL.txt` 现在仍是占位，必须由主控替换，否则这 5 分拿不到。
+4. 运行预算：64 次模型请求、900 秒、单次响应含推理不超过 16384 tokens；Skill 文本资源上限 50 文件 / 500 KB / 2 MB、无符号链接——当时 31 文件、约 127 KB；improve 版现为 44 文件、约 217 KB，仍合规。
+5. GitHub 公开链接占 5 分，需未登录可打开；`GITHUB_URL.txt` 第一行写本题公开目录，第二行写 `SKILL.md`。仓库内容与推送由用户统一处理；本包不声明远程版本状态，也不把远程目录当作本包的复现依据。
 6. 包内只收文本类文件，出现 pdf/docx/pptx/png 等整份按不合法得 0——当前无此类文件；`read_material.py` 只在运行时读 docx，不把 docx 放进包。
 
 结论：包体本身合规，剩余动作是主控的提交环节（trace、5 次额度、GitHub 链接）。
 
-第二轮结束时状态：当前回归、29 条探针、守卫样例与材料读取均无失败项；已知限制（合成样例、启发式守卫、docx 表格/文本框、语种词表、偏保守澄清）见 `SUBMISSION.md` 的“仍会失败或有限制”一节。唯一未决项是 `GITHUB_URL.txt` 需主控推送后替换，属提交环节而非包体缺陷。
+第二轮结束时状态：当前回归、29 条探针、守卫样例与材料读取均无失败项；已知限制（合成样例、启发式守卫、docx 表格/文本框、语种词表、偏保守澄清）见 `SUBMISSION.md` 的“仍会失败或有限制”一节。GitHub 链接与推送由用户统一处理，属提交环节而非包体缺陷。
 # 2026-12-05 第三轮（继续自查）
 
 按“还有优化空间就继续改”又做了一轮，重点不是加文档，而是修真实会误判的边界。
@@ -163,7 +163,116 @@ selftest: negative_plans=5 caught=5
 errors: 0 | warnings: 1
 ```
 
-仍未做：平台提交、GitHub 推送、真实公开链接替换；官方案例 C01/C02 的原始措辞仍未下发到本机，回归样例为自编合成材料。
+平台提交与 GitHub 推送由主控/用户统一处理；官方案例 C01/C02 的原始措辞仍未下发到本机，回归样例为自编合成材料。
+
+# 2026-12-05 评分后修复（work/fix-20261205）
+
+按评分反馈只改副本，`submissions/challenge-7817b701` 正本未动。
+
+1. 引文口令优先：英文 `quote/verbatim/excerpt` 与中文“原样/逐字/照录”命中时默认只出 `verbatim_excerpt`，不再叠加 `polish`；C01-T1 这种“意见 + 正文”另有明确正文编辑时才保留复合件。`原样保留` 不误判为摘录。
+2. 改稿对象：请求出现“改稿/修订版/revised”但可见附件只有 source/draft 时返回 `needs_clarification`，不再回落到 source/draft。
+3. quote 对象：对引文说“清理/删多余”改判 `verbatim_excerpt`，多份引文无法确定时澄清，不执行 polish。
+
+新增 `run_rule_checks()` 五条定向规则检查；原 43 条探针保持不变。复跑 10 个边界轮全过，43/43 探针全过，5/5 定向规则检查全过。
+
+```
+package: files=31 bytes=160362 max=48346
+skill: name=19 chars, description=177 chars
+cases: turns=10 action_ok=10 violations=0
+probes: total=43 ok=43
+rules: checks=5 ok=5
+reader: cases=3 ok=3
+guard: fixtures=5 caught=4 false_alarms=0
+selftest: negative_plans=5 caught=5
+  warning: GITHUB_URL.txt 第一行还不是可用的 GitHub 链接，需主控替换
+errors: 0 | warnings: 1
+```
+
+# 2026-12-05 本地改进（work/improve-20261205）
+
+从 `fix-20261205` 复制后只改本副本，`submissions` 正本未动，未提交平台、未推 GitHub。
+
+1. 引文对象补全：中文“引文/引语”、英文 `excerpt/quotation` 也按 `quote` 角色取对象，避免 `quote.txt + draft.txt` 时把“清理引文”误落到正文；`quote.txt` 与 `draft.txt` 并存时，“把引文清理一下”现在锁 `verbatim_excerpt / quote.txt / 1 件`。
+2. “改稿”早退改用去否定后的正向文本：`不要改稿，只把引文原样摘录` 不再误触发“缺改稿”澄清；正向出现 `改稿/修订版/revised` 且无改稿时仍返回 `needs_clarification`。
+3. 补充裸“摘录”口令：`把引文摘录出来` 判 `verbatim_excerpt`，不再无动作澄清；与既有 `quote/verbatim/excerpt`、中文“原样/逐字/照录”规则一致。
+4. `selfcheck.py` 的定向检查从 5 条扩到 8 条，加入 T7/T9/T10 回归：T7 锁 `verbatim_excerpt/quote/1`，T9 锁 `needs_clarification`，T10 锁单件 `verbatim_excerpt/quote/1`。
+
+复跑结果：
+
+```text
+package: files=31 bytes=164309 max=48772
+skill: name=19 chars, description=177 chars
+cases: turns=10 action_ok=10 violations=0
+probes: total=43 ok=43
+rules: checks=8 ok=8
+reader: cases=3 ok=3
+guard: fixtures=5 caught=4 false_alarms=0
+selftest: negative_plans=5 caught=5
+  warning: GITHUB_URL.txt 第一行还不是可用的 GitHub 链接，需主控替换
+errors: 0 | warnings: 1
+```
+
+T7/T9/T10 实际输出：
+
+```text
+T7  ready | 动作=verbatim_excerpt | 对象=quote.txt(quote) | 版本=original | 范围=requested_unit | 交付=1 D1:verbatim_excerpt/full_quote
+T9  needs_clarification | 动作=clarify | 对象=(none) | 版本=unresolved | 交付=0
+T10 ready | 动作=verbatim_excerpt | 对象=quote.txt(quote) | 版本=original | 范围=requested_unit | 交付=1 D1:verbatim_excerpt/full_quote
+```
+
+# 2026-12-09 最终交付状态
+
+1. `GITHUB_URL.txt` 第一行为本题公开目录链接，第二行为 `SKILL.md`；匿名请求目录页、`SKILL.md`、`SUBMISSION.md` 均返回 200。
+2. GitHub 目录与推送由用户统一处理；本包不声明仓库版本，也不以远程目录作为复现依据。
+3. 复跑：`cases: turns=10 action_ok=10 violations=0`；`probes: total=43 ok=43`；`rules: checks=8 ok=8`；`reader: cases=3 ok=3`；`guard: fixtures=5 caught=4 false_alarms=0`；`selftest: negative_plans=5 caught=5`；`errors: 0 | warnings: 0`。
+4. T7 `ready | verbatim_excerpt | quote.txt | 1 件`；T9 `needs_clarification | 0 件`；T10 `ready | verbatim_excerpt | quote.txt | 1 件`。
+4b. 官网 C03 原文复核：`原稿P02` 无空格时旧正则 `\bP0?2\b` 不匹配，范围落到 `requested_unit`；改用前后 lookaround 后，官网 T01/T02/T03/T04 均锁 `P02`，T04 版本 `editor_v2`。`examples/C03/input.json` 已改用官网原文。
+5. 包内假地址扫描 0 命中（仓库占位、示例域、本机回环）；无 pdf/docx/pptx/zip/图片；无绝对路径；`package: files=44 bytes=222192 max=48826`。
+6. 本轮评审修复：新增 `scripts/write_result.py`；`python scripts/test_result_contract.py` 实测 `full_case: exists=True fields=5 status=ready turns=3 bytes=3005`、`empty_dir: exists=True fields=5 status=needs_clarification turns=0 bytes=197`，exit 0。`SKILL.md` 与 `SUBMISSION.md` 已改为先写 `result.json` 五字段再回正文。
+7. 正文层：`examples/C01/result.json`、`examples/C02/result.json`、`examples/C03/result.json` 三案逐轮 `body` 非空，共 10/10；C03-T2 是 `needs_clarification`，`body` 为 A/B 选项澄清。C01-T1 A 原样/B 清稿、C01-T2 判断、C01-T3 首句局部改、C02-T1 原样、C02-T2 忠实、C02-T3 解释、C03-T1 A 忠实/B 清稿、C03-T3/T4 忠实，守卫与差异检查 0 error。`examples/body-sample/C02-T2.body.md` 是其中 C02-T2 的独立正文样例。
+8. V 原始表：`V_AGENT.md` / `AB_RAW.csv` 六对本地 Skill 版本 A/B，Δ1=0.00、Δ2=7.50、Δ3=0.00、V4=0.00（R4 差值）、V_raw=7.50、V=7.50，公式逐行加回；明确非平台 `dspro-high` A/B，不引入题面未定义的 V4 项。
+
+# 运行环境与随机设置（S4）
+
+| 项目 | 值 | 真实日志行 |
+|---|---|---|
+| 模型 | Doubao Work（本机 agent 会话） | `logs/2026-12-09-local.md:2` |
+| 温度 | null（未暴露） | `logs/2026-12-09-local.md:3` |
+| 种子 | null（未暴露） | `logs/2026-12-09-local.md:4` |
+| 工具权限 | full-access；shell=PowerShell 7.6.4；无联网 | `logs/2026-12-09-local.md:5` |
+| 时延 result-contract | 306.0 ms | `logs/2026-12-09-local.md:6` |
+| 时延 body-sample | 117.6 ms | `logs/2026-12-09-local.md:7` |
+| 时延 guard | 79.8 ms | `logs/2026-12-09-local.md:8` |
+| 时延 A/B 六对 | 2208.7 ms | `logs/2026-12-09-local.md:9` |
+| 时延 selfcheck | 236.6 ms | `logs/2026-12-09-local.md:13` |
+
+平台评分运行的环境另记：生成模型 `dspro-high`，评审 `kimi-k3.1-pro`，温度与种子未暴露记 `null`（题面 4.3）；本机复跑只证明脚本、正文样例与包体，不冒充平台模型运行。
+
+# V 的平台 R1–R4 缺口：显式限制与复算路径
+
+限制（逐条写清，不是一句“无法获得”）：
+
+1. 公开 API `https://play.bohrium.com/api/attempts/145489` 只返回 `harbor_reward` / `score`，`scoringDetails` 没有 R1、R2、R3、R4 分项。
+2. `https://play.bohrium.com/api/attempts/145489/raw_messages` 返回 404；`/api/attempts/145489/trace` 返回空数组；`/traces/145489/raw_messages.jsonl` 返回 SPA HTML，不是 JSONL。平台原始消息与分项在本机不可读。
+3. 因此本包不把 `dspro-high` 的平台 V 写成本地实测值；平台 V 只能由平台重跑产生。下面给的是可复算的本地确定性 Skill 版本 A/B，不是平台模型 A/B。
+
+可复算路径（A = `../fix-20261205` 82 构建，B = 本包 `improve-20261205`）：
+
+| 配对 | 案例 | 模型 | 温度 | 种子 | 顺序 | A 耗时 ms | B 耗时 ms | A_R1/R2/R3/R4 | B_R1/R2/R3/R4 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | C01 | boundary.py deterministic | null | 0 | 1 | 213.7 | 199.7 | 40/30/20/10 | 40/30/20/10 |
+| 2 | C01 | boundary.py deterministic | null | 0 | 2 | 156.3 | 247.7 | 40/30/20/10 | 40/30/20/10 |
+| 3 | C02 | boundary.py deterministic | null | 0 | 3 | 161.0 | 183.8 | 40/30/20/10 | 40/30/20/10 |
+| 4 | C02 | boundary.py deterministic | null | 0 | 4 | 172.4 | 184.8 | 40/30/20/10 | 40/30/20/10 |
+| 5 | C03 | boundary.py deterministic | null | 0 | 5 | 171.8 | 180.1 | 40/7.5/20/10 | 40/30/20/10 |
+| 6 | C03 | boundary.py deterministic | null | 0 | 6 | 157.4 | 180.0 | 40/7.5/20/10 | 40/30/20/10 |
+
+复算式：`Δ1=mean(R1_B-R1_A)`，`Δ2=mean(R2_B-R2_A)`，`Δ3=mean(R3_B-R3_A)`，`V4=mean(R4_B-R4_A)`，`V_raw=Δ1+Δ2+Δ3+V4`，`V=min(100,V_raw)`。本表 `Δ1=0.00`、`Δ2=7.50`、`Δ3=0.00`、`V4=0.00`、`V_raw=7.50`、`V=7.50`。
+
+复跑命令：`python3 scripts/run_ab.py --a-root ../fix-20261205 --out V_AGENT.md --csv AB_RAW.csv`（`--a-root` 缺省即 `../fix-20261205`，目录不存在会明确报错）。原始 CSV 在 `AB_RAW.csv`，完整表在 `V_AGENT.md`。若评审要平台模型 A/B，需要平台侧重跑并把六对原始 R1–R4 写回同一张表；本地没有该数据，不用本地分项冒充。
+
+
+
 
 
 

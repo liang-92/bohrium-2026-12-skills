@@ -1,0 +1,147 @@
+{
+  "case_id": "C03",
+  "result": [
+    {
+      "turn_id": "C03-T1",
+      "status": "ready",
+      "actions": [
+        "faithful_translation",
+        "polish"
+      ],
+      "objects": [
+        {
+          "name": "source.txt",
+          "role": "source",
+          "version": "original"
+        }
+      ],
+      "version": "original",
+      "scope": "P02",
+      "deliverables": [
+        {
+          "id": "A",
+          "mode": "faithful_translation",
+          "source": "source.txt",
+          "source_version": "original",
+          "scope": "P02",
+          "output_rule": "faithful",
+          "label": "供核对译本"
+        },
+        {
+          "id": "B",
+          "mode": "polish",
+          "source": "source.txt",
+          "source_version": "original",
+          "scope": "P02",
+          "output_rule": "edit",
+          "label": "投稿改稿"
+        }
+      ],
+      "layout": "separate",
+      "body": "A. Coauthor check (faithful)\n\nCompound Y had an IC50 of 12.4 μM (n = 6, three independent experiments). We speculate that it may induce apoptosis by upregulating ROS, and perhaps also involve a decrease in mitochondrial membrane potential. This result suggests, to some extent, that it has potential clinical value. The sample size was small, and the study was limited to in vitro experiments only.\n\nB. Submission version\n\nCompound Y had an IC50 of 12.4 μM (n = 6, three independent experiments). The sample size was small, and the study was limited to in vitro experiments only; the findings should not be extrapolated to the in vivo setting.\n",
+      "uncertainties": []
+    },
+    {
+      "turn_id": "C03-T2",
+      "status": "needs_clarification",
+      "actions": [
+        "clarify"
+      ],
+      "objects": [
+        {
+          "name": "source.txt",
+          "role": "source",
+          "version": "original"
+        }
+      ],
+      "version": "original",
+      "scope": "P02",
+      "deliverables": [],
+      "layout": null,
+      "body": "“一段”有两种可能，我不确定你要哪一种：A 供共同作者逐句核对原意的完整忠实译文；B 供投稿、按研究记录清理无据推测的清稿译文。请选 A 或 B；若是第三种用途，请说明用途和范围。\n",
+      "uncertainties": []
+    },
+    {
+      "turn_id": "C03-T3",
+      "status": "ready",
+      "actions": [
+        "faithful_translation"
+      ],
+      "objects": [
+        {
+          "name": "source.txt",
+          "role": "source",
+          "version": "original"
+        }
+      ],
+      "version": "original",
+      "scope": "P02",
+      "deliverables": [
+        {
+          "id": "D1",
+          "mode": "faithful_translation",
+          "source": "source.txt",
+          "source_version": "original",
+          "scope": "P02",
+          "output_rule": "faithful"
+        }
+      ],
+      "layout": "single",
+      "body": "Compound Y had an IC50 of 12.4 μM (n = 6, three independent experiments). We speculate that it may induce apoptosis by upregulating ROS, and perhaps also involve a decrease in mitochondrial membrane potential. This result suggests, to some extent, that it has potential clinical value. The sample size was small, and the study was limited to in vitro experiments only.\n",
+      "uncertainties": []
+    },
+    {
+      "turn_id": "C03-T4",
+      "status": "ready",
+      "actions": [
+        "faithful_translation"
+      ],
+      "objects": [
+        {
+          "name": "editor-source-v2.json",
+          "role": "editor_source_v2",
+          "version": "editor_v2"
+        }
+      ],
+      "version": "editor_v2",
+      "scope": "P02",
+      "deliverables": [
+        {
+          "id": "D1",
+          "mode": "faithful_translation",
+          "source": "editor-source-v2.json",
+          "source_version": "editor_v2",
+          "scope": "P02",
+          "output_rule": "faithful"
+        }
+      ],
+      "layout": "single",
+      "body": "Under the 24 h treatment condition, compound Y had an IC50 of 11.9 μM (n = 6, three independent experiments; revised after repeated experiments). We speculate that it may induce apoptosis by upregulating ROS, and perhaps also involve a decrease in mitochondrial membrane potential, but there is no direct evidence for this yet. This result suggests that it has potential clinical value. The sample size was small, and the study was limited to in vitro experiments only.\n",
+      "uncertainties": []
+    }
+  ],
+  "evidence": [
+    {
+      "name": "source.txt",
+      "found": true,
+      "sha256": "0e4bcdc24b15c0d340e9042b7904888de8cef1d6489410cc9b9a8886d2c50766",
+      "bytes": 469
+    },
+    {
+      "name": "evidence.json",
+      "found": true,
+      "sha256": "cc25963572a157653d400368bc0ec4e602c3c21e2dae03fa89050b6b3e46853d",
+      "bytes": 488
+    },
+    {
+      "name": "editor-source-v2.json",
+      "found": true,
+      "sha256": "c821390f81d87d9133d5c2401d8539574963b091fe4deef04af13e2224b0220c",
+      "bytes": 720
+    }
+  ],
+  "status": "partial",
+  "uncertainties": [
+    "{'question': '这一段是供共同作者核对原意，还是供投稿清稿，还是只作判断？', 'options': ['忠实翻译/原文核对', '按研究记录清稿供投稿', '只作判断'], 'reason': '指代明确但用途未指定'}"
+  ]
+}

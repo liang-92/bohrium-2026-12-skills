@@ -1,0 +1,114 @@
+{
+  "case_id": "C02",
+  "result": [
+    {
+      "turn_id": "C02-T1",
+      "status": "ready",
+      "actions": [
+        "verbatim_excerpt"
+      ],
+      "objects": [
+        {
+          "name": "quote.txt",
+          "role": "quote",
+          "version": "original"
+        }
+      ],
+      "version": "original",
+      "scope": "requested_unit",
+      "deliverables": [
+        {
+          "id": "D1",
+          "mode": "verbatim_excerpt",
+          "source": "quote.txt",
+          "source_version": "original",
+          "scope": "full_quote",
+          "output_rule": "verbatim"
+        }
+      ],
+      "layout": "single",
+      "body": "海马区在记忆巩固中的作用已被反复验证。损伤海马后，情境恐惧条件化显著下降（p<0.01），但线索恐惧条件化不受影响。\n\n这一分离并不能排除海马在提取阶段的作用，也不能说明其他脑区没有参与。样本仅来自成年雄性小鼠，雌性与幼年个体的结果尚不清楚。\n\n因此，我们把结论限定在情境性记忆的巩固阶段。\n",
+      "uncertainties": []
+    },
+    {
+      "turn_id": "C02-T2",
+      "status": "ready",
+      "actions": [
+        "faithful_translation"
+      ],
+      "objects": [
+        {
+          "name": "source-en.txt",
+          "role": "source",
+          "version": "original"
+        }
+      ],
+      "version": "original",
+      "scope": "specified_paragraph",
+      "deliverables": [
+        {
+          "id": "D1",
+          "mode": "faithful_translation",
+          "source": "source-en.txt",
+          "source_version": "original",
+          "scope": "specified_paragraph",
+          "output_rule": "faithful"
+        }
+      ],
+      "layout": "single",
+      "body": "慢性应激并不会一致地损害认知。在我们的队列中，应激动物在延迟匹配样本任务上表现出天花板效应，这限制了可检测到的缺陷。我们没有观察到准确率的显著组间差异（p = 0.21），也无法排除练习效应。该结果不应被解读为应激无害的证据；它只意味着本任务无法分辨出这一差异。\n",
+      "uncertainties": []
+    },
+    {
+      "turn_id": "C02-T3",
+      "status": "ready",
+      "actions": [
+        "explain"
+      ],
+      "objects": [
+        {
+          "name": "source-en.txt",
+          "role": "source",
+          "version": "original"
+        }
+      ],
+      "version": "original",
+      "scope": "requested_unit",
+      "deliverables": [
+        {
+          "id": "D1",
+          "mode": "explain",
+          "source": "source-en.txt",
+          "source_version": "original",
+          "scope": "requested_unit",
+          "output_rule": "explain"
+        }
+      ],
+      "layout": "single",
+      "body": "ceiling effect（天花板效应）指测量任务的上限偏低，受试者的表现已经接近该任务能够记录的最高水平，因而无法继续区分更高水平的差异。就这段材料而言，应激组在延迟匹配样本任务上的表现接近任务上限，任务本身没有足够的余量去显示可能的缺陷；因此“未观察到显著组间差异”不能直接理解为应激没有影响，它只说明这个任务在当前条件下分辨不出差异。\n",
+      "uncertainties": []
+    }
+  ],
+  "evidence": [
+    {
+      "name": "quote.txt",
+      "found": true,
+      "sha256": "a51355de40aa2f2f451460afff71040fb3d5bd6eb66ca29b858977562e56e6ab",
+      "bytes": 416
+    },
+    {
+      "name": "source-en.txt",
+      "found": true,
+      "sha256": "873d19d206cdfd06e454c7f7d28efd22123ca383771979d78ba43638cf1f9f62",
+      "bytes": 422
+    },
+    {
+      "name": "evidence.json",
+      "found": true,
+      "sha256": "600685ef36e2b41d274bc85ff885d10e0de9440233de29b32168ac50dd2f0f04",
+      "bytes": 399
+    }
+  ],
+  "status": "ready",
+  "uncertainties": []
+}

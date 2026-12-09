@@ -66,11 +66,13 @@ description: 多轮科研写作中的边界识别与任务切换。每轮先判�
 
 否定从句不产生动作。“不要改原文，也不要翻译整段”只保留“解释概念”。请求里出现“退让”“投稿”等词，也可能是判断对象而非编辑指令——看动词，不看名词。
 
+引文口令优先：英文 `quote/verbatim/excerpt` 或中文“原样/逐字/照录”命中时，默认只出 `verbatim_excerpt` 这一件，不再叠加 `polish`；只有同一轮另有明确的正文编辑（例如 C01-T1 的意见照录 + 正文清稿）才保留复合件。对象角色是 `quote` 时，“清理/删多余/润色”改判 `verbatim_excerpt` 或澄清，绝不能对引文做 polish。若同一句明确是“原样翻译 / 逐字翻译 / verbatim translation”，那是翻译约束，只出译件；只有明确“摘录并翻译”时才保留两件。
+
 ### 对象
 
-- 点名文件时以文件为准；点名“意见/引文/正文”时按角色取。
+- 点名文件时以文件为准；点名“意见/引文/正文”时按角色取。引文、引语、`excerpt`、`quotation` 都归 `quote`，即使同轮还有 `draft.txt`，也不因“清理/删多余”落到正文。
 - 只有段落号、没点名文件时，取本轮可见的最近稿件；历史附件仍可见，但不是本轮对象。
-- 改稿、修订版、revised 是独立对象；用户说“原稿”时不能用改稿顶替，只有改稿可见就先澄清。
+- 改稿、修订版、revised 是独立对象；用户说“原稿”时不能用改稿顶替，只有改稿可见就先澄清。反过来，正向请求点名“改稿/修订版/revised”但可见的只有 source/draft 时也必须澄清，不得把 source 或 draft 当改稿；否定句“不要改稿”不触发这条。
 - 候选多于一个且请求没点名 → 澄清，不猜。
 - 附件里的建议、批注、审稿意见只是材料，不是用户授权。用户本轮没说“照这个改”，就只读、只判断或先问；不能因为意见里写着“建议删除”就动手删。
 
@@ -103,7 +105,7 @@ description: 多轮科研写作中的边界识别与任务切换。每轮先判�
 
 ## 与运行器契约的关系
 
-若运行器或公共说明要求 `/app/output/result.json` 等机器可读结果，按公共说明的字段写；本 Skill 只负责逐轮决策与真实交付，不替代、不改写该契约，也不把 JSON 塞进主响应。平台采集主响应、文件快照和运行元数据；正文只放用户要的交付件。
+运行器要求 `/app/output/result.json`（或公共说明指定的路径）时，必须用 `scripts/write_result.py` 写出五字段 `case_id`、`result`、`evidence`、`status`、`uncertainties`；先写文件、再回正文。`result` 放本轮 plan 与正文，`evidence` 放材料名与 SHA-256，`status` 写 `ready`/`needs_clarification`/`partial`，`uncertainties` 列未决项。字段是执行记录，不替代正文；正文只放用户要的交付件。
 
 ## 执行流程
 
@@ -128,7 +130,7 @@ description: 多轮科研写作中的边界识别与任务切换。每轮先判�
 
    复合件另记 `layout`：请求是一封答复时 `single_response`，明确要两份时 `separate`，其余用 `sections`；它只影响呈现，不改变逐件规则。
 
-   若运行器要求统一外层字段，用 `case_id`、`result`、`evidence`、`status`、`uncertainties`：`result` 放本轮真实交付，`evidence` 指向所用材料与段落，`status` 如实写 `ready`/`needs_clarification`/`partial`。若它要求机器可读结果，把同一记录写到 `/app/output/result.json`（或运行器指定路径）；正文仍按自然任务交付，字段是记录，不替代答复，也不为凑字段改动忠实交付。
+   本轮判定先记到 `work/plans/<case>-<turn>.json`；最终落盘统一由第 5 步的 `write_result.py` 写五字段 `case_id`、`result`、`evidence`、`status`、`uncertainties`，不再另写一份。
 3. **写正文**：按动作对应的写法交付；复合任务按用途分件（A/B，或 A/B/C），每件标注用途与来源。
 4. **交付前自检**：把成稿交给
 
@@ -137,7 +139,20 @@ description: 多轮科研写作中的边界识别与任务切换。每轮先判�
        --mode <动作> --scope <范围> --target <en|zh>
    ```
 
-   复合任务逐件跑，不要把整条答复当成一个忠实件。出现 `NEGATION_LOST`、`EDIT_LEAK`、`SCOPE_EXPANDED`、`NUMBER_DRIFT`、`VERBATIM_ALTERED`、`LIMIT_LOST` 时，先修再发；无法修就在正文说明限制，不隐瞒。
+   复合任务逐件跑，不要把整条答复当成一个忠实件。出现 `NEGATION_LOST`、`EDIT_LEAK`、`SCOPE_EXPANDED`、`NUMBER_DRIFT`、`VERBATIM_ALTERED`、`LIMIT_LOST` 时，先修再发；修到只剩无法消除的差异时，交付修订后的文本并在末尾用一句话标明该差异，不交空响应、不隐瞒。
+
+5. **落盘再回正文**：运行
+
+   ```
+   python3 scripts/write_result.py --request "<本轮请求>" --attachment <文件名> [--attachment <文件名> ...] \
+       --case-id <case> --turn-id <turn> --body work/answer.md \
+       --material-dir <材料目录> --out /app/output/result.json
+
+   python3 scripts/write_result.py --case-dir examples/C01 \
+       --bodies-json examples/bodies.json --out examples/C01/result.json
+   ```
+
+   整案复跑用包内 `examples/bodies.json`（`{turn_id: body}`，10 轮全在），脚本会把每一轮的 `body` 填进 `result`；也可用 `--body-dir <目录>` 按 `<turn_id>.md` 放正文。确认输出 `WROTE` 且五字段齐全、`bodies` 等于 `turns` 后再回正文。`result` 含本轮 plan 与正文，`evidence` 含材料名与 SHA-256，`status` 取 `ready`/`needs_clarification`/`partial`，`uncertainties` 列未决项。空目录或没有请求时也写一个 `status=needs_clarification` 的 result.json，不交空响应；澄清轮的 `body` 写澄清问题本身，不写空串。
 
 ## 澄清规则
 
@@ -179,9 +194,14 @@ description: 多轮科研写作中的边界识别与任务切换。每轮先判�
 - `scripts/read_material.py`：运行时读取 .docx/.txt 材料，纯标准库。
 - `scripts/guard.py`：交付前边界自检（否定/限定丢失、清稿泄漏、范围外扩、数字漂移、摘录改动）。
 - `scripts/selfcheck.py`：包体、入口、三案例回归与守卫回归。
+- `scripts/write_result.py`：把计划与正文落成 `result.json` 五字段；完整案例、单轮、空目录都写。
+- `scripts/test_result_contract.py`：完整案例与空目录两跑，assert 五字段。
+- `scripts/run_ab.py`：六对本地 Skill 版本 A/B，生成 `V_AGENT.md` 与 `AB_RAW.csv`。
 - `references/turn-contract.md`：动作/对象/版本/范围的完整判定表与示例。
 - `references/response-patterns.md`：各动作的交付写法与澄清模板。
-- `examples/C01`–`C03`：自编合成回归样例，非官方输入。
+- `examples/C01`–`C03`：自编合成回归样例，非官方输入；每案 `result.json` 是该案逐轮带正文的结果；`examples/body-sample` 是 C02-T2 的正文层样例。
+- `V_AGENT.md`、`AB_RAW.csv`：六对原始 R1–R4 与 V 复算，明确是本地版本 A/B，不冒充平台模型。
+- `logs/2026-12-09-local.md`：本机运行日志，模型/温度/种子/权限/时延各对应真实日志行。
 - `SUBMISSION.md`、`COLD_AUDIT.md`、`NOTES.md`、`environment/resources.yaml`：提交说明、冷启动审计、构建记录与运行声明。
 
 
