@@ -1,0 +1,27 @@
+{
+  "case_id": "REPEAT-QUOTE",
+  "paragraphs": [
+    {
+      "paragraph_id": "P001",
+      "section": "讨论",
+      "text": "值得注意的是，A 组不良事件发生率为 12.5%。值得注意的是，B 组不良事件发生率为 9.0%。值得注意的是，两组差异未达到预设的临床阈值。"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "R-1",
+      "paragraph_id": "P001",
+      "text": "值得注意的是"
+    },
+    {
+      "candidate_id": "R-2",
+      "paragraph_id": "P001",
+      "text": "值得注意的是"
+    },
+    {
+      "candidate_id": "R-3",
+      "paragraph_id": "P001",
+      "text": "值得注意的是"
+    }
+  ]
+}

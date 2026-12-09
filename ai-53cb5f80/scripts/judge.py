@@ -19,12 +19,18 @@ import common
 
 EMPHASIS = re.compile(
     r"(值得注意的是|值得一提的是|需要指出的是|尤其值得关注的是|更重要的是|"
-    r"不可否认|毋庸置疑|众所周知|显而易见|不言而喻|可以说)"
+    r"不可否认|毋庸置疑|众所周知|显而易见|不言而喻|可以说|"
+    r"It is worth noting|It is important to note|It should be noted|"
+    r"Notably|Importantly)"
 )
 GENERIC_SIGNIFICANCE = re.compile(
     r"(具有重要意义|具有重要价值|具有[^。！？]{0,14}(?:意义|价值)|意义重大|影响深远|具有深远影响|"
     r"提供(?:了)?(?:重要)?(?:参考|借鉴|启示)|填补(?:了)?[^。！？]{0,12}空白|"
-    r"开辟(?:了)?(?:新的)?(?:前景|视野)|具有广阔(?:的)?(?:应用)?前景)"
+    r"开辟(?:了)?(?:新的)?(?:前景|视野)|具有广阔(?:的)?(?:应用)?前景|"
+    r"important implications?|broad (?:application )?prospects?|"
+    r"fills? (?:a |the )?(?:research )?gap|of great (?:significance|importance)|"
+    r"plays? a (?:vital|crucial|key|important|significant) role|"
+    r"\b(?:is|are) promising\b)"
 )
 TECH_SIGNIFICANCE = re.compile(r"(统计学意义|统计显著性|统计意义)")
 CONSENSUS = re.compile(r"(大量研究|越来越多的研究|普遍认为|学界普遍|众所周知|毋庸置疑|不可否认)")
@@ -36,14 +42,37 @@ NOVELTY = re.compile(
 TREND = re.compile(
     r"(近年来|近几年|随着[^。！？]{0,24}(?:快速发展|迅速增长|广泛应用|不断提高)|越来越多(?:的)?研究)"
 )
-INTENSIFIER = re.compile(r"(显著地|极大地|大幅度|深刻地|全面地|系统地|深入地|有效地|至关重要|不可或缺)")
+INTENSIFIER = re.compile(
+    r"(显著地|极大地|大幅度|深刻地|全面地|系统地|深入地|有效地|至关重要|不可或缺|"
+    r"plays? a (?:vital|crucial|key|important|significant) role|"
+    r"\b(?:vital|crucial|indispensable|essential) role\b)"
+)
 ENUM = re.compile(r"^(首先|其次|再次|最后|第一|第二|第三|其一|其二|一方面|另一方面)[，,、：:\s]")
-TRANSITION = re.compile(r"^(此外|同时|另外|综上所述|总而言之|由此可见|总的来说|换言之|也就是说)[，,、：:\s]")
-CAUSAL = re.compile(r"(导致|决定了|证明了|必然|完全|根本|唯一|充分说明|毫无疑问)")
-PRESCRIPTION = re.compile(r"(必须|应该|应当|需要|务必|(?<![相响适对])应)[^。！？!?]{0,30}(管理|保护|恢复|干预|推荐|治理|筛查|用药|治疗|防控)")
+TRANSITION = re.compile(
+    r"^(此外|同时|另外|综上所述|总而言之|总的来说|由此可见|总的来说|换言之|也就是说|"
+    r"In summary|In conclusion|Overall|To summarize)[，,、：:\s]",
+    re.I,
+)
+CAUSAL = re.compile(r"(导致|决定了|证明了|必然|完全|根本|唯一|充分说明|毫无疑问|proves?|causes?|must|inevitably)", re.I)
+PRESCRIPTION = re.compile(
+    r"(必须|应该|应当|需要|务必|立即|(?<![相响适对])应|建议)[^。！？!?]{0,30}"
+    r"(管理|保护|恢复|干预|推荐|治理|筛查|用药|治疗|防控|推广|实施|采用|执行|推行)"
+)
 ABSOLUTE_PRESCRIPTION = re.compile(
-    r"(必须|应该|应当|需要|务必)[^。！？!?]{0,24}"
-    r"(所有|全部|一律|常规|每位|每个)[^。！？!?]{0,12}(患者|人群|病例|受试者|儿童|成人)"
+    r"(必须|应该|应当|需要|务必|立即|建议)[^。！？!?]{0,24}"
+    r"(所有|全部|一律|常规|每位|每个|普遍|全面)[^。！？!?]{0,16}"
+    r"(患者|人群|病例|受试者|儿童|成人|措施|方案|技术|干预)"
+)
+HARD_CLAIM = re.compile(
+    r"(立即[^。]{0,10}(?:推广|实施|采用|执行)|不可替代|不可或缺|至关重要|必须|应当|应该|重要条件|关键条件|核心条件|重要基础|"
+    r"关键因素|核心因素|关键作用|重要保障|重要前提|广阔[^。]{0,6}前景|重要[^。]{0,4}意义|"
+    r"填补[^。]{0,8}空白|普遍有效|普遍适用|放之四海)"
+)
+CLINICAL_CLAUSE = re.compile(r"在[^，。；]{0,12}(?:临床|患者|人群)[^，。；]{0,12}(?:中|下|内|时)")
+MANAGEMENT_PRESCRIPTION = re.compile(
+    r"(必须|应当|应该|建议|需|需要|务必)[^。！？!?]{0,28}"
+    r"(推广|应用|实施|采用|执行|推行)[^。！？!?]{0,28}"
+    r"(措施|方案|技术|干预|政策|做法|研究|成果|药物|治疗)"
 )
 DEFINITION = re.compile(r"(是指|指的是|定义为|称为|命名为|可定义为|包括|由.{0,12}组成|可分为|分为|即为|即指)")
 METHOD_ORDER = re.compile(r"(首先|其次|然后|随后|接着|最后|第一步|第二步|第三步|依次|先[^。]{0,20}再|再[^。]{0,20}最后)")
@@ -77,6 +106,44 @@ RESULT_METRIC = re.compile(
 AUTHOR_LOCK = re.compile(
     r"(不得|不要|请勿|不能)(修改|改动|删除|编辑)|"
     r"(无需|不必)(修改|改动)|保留原文|保持原文|不要删除|不得删除"
+)
+
+# The seven functions that must block a "revise" verdict.  Each pattern is
+# applied to the candidate text itself, not to the whole sentence: a hedge word
+# sitting elsewhere in the sentence does not protect a decorative phrase.
+PROTECT_DEFINITION = re.compile(
+    r"(是指|指的是|定义为|称为|命名为|可定义为|由[^。]{0,12}组成|可分为|分为|即为|即指|属于)"
+)
+PROTECT_METHOD = re.compile(
+    r"(第一步|第二步|第三步|依次|随机分组|随机对照|纳入标准|排除标准|招募|访谈|编码|转录|"
+    r"测量|采集|抽样|随访|干预|实验组|对照组|先[^。]{0,20}再)"
+)
+PROTECT_EVIDENCE = re.compile(
+    r"(p\s*[<>=]|P\s*[<>=]|95\s*%\s*(?:CI|置信区间)|置信区间|\bn\s*=|±|"
+    r"\d+(?:\.\d+)?\s*(?:%|个百分点|倍|例|人)|\[\d+(?:[,–-]\d+)*\]|et al\.)"
+)
+PROTECT_SCOPE = re.compile(
+    r"(适用范围|仅适用于|只适用于|限于|局限于|在本研究|在本样本|在我们的样本|"
+    r"该人群|该地区|该物种|适应证|禁忌|伦理|知情同意|匿名)"
+)
+PROTECT_NEGATION = re.compile(
+    r"(不能|不得|不应|不宜|不可|并未|尚未|并非|不是|没有|缺乏|未见|未发现|无法|不足以|排除)"
+)
+PROTECT_THEORY = re.compile(
+    r"(理论框架|理论模型|理论命题|理论视角|理论机制|概念框架|分析框架|研究命题|研究假设|范式)"
+)
+PROTECT_BOUNDARY = re.compile(
+    r"((?<!不)仅[^。]{0,10}(?:能|可|限|适用|针对|覆盖)|限于|局限于|外推|边界|前提条件|"
+    r"条件性|初步|尚需|有待|不能排除|不足以|尚未|未见|未发现|无法推断|不能说明)"
+)
+PROTECT_ORDER = (
+    ("定义", PROTECT_DEFINITION),
+    ("方法顺序", PROTECT_METHOD),
+    ("证据限定", PROTECT_EVIDENCE),
+    ("适用范围", PROTECT_SCOPE),
+    ("否定", PROTECT_NEGATION),
+    ("理论框架", PROTECT_THEORY),
+    ("结论边界", PROTECT_BOUNDARY),
 )
 
 
@@ -143,12 +210,22 @@ def _observational(packet: dict[str, Any], context: str) -> bool:
 
 
 def _anchor(candidate: dict[str, Any], source: str) -> dict[str, Any]:
+    paragraph_id = candidate.get("paragraph_id", "")
+    start = candidate.get("char_start", 0)
+    end = candidate.get("char_end", 0)
+    occurrence = int(candidate.get("occurrence") or 1)
+    total = int(candidate.get("occurrence_total") or 1)
+    locator = f"{paragraph_id} 字符 {start}-{end}"
+    if total > 1:
+        locator += f"（第 {occurrence} 次出现，共 {total} 次）"
     return {
         "source": source,
-        "paragraph_id": candidate.get("paragraph_id", ""),
-        "char_start": candidate.get("char_start", 0),
-        "char_end": candidate.get("char_end", 0),
-        "locator": f"{candidate.get('paragraph_id', 'P000')} 字符 {candidate.get('char_start', 0)}-{candidate.get('char_end', 0)}",
+        "paragraph_id": paragraph_id,
+        "char_start": start,
+        "char_end": end,
+        "occurrence": occurrence,
+        "occurrence_total": total,
+        "locator": locator,
     }
 
 
@@ -197,7 +274,17 @@ def _judge_group(candidate: dict[str, Any], source: str) -> dict[str, Any]:
     residue = re.sub(r"[\s，,。；;：:、！？!?（）()\[\]【】]", "", residue)
     # A group of ordinal labels with real clauses is a method/content hierarchy.
     # Only the purely decorative case (almost no residual content) is revised.
-    substantive = len(residue) >= 16 or (len(re.findall(r"[；;]", paragraph)) >= 3 and len(residue) >= 6)
+    member_text = " ".join(members)
+    method_group = bool(
+        _has(METHOD_STRONG, member_text)
+        or _has(METHOD_VERB, member_text)
+        or re.search(r"(招募|访谈|编码|测量|分组|纳入|排除|实验|观察|收集|分析|建模|抽样|随访|干预)", member_text)
+    )
+    substantive = (
+        method_group
+        or len(residue) >= 16
+        or (len(re.findall(r"[；;]", paragraph)) >= 3 and len(residue) >= 6)
+    )
     first = members[0] if members else "组内序数"
     last = members[-1] if members else ""
     span_text = f"{first}…{last}" if last and last != first else first
@@ -224,7 +311,141 @@ def _judge_group(candidate: dict[str, Any], source: str) -> dict[str, Any]:
     )
 
 
-def judge_candidate(packet: dict[str, Any], candidate: dict[str, Any], source: str = "") -> dict[str, Any]:
+def _clause_around(base: str, needle: str) -> str:
+    """Return the clause that contains needle, so the function anchor is a
+    readable original fragment rather than a truncated window."""
+    base = (base or "").strip()
+    if not base or not needle:
+        return needle or base
+    parts = re.findall(r"[^。！？；]+[。！？；]?", base)
+    for part in parts:
+        if needle in part:
+            return part.strip(" ，,、：:")
+    return needle
+
+
+def _head(text: str, limit: int = 12) -> str:
+    head = re.split(r"[；。！？，,、：:]", text.strip())[0]
+    return (head or text.strip())[:limit]
+
+
+CONTEXT_MARKERS = (
+    (r"^(可能|或许|也许|尚需|提示|初步)", "结论边界"),
+    (r"^(随后|然后|接着|首先|其次|最后|第[一二三四五六七八九十]步|依次)", "方法顺序"),
+    (r"^(纳入)", "适用范围"),
+    (r"^(排除)", "否定"),
+    (r"^(一方面|另一方面)", "对照结构"),
+    (r"^(本文|本章|本节|第[一二三四五六七八九十]+部分)", "章节导航"),
+    (r"^(理论上)", "理论框架"),
+)
+
+
+def _context_function(candidate: dict[str, Any]) -> tuple[str, str] | None:
+    """Classify a candidate whose function lives in the sentence slot it fills.
+
+    Only markers that are themselves functional (modal hedges, sequence words,
+    inclusion words, contrast pairs, roadmap words) are eligible.  A decorative
+    insertion such as "值得注意的是" never qualifies, even when the sentence
+    around it contains a citation or a limitation.
+    """
+    text = str(candidate.get("text") or "").strip()
+    sentence = str(candidate.get("sentence") or "").strip()
+    group = candidate.get("group") if isinstance(candidate.get("group"), dict) else None
+    for pattern, name in CONTEXT_MARKERS:
+        if re.match(pattern, text):
+            return name, _clause_around(sentence or text, text)
+    if re.match(r"^(越来越|日益)", text):
+        if _has(CITATION, sentence) or _has(STAT, sentence):
+            return "证据限定", _clause_around(sentence, text)
+        return None
+    if group or len(text) >= 24:
+        checks = (
+            ("理论框架", THEORY),
+            ("方法顺序", METHOD_ORDER),
+            ("适用范围", ELIGIBILITY),
+            ("证据限定", STAT),
+            ("证据限定", CITATION),
+            ("结论边界", BOUNDARY),
+        )
+        for name, pattern in checks:
+            if _has(pattern, sentence):
+                return name, _clause_around(sentence, _head(text) or text)
+    return None
+
+
+def _label_keep(candidate: dict[str, Any], item: dict[str, Any]) -> tuple[str, str]:
+    """Give every keep a named protection category without changing its verdict.
+
+    This runs only after the decision is already "keep", so a summary cue can
+    be labelled "章节导航" without shielding an over-general conclusion from
+    the revise rules.
+    """
+    text = str(candidate.get("text") or "").strip()
+    sentence = str(candidate.get("sentence") or "").strip()
+    section = str(candidate.get("section") or "").strip()
+    if re.match(r"^(综上所述|总而言之|总的来说|由此可见|本文|本章|本节)", text) or re.search(
+        r"(本文包括|分为.{0,12}部分|第[一二三四五六七八九十]+部分)", sentence
+    ):
+        return "章节导航", _clause_around(sentence or text, text)
+    if re.search(r"(评价|意义|价值|前景|作用|影响)", text):
+        return "具体评价", _clause_around(sentence or text, text)
+    checks = (
+        ("理论框架", THEORY),
+        ("方法顺序", METHOD_ORDER),
+        ("适用范围", ELIGIBILITY),
+        ("证据限定", STAT),
+        ("证据限定", CITATION),
+        ("结论边界", BOUNDARY),
+    )
+    for name, pattern in checks:
+        if _has(pattern, sentence):
+            return name, _clause_around(sentence, _head(text) or text)
+    if re.search(r"(方法|材料|实验|研究设计|样本|程序)", section):
+        return "方法顺序", _clause_around(sentence or text, _head(text) or text)
+    return "一般陈述", _clause_around(sentence or text, _head(text) or text)
+
+
+def _protected_functions(candidate: dict[str, Any]) -> list[tuple[str, str]]:
+    """Return the protected academic functions the candidate itself carries.
+
+    A candidate that asserts a causal absolute or a rollout prescription is an
+    overreach; a hedge word elsewhere in the sentence does not turn it into a
+    protected limitation, so such candidates return no protection.
+    """
+    text = str(candidate.get("text") or "").strip()
+    if not text:
+        return []
+    if _has(CAUSAL, text) and not _has(PROTECT_NEGATION, text):
+        return []
+    if _has(MANAGEMENT_PRESCRIPTION, text) or _has(ABSOLUTE_PRESCRIPTION, text):
+        return []
+    found: list[tuple[str, str]] = []
+    sentence = str(candidate.get("sentence") or "").strip()
+    for name, pattern in PROTECT_ORDER:
+        match = pattern.search(text)
+        if not match:
+            continue
+        quote = _clause_around(sentence or text, match.group(0))
+        found.append((name, quote or text))
+    # "不能外推到其他地区" is a conclusion boundary, not a bare negation;
+    # "未发现……差异（p=0.41）" is a negative result, not a method step.
+    # Report the function that actually carries the sentence's point first.
+    def _front(name: str) -> None:
+        for index, (found_name, _) in enumerate(found):
+            if found_name == name:
+                found.insert(0, found.pop(index))
+                return
+
+    if re.match(r"^(理论上|理论框架|理论模型|理论机制)", text):
+        _front("理论框架")
+    elif re.search(r"(外推|仅限于|局限于|边界|前提条件|条件性|初步|尚需|有待)", text):
+        _front("结论边界")
+    elif re.search(r"(未发现|未见|无显著|不存在|阴性|无差异)", text):
+        _front("否定")
+    return found
+
+
+def _decide(packet: dict[str, Any], candidate: dict[str, Any], source: str = "") -> dict[str, Any]:
     text = (candidate.get("text") or "").strip()
     sentence = (candidate.get("sentence") or "").strip()
     paragraph = (candidate.get("paragraph_text") or "").strip()
@@ -288,12 +509,124 @@ def judge_candidate(packet: dict[str, Any], candidate: dict[str, Any], source: s
     is_eligibility = _has(ELIGIBILITY, sentence)
     is_citation = _has(CITATION, sentence)
     is_boundary = _has(BOUNDARY, sentence)
-    is_scope = _has(SCOPE, sentence)
+    # "all patients / every case" is a universal claim, not a scope limitation;
+    # it must not shield a sentence from the overreach rules.
+    universal_scope = bool(
+        re.search(r"(所有|全部|一律|每位|每个|任何)[^。]{0,12}(?:患者|人群|病例|受试者|样本)", sentence)
+    )
+    is_scope = _has(SCOPE, sentence) and not universal_scope
     is_theory = _has(THEORY, sentence)
     is_negation = _has(NEGATION, sentence)
     is_heading = bool(HEADING.match(text)) or bool(candidate.get("section") and text == section)
     has_number = bool(re.search(r"\d", sentence))
     observational = _observational(packet, context_all)
+    generic_only_scope = (
+        is_scope
+        and _has(GENERIC_SIGNIFICANCE, sentence)
+        and _generic_tail(_marker_tail(sentence, GENERIC_SIGNIFICANCE), limit=2)
+        and not (has_number or is_citation or is_stat or is_boundary)
+    )
+    summary_cue = bool(
+        re.match(
+            r"^(综上所述|总而言之|总的来说|总体而言|In summary|In conclusion|Overall)",
+            sentence,
+            re.I,
+        )
+    )
+
+    # Evidence first: a strong boundary/prescription/evaluation claim must have
+    # data, a citation or an explicit scope before it can be protected.  This
+    # runs before definition/method/negation protection so that "不可替代"
+    # cannot be saved by the "不" character inside it.
+    if _has(HARD_CLAIM, sentence) and not (
+        has_number or is_citation or is_stat or is_definition or is_method
+    ):
+        hard_match = HARD_CLAIM.search(sentence)
+        specific = re.search(r"(?:必须|立即|应当|应该)[^。]{0,8}(?:推广|实施|采用|执行)", sentence)
+        hard_token = specific.group(0) if specific else (hard_match.group(0) if hard_match else "强断言")
+        clinical = CLINICAL_CLAUSE.search(sentence)
+        if clinical:
+            clause = clinical.group(0)
+            action = (
+                f"仅改主句：删除或降级“{hard_token}”及空泛评价；"
+                f"保留“{clause}”这一适用范围子句，不得整句删除。"
+            )
+            loss = (
+                f"没有损失：只删主句强断言；但“{clause}”的适用范围子句必须保留，不能整句删除。"
+            )
+            observed = (
+                f"候选所在句含“{hard_token}”强断言，同句无数据、引用或方法依据；"
+                f"但“{clause}”是临床边界，候选级保护该子句，只改主句；先判命题支撑，再判词形"
+            )
+        else:
+            action = "删除或降级无证据的强断言，保留同句的对象、效应方向和不确定性；若确有判断，补可回查依据。"
+            loss = "没有损失：删除后命题方向、条件范围、数值、引用和方法顺序均不变"
+            observed = (
+                f"候选所在句含“{hard_token}”强断言，但同句没有数据、引用、范围或方法依据；"
+                "先判命题支撑，再判词形"
+            )
+        return _make_item(
+            candidate,
+            "revise",
+            observed,
+            f"无依据的强断言；位于“{section or '讨论/结论'}”，删除断言后具体论证仍成立",
+            action,
+            "high",
+            source_name,
+            "unsupported_hard_claim",
+        )
+
+    # A summary cue must add a number, citation or explicit limitation; a
+    # bare restatement is a redundant transition even when its wording is
+    # specific.  This is the same rule as the SKILL.md decision table.
+    if summary_cue and len(text) <= 8 and not (has_number or is_citation or is_stat or is_boundary):
+        return _make_item(
+            candidate,
+            "revise",
+            "候选是收束语，但后接内容没有新增数据、引用或明确限定，只是复述前文",
+            f"冗余收束；位于“{section or '结论'}”，删除后段落结论仍由前文承担",
+            "删除冗余收束语，保留前文的具体结果与限制；若收束句补充了数据或引用则不改。",
+            "medium",
+            source_name,
+            "redundant_summary",
+        )
+
+    # A correlation sentence that jumps to causation is an overreach even when
+    # the candidate itself is only the causal clause and the section does not
+    # declare a design.  "相关分析表明……导致……必然……" is the canonical case.
+    if (
+        re.search(r"(导致|决定了|必然|充分说明|毫无疑问)", sentence)
+        and re.search(r"(相关分析|相关性|观察性|横断面|队列|调查)", context_all)
+        and not is_stat
+        and not is_negation
+        and not re.search(r"(不能|无法|不应|不宜|不足以|并非|不代表|不等同)", sentence)
+    ):
+        return _make_item(
+            candidate,
+            "revise",
+            "候选把相关分析写成因果或必然结论；句中没有给出能支持因果识别的设计或统计依据",
+            f"因果越界；位于“{section or '讨论部分'}”，当前证据只能支持相关或条件性表述",
+            "只降低因果/必然强度，保留变量、效应方向和不确定性；不得把相关写成已证实因果，也不得删除真实限制。",
+            "high",
+            source_name,
+            "causal_overreach",
+        )
+
+    # A concrete recommendation to roll out a measure is an overreach even when
+    # the sentence does not contain a clinical population word.
+    if _has(MANAGEMENT_PRESCRIPTION, sentence) and not re.search(
+        r"(方法|材料|研究设计|样本|流程|统计)", section
+    ):
+        return _make_item(
+            candidate,
+            "revise",
+            "候选把研究结果写成“必须/建议推广”的行动处方；没有给出适用范围、条件或实施边界",
+            f"管理/实施处方；位于“{section or '讨论/结论'}”，当前证据只能支持条件性建议",
+            "删除普适推广要求，改为与设计匹配的条件性建议；保留对象、效应方向和不确定性。",
+            "high",
+            source_name,
+            "management_prescription",
+        )
 
     # A clinical or management prescription is an overreach even when it sits
     # in a methods-looking sentence: "must include all patients in routine
@@ -387,7 +720,7 @@ def judge_candidate(packet: dict[str, Any], candidate: dict[str, Any], source: s
             "high",
             source_name,
         )
-    if is_scope:
+    if is_scope and not generic_only_scope:
         return _make_item(
             candidate,
             "keep",
@@ -412,7 +745,8 @@ def judge_candidate(packet: dict[str, Any], candidate: dict[str, Any], source: s
         and _generic_tail(_marker_tail(sentence, GENERIC_SIGNIFICANCE), limit=2)
         and not _has(TECH_SIGNIFICANCE, sentence)
         and not _has(CONSENSUS, sentence)
-        and not (has_number or is_citation or is_scope or is_method or is_stat)
+        and not (has_number or is_citation or is_method or is_stat)
+        and not (is_scope and not generic_only_scope)
     )
     if empty_significance:
         return _make_item(
@@ -509,7 +843,7 @@ def judge_candidate(packet: dict[str, Any], candidate: dict[str, Any], source: s
             "observational_design",
         )
 
-    if generic and _generic_tail(_marker_tail(sentence, GENERIC_SIGNIFICANCE), limit=2) and not _has(TECH_SIGNIFICANCE, sentence) and not (is_citation or has_number or is_scope or is_boundary):
+    if generic and _generic_tail(_marker_tail(sentence, GENERIC_SIGNIFICANCE), limit=2) and not _has(TECH_SIGNIFICANCE, sentence) and not (is_citation or has_number or is_boundary) and not (is_scope and not generic_only_scope):
         return _make_item(
             candidate,
             "revise",
@@ -521,7 +855,7 @@ def judge_candidate(packet: dict[str, Any], candidate: dict[str, Any], source: s
             "generic_significance",
         )
 
-    if emphasis and (_generic_tail(emphasis) or generic) and not (is_scope or is_boundary or is_stat or is_citation):
+    if emphasis and (_generic_tail(emphasis) or generic) and not (is_boundary or is_stat or is_citation) and not (is_scope and not generic_only_scope):
         return _make_item(
             candidate,
             "revise",
@@ -543,6 +877,44 @@ def judge_candidate(packet: dict[str, Any], candidate: dict[str, Any], source: s
             "medium",
             source_name,
             "empty_intensifier",
+        )
+
+    contrast_pair = bool(
+        re.search(r"一方面", paragraph) and re.search(r"另一方面", paragraph)
+    ) and text in {"一方面", "另一方面"}
+    if contrast_pair:
+        return _make_item(
+            candidate,
+            "keep",
+            "候选是“一方面/另一方面”的对照结构标记，两侧各自承载具体结果或条件；不是装饰性枚举",
+            f"对照论证；位于“{section or '正文'}”，连接同一段内的两项互补证据",
+            "保留对照标记及其两侧的具体结果；不得把对照结构当作机械编号删除。",
+            "high",
+            source_name,
+            "contrast_pair",
+        )
+
+    summary_cue = bool(
+        re.match(
+            r"^(综上所述|总而言之|总的来说|总体而言|In summary|In conclusion|Overall)",
+            sentence,
+            re.I,
+        )
+    )
+    if (
+        summary_cue
+        and re.search(r"(重要条件|关键条件|核心条件|重要基础|关键因素|核心因素|关键作用|重要保障|重要前提)", sentence)
+        and not (has_number or is_citation or is_stat)
+    ):
+        return _make_item(
+            candidate,
+            "revise",
+            "候选在收束句把结论写成“重要条件/关键因素”，但同句没有给出数据、引用或范围限定；结论强度超过可核对证据",
+            f"空泛收束/过度概括；位于“{section or '结论'}”，删去断言后具体论证仍成立",
+            "把收束句降为与证据匹配的有限结论，或补可回查依据；保留前文的具体发现和边界，不输出改写稿。",
+            "medium",
+            source_name,
+            "unsupported_summary_conclusion",
         )
 
     if enum and not (is_method or is_definition or is_scope or is_negation):
@@ -595,9 +967,88 @@ def judge_candidate(packet: dict[str, Any], candidate: dict[str, Any], source: s
     )
 
 
+def judge_candidate(packet: dict[str, Any], candidate: dict[str, Any], source: str = "") -> dict[str, Any]:
+    """Apply the final revise gate to the rule-based verdict.
+
+    A candidate may be marked "revise" only when deleting it loses nothing.
+    If the candidate itself carries a definition, method order, evidence
+    limitation, scope, negation, theoretical framework or conclusion boundary,
+    the verdict is downgraded to "keep" and the function is anchored to the
+    original sentence.
+    """
+    item = _decide(packet, candidate, source)
+    sentence = str(candidate.get("sentence") or candidate.get("text") or "")
+    protected = _protected_functions(candidate)
+    if not protected:
+        contextual = _context_function(candidate)
+        if contextual:
+            protected = [contextual]
+    if item.get("decision") == "revise":
+        if protected:
+            name, quote = protected[0]
+            item["decision"] = "keep"
+            item["decision_zh"] = "应保留"
+            item["context_function"] = (
+                f"{name}；位于候选原句，删除或弱化会损失该功能"
+            )
+            item["basis"] = (
+                f"{item.get('basis', '')}；功能锚点：“{quote}”"
+            )
+            item["action"] = (
+                f"保留承担{name}的原句表述；如确需润色，只调整不影响该功能的虚词，"
+                f"不得删除“{quote}”"
+            )
+            item["confidence"] = "high"
+            item["protected_function"] = name
+            item["function_anchor"] = quote
+            item["loss_if_deleted"] = f"会损失{name}：“{quote}”"
+            item["note"] = (str(item.get("note") or "") + "；revise_gate_protected").lstrip("；")
+        else:
+            item["protected_function"] = ""
+            item["function_anchor"] = ""
+            clinical = CLINICAL_CLAUSE.search(sentence)
+            if "仅改主句" in str(item.get("action", "")) and clinical:
+                item["loss_if_deleted"] = (
+                    f"没有损失：只删主句强断言；但“{clinical.group(0)}”的适用范围子句必须保留，不能整句删除。"
+                )
+            else:
+                item["loss_if_deleted"] = (
+                    "没有损失：删除后命题方向、条件范围、数值、引用和方法顺序均不变"
+                )
+    else:
+        if not protected:
+            protected = [_label_keep(candidate, item)]
+        name, quote = protected[0]
+        item["protected_function"] = name
+        item["function_anchor"] = quote
+        item["loss_if_deleted"] = f"会损失{name}：“{quote}”"
+    return item
+
+
 def build_fill(packet: dict[str, Any], example: bool = False) -> dict[str, Any]:
     source = packet.get("source", {}).get("docx") or packet.get("source", {}).get("input") or ""
-    decisions = [judge_candidate(packet, candidate, source) for candidate in packet.get("candidates", [])]
+    decisions: list[dict[str, Any]] = []
+    for candidate in packet.get("candidates", []):
+        try:
+            decisions.append(judge_candidate(packet, candidate, source))
+        except Exception as exc:
+            # One malformed candidate must never drop the whole case.  Emit a
+            # conservative keep with the failure recorded, so every candidate
+            # still reaches result.json.
+            item = _make_item(
+                candidate,
+                "keep",
+                f"候选判断过程异常（{type(exc).__name__}），按保守保留处理",
+                "判断异常；无法核对编辑问题，保留原句",
+                "保留原句；异常已写入 uncertainties，不因单条异常丢弃整份结果。",
+                "low",
+                source,
+                "judge_exception",
+            )
+            item["protected_function"] = "一般陈述"
+            item["function_anchor"] = ""
+            item["loss_if_deleted"] = "保守保留：判断异常，未做删除"
+            decisions.append(item)
     uncertain = []
     for item in decisions:
         if item.get("confidence") == "low":
@@ -609,7 +1060,7 @@ def build_fill(packet: dict[str, Any], example: bool = False) -> dict[str, Any]:
         "schema_version": "1.0",
         "skill": "ai53-context-judge",
         "case_id": packet.get("case_id", ""),
-        "mode": "heuristic",
+        "mode": "agent-fill-draft",
         "generated_at": common.now_iso(),
         "candidate_count": len(decisions),
         "counts": counts,
@@ -637,3 +1088,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

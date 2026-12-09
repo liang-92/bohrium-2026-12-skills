@@ -74,12 +74,19 @@ def _fill_map(fill: dict[str, Any]) -> dict[str, dict[str, Any]]:
 def _anchor_from_candidate(candidate: dict[str, Any], source: str) -> dict[str, Any]:
     start = int(candidate.get("char_start") or 0)
     end = int(candidate.get("char_end") or 0)
+    occurrence = int(candidate.get("occurrence") or 1)
+    occurrence_total = int(candidate.get("occurrence_total") or 1)
+    locator = f"{candidate.get('paragraph_id', 'P000')} 字符 {start}-{end}"
+    if occurrence_total > 1:
+        locator += f"（第 {occurrence} 次出现，共 {occurrence_total} 次）"
     return {
         "source": source,
         "paragraph_id": candidate.get("paragraph_id", ""),
         "char_start": start,
         "char_end": end,
-        "locator": f"{candidate.get('paragraph_id', 'P000')} 字符 {start}-{end}",
+        "occurrence": occurrence,
+        "occurrence_total": occurrence_total,
+        "locator": locator,
         "quote": candidate.get("text", ""),
         "context_quote": candidate.get("sentence", ""),
     }
@@ -98,6 +105,9 @@ def _basis_text(item: dict[str, Any], candidate: dict[str, Any], anchor: dict[st
         raw = "；".join(str(x) for x in raw if str(x).strip())
     raw = str(raw or "").strip()
     if raw:
+        locator = str(anchor.get("locator") or "")
+        if locator and locator not in raw:
+            return f"{raw}；定位：{locator}"
         return raw
     quote = str(anchor.get("quote") or candidate.get("text") or "")
     context = str(anchor.get("context_quote") or candidate.get("sentence") or "")
@@ -201,6 +211,9 @@ def assemble(
                 "context_function": function,
                 "basis": basis_text,
                 "action": action,
+                "protected_function": str(item.get("protected_function") or ""),
+                "function_anchor": str(item.get("function_anchor") or ""),
+                "loss_if_deleted": str(item.get("loss_if_deleted") or ""),
                 "anchor": anchor,
                 "confidence": confidence,
                 "anchor_status": candidate.get("anchor_status", "matched"),
@@ -247,33 +260,19 @@ def assemble(
     counts = {"revise": 0, "keep": 0}
     for item in result:
         counts[item["decision"]] = counts.get(item["decision"], 0) + 1
+    # Keep the formal result to the five fields named by the task contract.
+    # Diagnostics (mode, timings, counts, reasons) stay in work/run-log.json.
+    if status in {"cannot_determine", "refused"} and not uncertain:
+        uncertain.append(reason)
     output = {
-        "schema_version": "1.0",
-        "skill": "ai53-context-judge",
         "case_id": packet.get("case_id", ""),
         "result": result,
         "evidence": evidence,
         "status": status,
-        "status_reason": reason,
         "uncertainties": uncertain,
-        "summary": {
-            "candidates_total": len(candidates),
-            "candidates_reported": len(result),
-            "coverage": round(len(result) / len(candidates), 4) if candidates else 0.0,
-            "decisions": counts,
-        },
-        "run": {
-            "mode": mode,
-            "generated_at": common.now_iso(),
-            "input": packet.get("source", {}).get("input", ""),
-            "docx": packet.get("source", {}).get("docx", ""),
-            "docx_sha256": packet.get("source", {}).get("docx_sha256", ""),
-            "paragraphs": packet.get("counts", {}).get("paragraphs", 0),
-            "candidates": len(candidates),
-            "matched": packet.get("counts", {}).get("matched", 0),
-            "network": False,
-        },
     }
+    # Example/demo runs keep an explicit marker; formal platform runs do not
+    # carry this field, so their top level stays at the five contract fields.
     if example or fill.get("EXAMPLE") or packet.get("EXAMPLE"):
         output["EXAMPLE"] = True
     return output
@@ -291,10 +290,13 @@ def main(argv: list[str] | None = None) -> int:
     fill = common.load_json(args.fill, default={})
     result = assemble(packet, fill, example=args.example, mode=args.mode)
     common.write_json(args.out, result)
+    counts = {"revise": 0, "keep": 0}
+    for item in result["result"]:
+        counts[item["decision"]] = counts.get(item["decision"], 0) + 1
     print(
         f"assemble: case={result['case_id']} status={result['status']} "
-        f"candidates={len(result['result'])} revise={result['summary']['decisions'].get('revise', 0)} "
-        f"keep={result['summary']['decisions'].get('keep', 0)} out={Path(args.out).name}"
+        f"candidates={len(result['result'])} revise={counts.get('revise', 0)} "
+        f"keep={counts.get('keep', 0)} out={Path(args.out).name}"
     )
     return 0
 

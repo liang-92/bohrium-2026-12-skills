@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import common
+import judge
 
 TOP_REQUIRED = ("case_id", "result", "evidence", "status", "uncertainties")
 ITEM_REQUIRED = (
@@ -73,7 +74,13 @@ def check_result(result: dict[str, Any], packet: dict[str, Any], *, formal: bool
 
     expected = _candidate_ids(packet)
     expected_set = set(expected)
+    candidate_map = {
+        str(c.get("candidate_id", "")): c
+        for c in packet.get("candidates", [])
+        if isinstance(c, dict)
+    }
     seen: set[str] = set()
+    used_anchor_spans: dict[tuple[str, int, int], str] = {}
     for index, item in enumerate(results):
         prefix = f"result[{index}]"
         if not isinstance(item, dict):
@@ -105,6 +112,32 @@ def check_result(result: dict[str, Any], packet: dict[str, Any], *, formal: bool
         confidence = item.get("confidence")
         if confidence is not None and str(confidence).lower() not in {"high", "medium", "low"}:
             _problem(problems, "bad_confidence", f"{cid}: confidence={confidence!r} 不在 high/medium/low 内")
+        # Revise gate: a revise must be able to say "deleting it loses nothing"
+        # and must not claim a protected academic function at the same time.
+        protected = str(item.get("protected_function") or "")
+        loss = str(item.get("loss_if_deleted") or "")
+        anchor_text = str(item.get("function_anchor") or "")
+        if decision == "revise":
+            if protected:
+                _problem(problems, "revise_with_protection", f"{cid}: 判改却声明承担{protected}，违反默认保留")
+            source_candidate = candidate_map.get(cid)
+            if source_candidate:
+                recomputed = judge._protected_functions(source_candidate)
+                if recomputed:
+                    _problem(
+                        problems,
+                        "revise_with_protection",
+                        f"{cid}: 从 packet 原文重算到保护功能“{recomputed[0][0]}”，与 revise 冲突",
+                    )
+            if not loss.startswith("没有损失"):
+                _problem(problems, "revise_without_loss", f"{cid}: 判改缺少“没有损失”的删除损失说明")
+        elif decision == "keep" and protected:
+            if not anchor_text:
+                _problem(problems, "keep_missing_function_anchor", f"{cid}: 保留项声明{protected}但没有原句锚点")
+            elif anchor_text not in str(item.get("basis", "")) and anchor_text not in str(item.get("context_function", "")):
+                _problem(problems, "keep_function_anchor_unlinked", f"{cid}: 功能锚点未写入依据或语境功能")
+        elif decision == "keep" and not protected:
+            _problem(problems, "keep_without_protection", f"{cid}: 保留项未标明所保护的定义/条件/方法顺序/证据边界/章节功能")
         basis = item.get("basis")
         if isinstance(basis, str) and not basis.strip():
             _problem(problems, "empty_basis", f"{cid}: basis 为空")
@@ -126,6 +159,35 @@ def check_result(result: dict[str, Any], packet: dict[str, Any], *, formal: bool
             _problem(problems, "quote_unverified", f"{cid}: quote 在 {para_id} 中找不到（{quote[:40]!r}）")
         if anchor_status == "matched" and quote and isinstance(basis, str) and not common.quote_in_text(basis, quote):
             _problem(problems, "basis_quote_missing", f"{cid}: basis 未包含 anchor.quote 的逐字引句")
+        if anchor_status == "matched" and paragraph:
+            start = anchor.get("char_start")
+            end = anchor.get("char_end")
+            if isinstance(start, int) and isinstance(end, int) and 0 <= start < end:
+                span_key = (para_id, start, end)
+                previous = used_anchor_spans.get(span_key)
+                if previous and previous != cid:
+                    _problem(
+                        problems,
+                        "duplicate_anchor_span",
+                        f"{cid} 与 {previous} 共用同一锚点 {para_id}:{start}-{end}；重复引句应区分 occurrence",
+                    )
+                used_anchor_spans[span_key] = cid
+                occurrence = anchor.get("occurrence")
+                if quote and isinstance(occurrence, int) and occurrence > 1:
+                    spans: list[tuple[int, int]] = []
+                    cursor = 0
+                    while cursor <= len(paragraph):
+                        pos = paragraph.find(quote, cursor)
+                        if pos < 0:
+                            break
+                        spans.append((pos, pos + len(quote)))
+                        cursor = pos + max(1, len(quote))
+                    if len(spans) >= occurrence and (start, end) != spans[occurrence - 1]:
+                        _problem(
+                            problems,
+                            "occurrence_mismatch",
+                            f"{cid}: anchor.occurrence={occurrence} 与字符位置 {start}-{end} 不一致",
+                        )
 
     for cid in expected:
         if cid not in seen:
@@ -292,6 +354,26 @@ def selftest(root: Path) -> int:
     bad = copy.deepcopy(result)
     bad["result"][0].pop("action", None)
     cases.append(("missing_action", bad))
+    bad = copy.deepcopy(result)
+    bad["result"][1]["anchor"] = copy.deepcopy(bad["result"][0]["anchor"])
+    cases.append(("duplicate_anchor_span", bad))
+    revise_index = next(
+        (i for i, item in enumerate(result["result"]) if item.get("decision") == "revise"), 0
+    )
+    bad = copy.deepcopy(result)
+    bad["result"][revise_index]["protected_function"] = "定义"
+    bad["result"][revise_index]["function_anchor"] = "是指"
+    cases.append(("revise_with_protection", bad))
+    bad = copy.deepcopy(result)
+    bad["result"][revise_index]["loss_if_deleted"] = ""
+    cases.append(("revise_without_loss", bad))
+    keep_index = next(
+        (i for i, item in enumerate(result["result"]) if item.get("decision") == "keep"), 0
+    )
+    bad = copy.deepcopy(result)
+    bad["result"][keep_index]["protected_function"] = "结论边界"
+    bad["result"][keep_index]["function_anchor"] = ""
+    cases.append(("keep_without_function_anchor", bad))
 
     expected_fail = {
         "missing_decision",
@@ -307,6 +389,10 @@ def selftest(root: Path) -> int:
         "missing_top",
         "decision_zh_mismatch",
         "missing_action",
+        "duplicate_anchor_span",
+        "revise_with_protection",
+        "revise_without_loss",
+        "keep_without_function_anchor",
     }
     failures: list[str] = []
     good_problems = check_result(result, packet, formal=False)

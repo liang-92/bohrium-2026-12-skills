@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "skill": "ai53-context-judge",
+  "case_id": "EX01",
+  "mode": "agent",
+  "generated_at": "2026-12-09T15:28:38+00:00",
+  "candidate_count": 8,
+  "counts": {
+    "revise": 4,
+    "keep": 4
+  },
+  "decisions": [
+    {
+      "candidate_id": "EX01-1",
+      "observed_feature": "候选用“近年来/随着……快速发展”的趋势句代替具体来源；没有年份、引用或可核对数据",
+      "decision": "revise",
+      "decision_zh": "应修改",
+      "context_function": "无出处的趋势断言；位于“1 研究背景与问题”，删除后本段研究问题仍然成立",
+      "basis": "P002：候选“近年来，随着大模型技术的快速发展”；所在句/段“近年来，随着大模型技术的快速发展，越来越多的研究关注开放域问答中的证据溯源问题。”",
+      "action": "删除空泛趋势铺垫或补年份与引用，保留具体研究问题；不把趋势判断写成确定结论。",
+      "anchor": {
+        "source": "example_input.json",
+        "paragraph_id": "P002",
+        "char_start": 0,
+        "char_end": 16,
+        "occurrence": 1,
+        "occurrence_total": 1,
+        "locator": "P002 字符 0-16"
+      },
+      "confidence": "medium",
+      "note": "unsupported_trend",
+      "protected_function": "",
+      "function_anchor": "",
+      "loss_if_deleted": "没有损失：删除后命题方向、条件范围、数值、引用和方法顺序均不变"
+    },
+    {
+      "candidate_id": "EX01-2",
+      "observed_feature": "候选含有术语定义或概念界定（定义词/命名/组成/分类），不是单纯的形式触发",
+      "decision": "keep",
+      "decision_zh": "应保留",
+      "context_function": "术语或概念定义；位于“1 研究背景与问题”，是后文论证的语义基准",
+      "basis": "P003：候选“检索增强生成是指将外部检索结果与参数化语言模型结合，以降低事实性错误的一类方法”；所在句/段“检索增强生成是指将外部检索结果与参数化语言模型结合，以降低事实性错误的一类方法。”",
+      "action": "保留定义及其限定语；如只做文字顺滑，不得删除定义词、分类范围或定义对象。",
+      "anchor": {
+        "source": "example_input.json",
+        "paragraph_id": "P003",
+        "char_start": 0,
+        "char_end": 39,
+        "occurrence": 1,
+        "occurrence_total": 1,
+        "locator": "P003 字符 0-39"
+      },
+      "confidence": "high",
+      "protected_function": "定义",
+      "function_anchor": "检索增强生成是指将外部检索结果与参数化语言模型结合，以降低事实性错误的一类方法。",
+      "loss_if_deleted": "会损失定义：“检索增强生成是指将外部检索结果与参数化语言模型结合，以降低事实性错误的一类方法。”"
+    },
+    {
+      "candidate_id": "EX01-3",
+      "observed_feature": "候选处于方法/操作序列中，编号或顺序词承担步骤定位，而非空泛列举",
+      "decision": "keep",
+      "decision_zh": "应保留",
+      "context_function": "方法顺序或操作步骤；位于“1 研究背景与问题”，删除会改变可复现顺序",
+      "basis": "P004：候选“首先构建候选文档集，然后对段落进行重排，最后用引用约束解码生成答案”；所在句/段“本文首先构建候选文档集，然后对段落进行重排，最后用引用约束解码生成答案。”",
+      "action": "保留步骤顺序、操作对象和条件；不得把编号外壳或方法动作当作 AI 味删除。",
+      "anchor": {
+        "source": "example_input.json",
+        "paragraph_id": "P004",
+        "char_start": 2,
+        "char_end": 35,
+        "occurrence": 1,
+        "occurrence_total": 1,
+        "locator": "P004 字符 2-35"
+      },
+      "confidence": "high",
+      "protected_function": "方法顺序",
+      "function_anchor": "本文首先构建候选文档集，然后对段落进行重排，最后用引用约束解码生成答案。",
+      "loss_if_deleted": "会损失方法顺序：“本文首先构建候选文档集，然后对段落进行重排，最后用引用约束解码生成答案。”"
+    },
+    {
+      "candidate_id": "EX01-4",
+      "observed_feature": "候选所在句含“不可替代/重要条件/必须推广”等强断言，但同句没有数据、引用、范围或方法依据；先判命题支撑，再判词形",
+      "decision": "revise",
+      "decision_zh": "应修改",
+      "context_function": "无依据的强断言；位于“1 研究背景与问题”，删除断言后具体论证仍成立",
+      "basis": "P005：候选“值得注意的是”；所在句/段“值得注意的是，该结果具有重要的理论意义和现实意义。”",
+      "action": "删除或降级无证据的强断言，保留同句的对象、效应方向和不确定性；若确有判断，补可回查依据。",
+      "anchor": {
+        "source": "example_input.json",
+        "paragraph_id": "P005",
+        "char_start": 0,
+        "char_end": 6,
+        "occurrence": 1,
+        "occurrence_total": 1,
+        "locator": "P005 字符 0-6"
+      },
+      "confidence": "high",
+      "note": "unsupported_hard_claim",
+      "protected_function": "",
+      "function_anchor": "",
+      "loss_if_deleted": "没有损失：删除后命题方向、条件范围、数值、引用和方法顺序均不变"
+    },
+    {
+      "candidate_id": "EX01-5",
+      "observed_feature": "候选句包含可核对的数据、统计量或引用锚点，属于结果/证据陈述",
+      "decision": "keep",
+      "decision_zh": "应保留",
+      "context_function": "结果报告或证据限定；位于“1 研究背景与问题”，数字和比较对象不可丢失",
+      "basis": "P006：候选“显著提升了12.4个百分点（p<0.05）”；所在句/段“在内部测试集上，该方法将答案准确率显著提升了12.4个百分点（p<0.05）。”",
+      "action": "保留数值、比较方向、统计口径和引用；不得为了语气顺滑改写结果强度。",
+      "anchor": {
+        "source": "example_input.json",
+        "paragraph_id": "P006",
+        "char_start": 17,
+        "char_end": 38,
+        "occurrence": 1,
+        "occurrence_total": 1,
+        "locator": "P006 字符 17-38"
+      },
+      "confidence": "high",
+      "protected_function": "证据限定",
+      "function_anchor": "在内部测试集上，该方法将答案准确率显著提升了12.4个百分点（p<0.05）。",
+      "loss_if_deleted": "会损失证据限定：“在内部测试集上，该方法将答案准确率显著提升了12.4个百分点（p<0.05）。”"
+    },
+    {
+      "candidate_id": "EX01-6",
+      "observed_feature": "候选含有否定或排除范围，删除会反转命题或扩大结论",
+      "decision": "keep",
+      "decision_zh": "应保留",
+      "context_function": "否定/排除范围；位于“1 研究背景与问题”，是论证成立的条件",
+      "basis": "P007：候选“仅适用于同一领域内的闭卷评测”；所在句/段“然而，该结论仅适用于同一领域内的闭卷评测，不能直接外推到开放网络环境。”",
+      "action": "保留否定词及其作用域；不得把“未/不能/并非”改为肯定或弱化排除范围。",
+      "anchor": {
+        "source": "example_input.json",
+        "paragraph_id": "P007",
+        "char_start": 6,
+        "char_end": 20,
+        "occurrence": 1,
+        "occurrence_total": 1,
+        "locator": "P007 字符 6-20"
+      },
+      "confidence": "high",
+      "protected_function": "适用范围",
+      "function_anchor": "然而，该结论仅适用于同一领域内的闭卷评测，不能直接外推到开放网络环境。",
+      "loss_if_deleted": "会损失适用范围：“然而，该结论仅适用于同一领域内的闭卷评测，不能直接外推到开放网络环境。”"
+    },
+    {
+      "candidate_id": "EX01-7",
+      "observed_feature": "候选是收束语，但后接内容没有新增数据、引用或明确限定，只是复述前文",
+      "decision": "revise",
+      "decision_zh": "应修改",
+      "context_function": "冗余收束；位于“1 研究背景与问题”，删除后段落结论仍由前文承担",
+      "basis": "P008：候选“综上所述”；所在句/段“综上所述，本文提出的流程在受控评测中改善了证据可追溯性。”",
+      "action": "删除冗余收束语，保留前文的具体结果与限制；若收束句补充了数据或引用则不改。",
+      "anchor": {
+        "source": "example_input.json",
+        "paragraph_id": "P008",
+        "char_start": 0,
+        "char_end": 4,
+        "occurrence": 1,
+        "occurrence_total": 1,
+        "locator": "P008 字符 0-4"
+      },
+      "confidence": "medium",
+      "note": "redundant_summary",
+      "protected_function": "",
+      "function_anchor": "",
+      "loss_if_deleted": "没有损失：删除后命题方向、条件范围、数值、引用和方法顺序均不变"
+    },
+    {
+      "candidate_id": "EX01-8",
+      "observed_feature": "候选用“大量/普遍/众所周知”等共识标签替代具体出处；没有可回查的引用或结果锚点",
+      "decision": "revise",
+      "decision_zh": "应修改",
+      "context_function": "无出处的共识性铺垫；位于“1 研究背景与问题”，删除后不影响本段的具体命题",
+      "basis": "P009：候选“毋庸置疑，本研究填补了开放域问答证据溯源的研究空白”；所在句/段“毋庸置疑，本研究填补了开放域问答证据溯源的研究空白。”",
+      "action": "删除无出处的笼统归因，保留本段可核对的研究问题；若确需综述判断，应补可回查引用，不得写成确定结论。",
+      "anchor": {
+        "source": "example_input.json",
+        "paragraph_id": "P009",
+        "char_start": 0,
+        "char_end": 25,
+        "occurrence": 1,
+        "occurrence_total": 1,
+        "locator": "P009 字符 0-25"
+      },
+      "confidence": "high",
+      "note": "unsupported_consensus",
+      "protected_function": "",
+      "function_anchor": "",
+      "loss_if_deleted": "没有损失：删除后命题方向、条件范围、数值、引用和方法顺序均不变"
+    }
+  ],
+  "uncertainties": [
+    "example_fill 未带完整 fill_metadata，示例按 partial 走"
+  ],
+  "EXAMPLE": true,
+  "fill_metadata": {
+    "model_version": "",
+    "temperature": null,
+    "seed": null
+  }
+}

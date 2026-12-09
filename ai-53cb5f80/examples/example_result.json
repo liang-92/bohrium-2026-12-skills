@@ -1,6 +1,4 @@
 {
-  "schema_version": "1.0",
-  "skill": "ai53-context-judge",
   "case_id": "EX01",
   "result": [
     {
@@ -9,13 +7,18 @@
       "decision": "revise",
       "decision_zh": "应修改",
       "context_function": "无出处的趋势断言；位于“1 研究背景与问题”，删除后本段研究问题仍然成立",
-      "basis": "P002：候选“近年来，随着大模型技术的快速发展”；所在句/段“近年来，随着大模型技术的快速发展，越来越多的研究关注开放域问答中的证据溯源问题。”",
+      "basis": "P002：候选“近年来，随着大模型技术的快速发展”；所在句/段“近年来，随着大模型技术的快速发展，越来越多的研究关注开放域问答中的证据溯源问题。”；定位：P002 字符 0-16",
       "action": "删除空泛趋势铺垫或补年份与引用，保留具体研究问题；不把趋势判断写成确定结论。",
+      "protected_function": "",
+      "function_anchor": "",
+      "loss_if_deleted": "没有损失：删除后命题方向、条件范围、数值、引用和方法顺序均不变",
       "anchor": {
         "source": "example_input.json",
         "paragraph_id": "P002",
         "char_start": 0,
         "char_end": 16,
+        "occurrence": 1,
+        "occurrence_total": 1,
         "locator": "P002 字符 0-16",
         "quote": "近年来，随着大模型技术的快速发展",
         "context_quote": "近年来，随着大模型技术的快速发展，越来越多的研究关注开放域问答中的证据溯源问题。"
@@ -29,13 +32,18 @@
       "decision": "keep",
       "decision_zh": "应保留",
       "context_function": "术语或概念定义；位于“1 研究背景与问题”，是后文论证的语义基准",
-      "basis": "P003：候选“检索增强生成是指将外部检索结果与参数化语言模型结合，以降低事实性错误的一类方法”；所在句/段“检索增强生成是指将外部检索结果与参数化语言模型结合，以降低事实性错误的一类方法。”",
+      "basis": "P003：候选“检索增强生成是指将外部检索结果与参数化语言模型结合，以降低事实性错误的一类方法”；所在句/段“检索增强生成是指将外部检索结果与参数化语言模型结合，以降低事实性错误的一类方法。”；定位：P003 字符 0-39",
       "action": "保留定义及其限定语；如只做文字顺滑，不得删除定义词、分类范围或定义对象。",
+      "protected_function": "定义",
+      "function_anchor": "检索增强生成是指将外部检索结果与参数化语言模型结合，以降低事实性错误的一类方法。",
+      "loss_if_deleted": "会损失定义：“检索增强生成是指将外部检索结果与参数化语言模型结合，以降低事实性错误的一类方法。”",
       "anchor": {
         "source": "example_input.json",
         "paragraph_id": "P003",
         "char_start": 0,
         "char_end": 39,
+        "occurrence": 1,
+        "occurrence_total": 1,
         "locator": "P003 字符 0-39",
         "quote": "检索增强生成是指将外部检索结果与参数化语言模型结合，以降低事实性错误的一类方法",
         "context_quote": "检索增强生成是指将外部检索结果与参数化语言模型结合，以降低事实性错误的一类方法。"
@@ -49,13 +57,18 @@
       "decision": "keep",
       "decision_zh": "应保留",
       "context_function": "方法顺序或操作步骤；位于“1 研究背景与问题”，删除会改变可复现顺序",
-      "basis": "P004：候选“首先构建候选文档集，然后对段落进行重排，最后用引用约束解码生成答案”；所在句/段“本文首先构建候选文档集，然后对段落进行重排，最后用引用约束解码生成答案。”",
+      "basis": "P004：候选“首先构建候选文档集，然后对段落进行重排，最后用引用约束解码生成答案”；所在句/段“本文首先构建候选文档集，然后对段落进行重排，最后用引用约束解码生成答案。”；定位：P004 字符 2-35",
       "action": "保留步骤顺序、操作对象和条件；不得把编号外壳或方法动作当作 AI 味删除。",
+      "protected_function": "方法顺序",
+      "function_anchor": "本文首先构建候选文档集，然后对段落进行重排，最后用引用约束解码生成答案。",
+      "loss_if_deleted": "会损失方法顺序：“本文首先构建候选文档集，然后对段落进行重排，最后用引用约束解码生成答案。”",
       "anchor": {
         "source": "example_input.json",
         "paragraph_id": "P004",
         "char_start": 2,
         "char_end": 35,
+        "occurrence": 1,
+        "occurrence_total": 1,
         "locator": "P004 字符 2-35",
         "quote": "首先构建候选文档集，然后对段落进行重排，最后用引用约束解码生成答案",
         "context_quote": "本文首先构建候选文档集，然后对段落进行重排，最后用引用约束解码生成答案。"
@@ -65,22 +78,27 @@
     },
     {
       "candidate_id": "EX01-4",
-      "observed_feature": "候选句用“重要意义/填补空白/广阔前景”等评价替代具体信息，未给出对象、机制、数据或引用",
+      "observed_feature": "候选所在句含“不可替代/重要条件/必须推广”等强断言，但同句没有数据、引用、范围或方法依据；先判命题支撑，再判词形",
       "decision": "revise",
       "decision_zh": "应修改",
-      "context_function": "空泛价值判断；位于“1 研究背景与问题”，删去评价词后不丢失可核对信息",
-      "basis": "P005：候选“值得注意的是”；所在句/段“值得注意的是，该结果具有重要的理论意义和现实意义。”",
-      "action": "删除评价性空话，保留同句中具体的结果、对象或条件；若确有价值判断，须补可回查依据。",
+      "context_function": "无依据的强断言；位于“1 研究背景与问题”，删除断言后具体论证仍成立",
+      "basis": "P005：候选“值得注意的是”；所在句/段“值得注意的是，该结果具有重要的理论意义和现实意义。”；定位：P005 字符 0-6",
+      "action": "删除或降级无证据的强断言，保留同句的对象、效应方向和不确定性；若确有判断，补可回查依据。",
+      "protected_function": "",
+      "function_anchor": "",
+      "loss_if_deleted": "没有损失：删除后命题方向、条件范围、数值、引用和方法顺序均不变",
       "anchor": {
         "source": "example_input.json",
         "paragraph_id": "P005",
         "char_start": 0,
         "char_end": 6,
+        "occurrence": 1,
+        "occurrence_total": 1,
         "locator": "P005 字符 0-6",
         "quote": "值得注意的是",
         "context_quote": "值得注意的是，该结果具有重要的理论意义和现实意义。"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "anchor_status": "matched"
     },
     {
@@ -89,13 +107,18 @@
       "decision": "keep",
       "decision_zh": "应保留",
       "context_function": "结果报告或证据限定；位于“1 研究背景与问题”，数字和比较对象不可丢失",
-      "basis": "P006：候选“显著提升了12.4个百分点（p<0.05）”；所在句/段“在内部测试集上，该方法将答案准确率显著提升了12.4个百分点（p<0.05）。”",
+      "basis": "P006：候选“显著提升了12.4个百分点（p<0.05）”；所在句/段“在内部测试集上，该方法将答案准确率显著提升了12.4个百分点（p<0.05）。”；定位：P006 字符 17-38",
       "action": "保留数值、比较方向、统计口径和引用；不得为了语气顺滑改写结果强度。",
+      "protected_function": "证据限定",
+      "function_anchor": "在内部测试集上，该方法将答案准确率显著提升了12.4个百分点（p<0.05）。",
+      "loss_if_deleted": "会损失证据限定：“在内部测试集上，该方法将答案准确率显著提升了12.4个百分点（p<0.05）。”",
       "anchor": {
         "source": "example_input.json",
         "paragraph_id": "P006",
         "char_start": 17,
         "char_end": 38,
+        "occurrence": 1,
+        "occurrence_total": 1,
         "locator": "P006 字符 17-38",
         "quote": "显著提升了12.4个百分点（p<0.05）",
         "context_quote": "在内部测试集上，该方法将答案准确率显著提升了12.4个百分点（p<0.05）。"
@@ -109,13 +132,18 @@
       "decision": "keep",
       "decision_zh": "应保留",
       "context_function": "否定/排除范围；位于“1 研究背景与问题”，是论证成立的条件",
-      "basis": "P007：候选“仅适用于同一领域内的闭卷评测”；所在句/段“然而，该结论仅适用于同一领域内的闭卷评测，不能直接外推到开放网络环境。”",
+      "basis": "P007：候选“仅适用于同一领域内的闭卷评测”；所在句/段“然而，该结论仅适用于同一领域内的闭卷评测，不能直接外推到开放网络环境。”；定位：P007 字符 6-20",
       "action": "保留否定词及其作用域；不得把“未/不能/并非”改为肯定或弱化排除范围。",
+      "protected_function": "适用范围",
+      "function_anchor": "然而，该结论仅适用于同一领域内的闭卷评测，不能直接外推到开放网络环境。",
+      "loss_if_deleted": "会损失适用范围：“然而，该结论仅适用于同一领域内的闭卷评测，不能直接外推到开放网络环境。”",
       "anchor": {
         "source": "example_input.json",
         "paragraph_id": "P007",
         "char_start": 6,
         "char_end": 20,
+        "occurrence": 1,
+        "occurrence_total": 1,
         "locator": "P007 字符 6-20",
         "quote": "仅适用于同一领域内的闭卷评测",
         "context_quote": "然而，该结论仅适用于同一领域内的闭卷评测，不能直接外推到开放网络环境。"
@@ -125,17 +153,22 @@
     },
     {
       "candidate_id": "EX01-7",
-      "observed_feature": "候选虽有形式触发，但在当前句中仍承担可识别的学术功能；不能仅凭词形判为应修改",
-      "decision": "keep",
-      "decision_zh": "应保留",
-      "context_function": "段落衔接或一般性陈述；未发现足以支持删除的空泛包装；位于“1 研究背景与问题”，删除或弱化会改变原句的信息或语气",
-      "basis": "P008：候选“综上所述”；所在句/段“综上所述，本文提出的流程在受控评测中改善了证据可追溯性。”",
-      "action": "保留原句及其段落衔接或一般性陈述；未发现足以支持删除的空泛包装；如确需润色，只调整不影响命题、方法顺序、证据边界和引用锚点的虚词。",
+      "observed_feature": "候选是收束语，但后接内容没有新增数据、引用或明确限定，只是复述前文",
+      "decision": "revise",
+      "decision_zh": "应修改",
+      "context_function": "冗余收束；位于“1 研究背景与问题”，删除后段落结论仍由前文承担",
+      "basis": "P008：候选“综上所述”；所在句/段“综上所述，本文提出的流程在受控评测中改善了证据可追溯性。”；定位：P008 字符 0-4",
+      "action": "删除冗余收束语，保留前文的具体结果与限制；若收束句补充了数据或引用则不改。",
+      "protected_function": "",
+      "function_anchor": "",
+      "loss_if_deleted": "没有损失：删除后命题方向、条件范围、数值、引用和方法顺序均不变",
       "anchor": {
         "source": "example_input.json",
         "paragraph_id": "P008",
         "char_start": 0,
         "char_end": 4,
+        "occurrence": 1,
+        "occurrence_total": 1,
         "locator": "P008 字符 0-4",
         "quote": "综上所述",
         "context_quote": "综上所述，本文提出的流程在受控评测中改善了证据可追溯性。"
@@ -149,13 +182,18 @@
       "decision": "revise",
       "decision_zh": "应修改",
       "context_function": "无出处的共识性铺垫；位于“1 研究背景与问题”，删除后不影响本段的具体命题",
-      "basis": "P009：候选“毋庸置疑，本研究填补了开放域问答证据溯源的研究空白”；所在句/段“毋庸置疑，本研究填补了开放域问答证据溯源的研究空白。”",
+      "basis": "P009：候选“毋庸置疑，本研究填补了开放域问答证据溯源的研究空白”；所在句/段“毋庸置疑，本研究填补了开放域问答证据溯源的研究空白。”；定位：P009 字符 0-25",
       "action": "删除无出处的笼统归因，保留本段可核对的研究问题；若确需综述判断，应补可回查引用，不得写成确定结论。",
+      "protected_function": "",
+      "function_anchor": "",
+      "loss_if_deleted": "没有损失：删除后命题方向、条件范围、数值、引用和方法顺序均不变",
       "anchor": {
         "source": "example_input.json",
         "paragraph_id": "P009",
         "char_start": 0,
         "char_end": 25,
+        "occurrence": 1,
+        "occurrence_total": 1,
         "locator": "P009 字符 0-25",
         "quote": "毋庸置疑，本研究填补了开放域问答证据溯源的研究空白",
         "context_quote": "毋庸置疑，本研究填补了开放域问答证据溯源的研究空白。"
@@ -231,29 +269,10 @@
     }
   ],
   "status": "partial",
-  "status_reason": "已覆盖 8/8 个候选，但存在锚点、字段或置信度缺口",
   "uncertainties": [
-    "未提供 .docx，使用输入中的 paragraphs 文本夹具"
+    "example_fill 未带完整 fill_metadata，示例按 partial 走",
+    "fill_metadata_missing：--fill 缺少 model_version/temperature/seed，无法证明是真模型判断"
   ],
-  "summary": {
-    "candidates_total": 8,
-    "candidates_reported": 8,
-    "coverage": 1.0,
-    "decisions": {
-      "revise": 3,
-      "keep": 5
-    }
-  },
-  "run": {
-    "mode": "heuristic",
-    "generated_at": "2026-12-05T03:47:44+00:00",
-    "input": "example_input.json",
-    "docx": "",
-    "docx_sha256": "",
-    "paragraphs": 9,
-    "candidates": 8,
-    "matched": 8,
-    "network": false
-  },
-  "EXAMPLE": true
+  "EXAMPLE": true,
+  "status_code": "fill_metadata_missing"
 }

@@ -505,6 +505,56 @@ def _candidate_offsets(item: Any) -> tuple[int | None, int | None]:
     return start_i, end_i
 
 
+def _candidate_occurrence(item: Any) -> int:
+    """Read a 1-based occurrence hint without treating a list index as one."""
+    if not isinstance(item, dict):
+        return 0
+    for key in ("occurrence", "occurrence_index", "occurrence_no", "nth_occurrence"):
+        value = item.get(key)
+        if isinstance(value, bool):
+            continue
+        try:
+            number = int(value)
+        except (TypeError, ValueError):
+            continue
+        if number > 0:
+            return number
+    return 0
+
+
+def _occurrences(text: str, quote: str) -> list[dict[str, Any]]:
+    """All non-overlapping placements of quote in text, exact first.
+
+    The caller uses the index in this list as the 1-based occurrence, so a
+    repeated quote is never silently collapsed onto the first hit.
+    """
+    text = text or ""
+    quote = (quote or "").strip()
+    if not quote:
+        return []
+    exact: list[dict[str, Any]] = []
+    cursor = 0
+    while cursor <= len(text):
+        pos = text.find(quote, cursor)
+        if pos < 0:
+            break
+        exact.append({"start": pos, "end": pos + len(quote), "precision": "exact"})
+        cursor = pos + max(1, len(quote))
+    if exact:
+        return exact
+    loose: list[dict[str, Any]] = []
+    cursor = 0
+    while cursor < len(text):
+        found = common.find_quote_loose(text[cursor:], quote)
+        if not found:
+            break
+        start = cursor + int(found["start"])
+        end = cursor + int(found["end"])
+        loose.append({"start": start, "end": end, "precision": found.get("precision", "loose")})
+        cursor = max(end, cursor + 1)
+    return loose
+
+
 def _candidate_id(item: Any, case_id: str, index: int) -> str:
     if isinstance(item, dict):
         raw = common.first_nonempty(
@@ -619,76 +669,65 @@ def _attach_candidate(
     cid = _candidate_id(raw_item, case_id, index)
     para_hint = _candidate_para(raw_item)
     start_hint, end_hint = _candidate_offsets(raw_item)
+    occurrence_hint = _candidate_occurrence(raw_item)
 
     target = _resolve_para_id(para_hint, paragraphs)
 
-    def _scan(paras: list[dict[str, Any]]) -> tuple[dict[str, Any], int, int, str] | None:
-        for para in paras:
-            if not para.get("text"):
-                continue
-            ptext = para["text"]
-            if start_hint is not None and end_hint is not None and end_hint <= len(ptext):
-                sliced = ptext[start_hint:end_hint]
-                if not text or common.norm_ws(sliced) == common.norm_ws(text):
-                    return para, start_hint, end_hint, "offset"
-            if text:
-                needle = text
-                pos = ptext.find(needle)
-                if pos < 0:
-                    found = common.find_quote_loose(ptext, needle)
-                    if found:
-                        pos, end = found["start"], found["end"]
-                        precision = found["precision"]
-                    else:
-                        continue
-                else:
-                    end = pos + len(needle)
-                    precision = "exact"
-                key = (para["paragraph_id"], pos, end)
-                if key in used_spans and len(paras) > 1:
-                    continue
-                if precision == "exact":
-                    return para, pos, end, precision
-                best_local = (para, pos, end, precision)
-                # keep looking for an exact hit in the remaining paragraphs
-                later = _scan_after(paras, para, best_local)
-                return later or best_local
-        return None
-
-    def _scan_after(
-        paras: list[dict[str, Any]],
-        current: dict[str, Any],
-        fallback: tuple[dict[str, Any], int, int, str],
-    ) -> tuple[dict[str, Any], int, int, str] | None:
-        seen_current = False
-        for para in paras:
-            if not seen_current:
-                if para is current:
-                    seen_current = True
-                continue
-            if not para.get("text"):
-                continue
-            ptext = para["text"]
-            if not text:
-                continue
-            pos = ptext.find(text)
-            if pos < 0:
-                found = common.find_quote_loose(ptext, text)
-                if not found:
-                    continue
-                pos, end, precision = found["start"], found["end"], found["precision"]
-            else:
-                end, precision = pos + len(text), "exact"
-            key = (para["paragraph_id"], pos, end)
+    def _choose(para: dict[str, Any]) -> tuple[dict[str, Any], int, int, str, int, int] | None:
+        ptext = str(para.get("text") or "")
+        if not ptext:
+            return None
+        spans = _occurrences(ptext, text) if text else []
+        total = len(spans)
+        if start_hint is not None and end_hint is not None and 0 <= start_hint < end_hint <= len(ptext):
+            sliced = ptext[start_hint:end_hint]
+            if not text or common.norm_ws(sliced) == common.norm_ws(text):
+                key = (str(para.get("paragraph_id", "")), start_hint, end_hint)
+                if key not in used_spans:
+                    return para, start_hint, end_hint, "offset", occurrence_hint or 1, total or 1
+        if not text:
+            return None
+        if occurrence_hint:
+            if occurrence_hint > total:
+                return None
+            span = spans[occurrence_hint - 1]
+            key = (str(para.get("paragraph_id", "")), int(span["start"]), int(span["end"]))
+            if key in used_spans:
+                return None
+            return (
+                para,
+                int(span["start"]),
+                int(span["end"]),
+                str(span.get("precision", "exact")),
+                occurrence_hint,
+                total,
+            )
+        for position, span in enumerate(spans, start=1):
+            key = (str(para.get("paragraph_id", "")), int(span["start"]), int(span["end"]))
             if key in used_spans:
                 continue
-            if precision == "exact":
-                return para, pos, end, precision
+            return (
+                para,
+                int(span["start"]),
+                int(span["end"]),
+                str(span.get("precision", "exact")),
+                position,
+                total,
+            )
         return None
 
-    best = _scan([target] if target else paragraphs)
-    if best is None and target:
-        best = _scan([p for p in paragraphs if p is not target])
+    # A supplied paragraph id is authoritative.  If it does not contain the
+    # requested occurrence, report unmatched instead of silently moving the
+    # candidate to another paragraph.
+    if target is not None:
+        best = _choose(target)
+    else:
+        best = None
+        for para in paragraphs:
+            best = _choose(para)
+            if best is not None:
+                break
+
     if best is None:
         # Keep the item visible but never fabricate an anchor.
         para = target or (paragraphs[0] if paragraphs else {"paragraph_id": "P000", "text": "", "section": ""})
@@ -698,6 +737,8 @@ def _attach_candidate(
             "paragraph_id": para.get("paragraph_id", "P000"),
             "char_start": 0,
             "char_end": 0,
+            "occurrence": occurrence_hint or 0,
+            "occurrence_total": 0,
             "sentence": "",
             "paragraph_text": para.get("text", ""),
             "section": para.get("section", ""),
@@ -708,7 +749,7 @@ def _attach_candidate(
             "anchor_precision": "none",
         }
 
-    para, start, end, precision = best
+    para, start, end, precision, occurrence, occurrence_total = best
     used_spans.add((para["paragraph_id"], start, end))
     sentence_info = common.sentence_around(para["text"], start, end)
     highlighted = bool(isinstance(raw_item, dict) and raw_item.get("highlighted"))
@@ -722,6 +763,8 @@ def _attach_candidate(
         "paragraph_id": para["paragraph_id"],
         "char_start": start,
         "char_end": end,
+        "occurrence": occurrence,
+        "occurrence_total": occurrence_total,
         "sentence": sentence_info["sentence"],
         "paragraph_text": para["text"],
         "section": para.get("section", ""),
@@ -832,6 +875,7 @@ def build_packet(input_value: str, case_id_override: str = "", example: bool = F
     else:
         docx_path = _find_docx(data, base, allow_glob=not inline_paragraphs)
     warnings: list[str] = []
+    notes: list[str] = []
     document: dict[str, Any]
     if docx_path is not None:
         try:
@@ -848,7 +892,7 @@ def build_packet(input_value: str, case_id_override: str = "", example: bool = F
             "warnings": [] if paragraphs else ["未提供 .docx，且输入中没有 paragraphs 字段"],
         }
         if paragraphs:
-            warnings.append("未提供 .docx，使用输入中的 paragraphs 文本夹具")
+            notes.append("输入使用 paragraphs 文本夹具，未读取 .docx")
 
     warnings.extend(str(item) for item in document.get("warnings", []) if str(item).strip())
 
@@ -891,7 +935,6 @@ def build_packet(input_value: str, case_id_override: str = "", example: bool = F
                     f"{item['candidate_id']} 候选组仅找到 {len(member_spans)}/{member_count} 个成员，组跨度可能不完整"
                 )
 
-    notes: list[str] = []
     if highlight_candidates and not raw_candidates:
         notes.append("候选清单缺失，按黄色高亮生成候选编号")
     if group_candidates:
