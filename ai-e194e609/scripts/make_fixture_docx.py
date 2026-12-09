@@ -30,6 +30,14 @@ def _para(text: str, highlight: bool = False) -> str:
     return "<w:p>%s</w:p>" % _run(text, highlight)
 
 
+def _write_member(zf: zipfile.ZipFile, name: str, data: str) -> None:
+    """Write a ZIP member with a fixed timestamp so two runs hash identically."""
+    info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+    info.compress_type = zipfile.ZIP_DEFLATED
+    info.external_attr = 0o600 << 16
+    zf.writestr(info, data)
+
+
 def build_docx(case_dir: str, out: str, strip_highlight: bool = False,
                multi: bool = False, table: bool = False) -> str:
     manuscript = common.as_dict(common.read_json(os.path.join(case_dir, "manuscript.json"), {}))
@@ -51,10 +59,10 @@ def build_docx(case_dir: str, out: str, strip_highlight: bool = False,
            "<w:body>%s</w:body></w:document>" % "".join(body))
     os.makedirs(os.path.dirname(os.path.abspath(out)) or ".", exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("[Content_Types].xml",
-                    '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
-                    '<Default Extension="xml" ContentType="application/xml"/></Types>')
-        zf.writestr("word/document.xml", xml)
+        _write_member(zf, "[Content_Types].xml",
+                      '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+                      '<Default Extension="xml" ContentType="application/xml"/></Types>')
+        _write_member(zf, "word/document.xml", xml)
     return out
 
 

@@ -384,6 +384,11 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     if args.selftest:
         return selftest()
+    try:
+        args.work = common.ensure_writable_dir(args.work)
+    except Exception as exc:
+        print("EXTRACT cannot_determine: work 目录不可写: %s" % exc)
+        return 2
     cfg = common.load_config()
     case_path = common.find_case_file(args.input)
     case = common.as_dict(common.read_json(case_path, {})) if case_path else {}
@@ -425,10 +430,21 @@ def main(argv=None) -> int:
         })
         print("EXTRACT cannot_determine: %s" % exc)
         return 2
-    diag = diagnose.diagnose_targets(targets)
-    diagnose.write_diagnosis(args.work, diag)
-    write_extract(args.work, src, case, paragraphs, targets, locked, uncertain,
-                  diagnosis=diag, config=cfg, expected_targets=expected_targets)
+    try:
+        diag = diagnose.diagnose_targets(targets)
+        diagnose.write_diagnosis(args.work, diag)
+        write_extract(args.work, src, case, paragraphs, targets, locked, uncertain,
+                      diagnosis=diag, config=cfg, expected_targets=expected_targets)
+    except Exception as exc:  # noqa: BLE001 - return a machine-readable failure, not a traceback
+        try:
+            common.write_json(os.path.join(args.work, "extract-error.json"), {
+                "status": "cannot_determine",
+                "reason": "写提取结果失败: %s" % exc,
+            })
+        except Exception:
+            pass
+        print("EXTRACT cannot_determine: 写提取结果失败: %s" % exc)
+        return 2
     print("EXTRACT targets=%d locked=%d paragraphs=%d uncertainties=%d" %
           (len(targets), len(locked), len(paragraphs), len(uncertain)))
     return 0

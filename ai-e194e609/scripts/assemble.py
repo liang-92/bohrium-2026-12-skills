@@ -112,7 +112,132 @@ def _note_repeats(replacements: List[Dict[str, Any]]) -> List[str]:
     return sorted(note for note, where in seen.items() if len(where) >= 3)
 
 
+def _missing_rewrites_result(case_id: str, targets: List[Dict[str, Any]],
+                             paragraphs: List[Dict[str, Any]], extraction: Dict[str, Any],
+                             case: Dict[str, Any], task: str) -> Dict[str, Any]:
+    """A complete, honest partial result when no rewrite was produced.
+
+    It deliberately contains no replacement text: a near-copy of the source is
+    worse than an explicit ``partial`` because it can be mistaken for a real
+    rewrite.  Every target is still listed so the reviewer sees exactly what is
+    missing.
+    """
+    replacements = []
+    checklist = []
+    evidence = []
+    for target in targets:
+        tid = common.text(target.get("target_id")).upper()
+        pid = common.text(target.get("paragraph_id"))
+        original = common.text(target.get("original"))
+        fid = {key: {"status": "missing", "note": "同一次运行内没有生成替换稿"}
+               for key in FIELDS}
+        replacements.append({
+            "target_id": tid,
+            "paragraph_id": pid,
+            "original": original,
+            "replacement": "",
+            "reason": "同一次运行内没有 rewrites.json，未生成替换稿",
+            "unchanged_justified": False,
+            "fidelity": fid,
+            "status": "review",
+            "guard": {"rewrites_missing": True},
+        })
+        checklist.append({
+            "target_id": tid, "paragraph_id": pid,
+            "original": original, "replacement": "",
+            "facts": fid["facts"], "conditions": fid["conditions"],
+            "citations": fid["citations"], "evidence": fid["evidence"],
+            "claim_strength": fid["claim_strength"], "status": "review",
+        })
+        evidence.append({
+            "kind": "missing_rewrites",
+            "target_id": tid,
+            "paragraph_id": pid,
+            "original_quote": common.truncate(original, 500),
+            "replacement_quote": "",
+            "checks": {"rewrites_present": False},
+            "sentence_ledger": [],
+        })
+    issues = [{
+        "target_id": None,
+        "code": "rewrites_missing",
+        "detail": "本次运行没有 work/rewrites.json；未用近似复制冒充改写",
+    }]
+    uncertainties = common.as_list(extraction.get("uncertainties")) + [{
+        "code": "rewrites_missing",
+        "item": "逐段改写稿缺失",
+        "why": "同一次运行内没有写入 work/rewrites.json，无法装配真实替换稿",
+        "next": "按 work/rewrite-plan.md 写入 rewrites.json 后重跑入口",
+        "blocking": True,
+    }]
+    result = {
+        "case_id": case_id,
+        "status": "partial",
+        "status_reason": "work/rewrites.json 缺失；未生成替换稿，不提交近似复制",
+        "task": task,
+        "result": {
+            "case_id": case_id,
+            "paragraphs": paragraphs,
+            "replacements": replacements,
+            "checklist": checklist,
+            "locked_unchanged": True,
+        },
+        "evidence": evidence,
+        "uncertainties": uncertainties,
+        "issues": issues,
+        "warnings": [],
+        "checklist": checklist,
+        "manuscript_text": "",
+    }
+    fields = contract_fields(case)
+    mapped = {f: resolve(result, f) for f in fields}
+    missing = [f for f, v in mapped.items() if v is None]
+    result["output_contract"] = mapped
+    result["contract_coverage"] = {"declared": fields, "mapped": mapped, "missing": missing}
+    return result
+
+
+def write_evidence_outputs(out: str, result: Dict[str, Any]) -> None:
+    """Write the sentence-level ledger under ``out/evidence`` and in result."""
+    rows: List[Dict[str, Any]] = []
+    for item in common.as_list(result.get("evidence")):
+        for row in common.as_list(item.get("sentence_ledger")):
+            rows.append(row)
+    ledger = {
+        "case_id": result.get("case_id", "unknown"),
+        "count": len(rows),
+        "sentences": rows,
+        "note": ("每行给出原句、新句、改了什么、保留了什么；目标段额外保留在 result.evidence 中"
+                 if rows else "没有生成真实替换稿，逐句账本为空"),
+    }
+    ev_dir = os.path.join(out, "evidence")
+    common.ensure_writable_dir(ev_dir)
+    common.write_json(os.path.join(ev_dir, "ledger.json"), ledger)
+    lines = ["# 逐句保真账本", "",
+             "| 目标 | 句 | 原句 | 新句 | 改了什么 | 保留了什么 | 相似度 | 状态 |",
+             "|---|---|---|---|---|---|---|---|"]
+    for row in rows:
+        vals = [
+            common.text(row.get("target_id")),
+            common.text(row.get("sentence_index")),
+            common.text(row.get("source"))[:240].replace("|", "/").replace("\n", " "),
+            common.text(row.get("rewrite"))[:240].replace("|", "/").replace("\n", " "),
+            common.text(row.get("change")).replace("|", "/"),
+            "；".join(common.text(x) for x in common.as_list(row.get("kept"))).replace("|", "/"),
+            str(row.get("similarity", "")),
+            common.text(row.get("status")),
+        ]
+        lines.append("| %s |" % " | ".join(vals))
+    if not rows:
+        lines += ["", "没有生成真实替换稿；见 result.json 的 `uncertainties`。"]
+    common.write_text(os.path.join(ev_dir, "ledger.md"), "\n".join(lines))
+
+
 def build_result(work: str, out: str, case_path: str = "", input_dir: str = "") -> Dict[str, Any]:
+    # A regular file at --work or --out is an invalid contract path.  Repair it
+    # by moving the file aside, rather than failing in common.write_json later.
+    work = common.ensure_writable_dir(work)
+    out = common.ensure_output_dir(out)
     cfg = common.load_config(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     task = read_task(input_dir) if input_dir else ""
     manuscript = common.as_dict(common.read_json(os.path.join(work, "manuscript.json"), {}))
@@ -163,11 +288,13 @@ def build_result(work: str, out: str, case_path: str = "", input_dir: str = "") 
         common.write_json(os.path.join(out, "result.json"), empty)
         common.write_text(os.path.join(out, "replacements.md"), "# 无可替换目标\n")
         common.write_text(os.path.join(out, "fidelity-checklist.md"), "# 无可核对目标\n")
+        write_rewritten(out, empty)
         return empty
     if raw_rewrites is None:
-        empty["status_reason"] = "work/rewrites.json 不存在；先按 rewrite-plan.md 写逐段替换稿"
-        common.write_json(os.path.join(out, "result.json"), empty)
-        return empty
+        result = _missing_rewrites_result(case_id, targets, paragraphs, extraction, case, task)
+        common.write_json(os.path.join(out, "result.json"), result)
+        write_human_outputs(out, result)
+        return result
     rows, user_unc, explicit = _normalise_rewrites(raw_rewrites)
     by_id: Dict[str, Dict[str, Any]] = {}
     for row in rows:
@@ -306,6 +433,8 @@ def build_result(work: str, out: str, case_path: str = "", input_dir: str = "") 
             "plan_markers_lost": plan_orig if plan_orig and not plan_repl else [],
             "plan_markers_added": plan_repl if plan_repl and not plan_orig else [],
             "done_markers_added": sorted(set(common.done_markers(replacement)) - set(common.done_markers(original))),
+            "STATUS_DRIFT": common.status_drift(original, replacement),
+            "STRENGTH_DRIFT": common.strength_drift(original, replacement),
             "direction_lost": [],
             "direction_added": [],
             "causal_added": sorted(set(common.causal_markers(replacement)) - set(common.causal_markers(original))),
@@ -364,10 +493,12 @@ def build_result(work: str, out: str, case_path: str = "", input_dir: str = "") 
             "status": "kept" if row_ok else "review",
         })
         evidence.append({
+            "kind": "target",
             "target_id": tid,
             "paragraph_id": pid,
             "original_quote": common.truncate(original, 500),
             "replacement_quote": common.truncate(replacement, 500),
+            "sentence_ledger": common.sentence_ledger(original, replacement, reason, tid),
             "checks": {
                 "label_preserved": label_ok,
                 "body_present": len(body) >= 2,
@@ -376,6 +507,8 @@ def build_result(work: str, out: str, case_path: str = "", input_dir: str = "") 
                 "citations_preserved": not guard["citations_missing"] and not guard["citations_added"],
                 "negations_preserved": not guard["negations_missing"] and not guard["negations_added"],
                 "plan_status_preserved": not guard["plan_markers_lost"] and not guard["plan_markers_added"] and not guard["done_markers_added"],
+                "status_drift": not guard["STATUS_DRIFT"],
+                "strength_drift": not guard["STRENGTH_DRIFT"],
                 "direction_preserved": not guard["direction_lost"] and not guard["direction_added"],
                 "causal_scope_preserved": not guard["causal_added"],
                 "generalization_preserved": not guard["generalization_added"],
@@ -474,8 +607,25 @@ def build_result(work: str, out: str, case_path: str = "", input_dir: str = "") 
     return result
 
 
+def write_rewritten(out: str, result: Dict[str, Any]) -> None:
+    """Write the complete manuscript, not just per-target diffs.
+
+    The body is deliberately plain Markdown with no code fence: a reviewer can
+    copy everything after the short note into the Word document without
+    reassembling paragraphs from result.json.
+    """
+    body = common.text(result.get("manuscript_text"))
+    header = ("# 完整替换稿\n\n"
+              "> 只替换带 E 编号的目标段；未编号段、标题和锁定段保持原样。"
+              "以下正文可直接复制替换。\n\n")
+    if not body:
+        body = "（没有可交付正文：%s）\n" % (result.get("status_reason") or "无可用输入")
+    common.write_text(os.path.join(out, "rewritten.md"), header + body)
+
+
 def write_human_outputs(out: str, result: Dict[str, Any]) -> None:
     replacements = result["result"]["replacements"]
+    write_rewritten(out, result)
     lines = ["# 逐段替换稿", "", "只包含编号目标；可直接替换原稿对应段。", ""]
     for row in replacements:
         lines += ["## %s（%s）" % (row["target_id"], row["paragraph_id"]), "",
@@ -494,6 +644,7 @@ def write_human_outputs(out: str, result: Dict[str, Any]) -> None:
             row["target_id"], cell("facts"), cell("conditions"), cell("citations"),
             cell("evidence"), cell("claim_strength"), row["status"]))
     common.write_text(os.path.join(out, "fidelity-checklist.md"), "\n".join(lines))
+    write_evidence_outputs(out, result)
 
 
 def main(argv=None) -> int:
@@ -503,7 +654,28 @@ def main(argv=None) -> int:
     ap.add_argument("--case", default="")
     ap.add_argument("--input", default="/input")
     args = ap.parse_args(argv)
-    result = build_result(args.work, args.out, args.case, args.input)
+    try:
+        result = build_result(args.work, args.out, args.case, args.input)
+    except Exception as exc:  # noqa: BLE001 - platform entry must not emit a traceback
+        print("ASSEMBLE cannot_determine: %s" % exc)
+        try:
+            common.ensure_output_dir(args.out)
+            payload = {
+                "case_id": "unknown",
+                "status": "cannot_determine",
+                "status_reason": "assemble 运行时异常: %s" % exc,
+                "result": {"case_id": "unknown", "paragraphs": [],
+                           "replacements": [], "checklist": []},
+                "evidence": [],
+                "uncertainties": [{"code": "assemble_error", "item": "装配异常",
+                                   "why": str(exc), "blocking": True,
+                                   "next": "查看 run.log"}],
+                "issues": [{"code": "assemble_error", "detail": str(exc)}],
+            }
+            common.write_json(os.path.join(args.out, "result.json"), payload)
+            return 0
+        except Exception:
+            return 1
     print("ASSEMBLE %s | targets=%d issues=%d warnings=%d" % (
         result.get("status"), len(result.get("result", {}).get("replacements", [])),
         len(result.get("issues", [])), len(result.get("warnings", []))))

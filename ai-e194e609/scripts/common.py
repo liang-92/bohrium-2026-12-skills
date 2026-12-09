@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import tempfile
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
@@ -70,6 +71,36 @@ DONE_RE = re.compile(
     r"已完成|已开展|已验证|已证实|已证明|已通过|结果显示|结果表明|本研究表明|研究发现"
     r"|\b(?:completed|validated|confirmed|demonstrated|we\s+found|results\s+show(?:ed)?|"
     r"showed\s+that)\b",
+    re.I,
+)
+
+# A plan-to-done upgrade often uses a verb that the shorter DONE_RE does not
+# list (e.g. 拟比较 -> 已比较).  This wider set is used only by the explicit
+# STATUS_DRIFT gate, so existing checks keep their conservative behaviour.
+DONE_STATE_RE = re.compile(
+    r"已(?:完成|实施|开展|执行|进行|验证|证实|证明|通过|比较|分析|检测|测量|"
+    r"招募|收集|纳入|构建|建立|提交|发表|申请|获得|达到|观察到|发现|确认|排除)"
+    r"|已(?=\s*(?:[，。；;,.!?！？]|$))"
+    r"|结果显示|结果表明|本研究表明|研究发现"
+    r"|\b(?:completed|implemented|conducted|performed|validated|confirmed|"
+    r"demonstrated|compared|analy[sz]ed|measured|collected|recruited|enrolled|"
+    r"published|submitted|found|showed|shows)\b",
+    re.I,
+)
+
+# Claim-strength words.  Weak markers are deliberately limited to hedges that
+# change the force of a claim, not every occurrence of 可能 in a noun phrase.
+WEAK_STRENGTH_RE = re.compile(
+    r"较明显|较为明显|一定程度上|某种程度上|可能|或许|也许|倾向(?:于)?|提示|似乎|"
+    r"大概|初步|有待|尚不(?:足以)?|不足以|未必|或可|有望"
+    r"|\b(?:may|might|could|possibly|perhaps|likely|appears?|seems?|suggests?|"
+    r"tends?\s+to|potential(?:ly)?)\b",
+    re.I,
+)
+STRONG_STRENGTH_RE = re.compile(
+    r"显著|明显|证实|证明|确定|表明|充分|必然|完全|极大地|大幅|明确|支持"
+    r"|\b(?:significant(?:ly)?|demonstrat(?:e|es|ed|ing)|prove(?:s|d|n)?|"
+    r"confirm(?:s|ed|ing)?|clearly|substantial(?:ly)?|definitive(?:ly)?)\b",
     re.I,
 )
 
@@ -179,21 +210,255 @@ def read_json(path: str, default: Any = None) -> Any:
         return default
 
 
-def write_json(path: str, payload: Any) -> None:
-    parent = os.path.dirname(os.path.abspath(path))
-    if parent:
-        os.makedirs(parent, exist_ok=True)
+def _backup_invalid_path(path: str) -> str:
+    """Move an invalid file/directory aside without deleting user data."""
+    _repair_path_mode(path)
+    base = "%s.invalid-%d" % (path, os.getpid())
+    backup = base
+    n = 1
+    while os.path.exists(backup):
+        n += 1
+        backup = "%s-%d" % (base, n)
+    os.replace(path, backup)
+    return backup
+
+
+def _repair_path_mode(path: str) -> None:
+    """Best-effort mode repair before declaring a path unwritable.
+
+    On POSIX a directory owned by the caller may still be 0555; on Windows a
+    read-only flag can survive an otherwise writable ACL.  A true read-only
+    mount or a denied ACL still fails the probe, which is the correct signal.
+    """
+    try:
+        if os.path.isdir(path):
+            os.chmod(path, 0o755)
+        elif os.path.exists(path):
+            os.chmod(path, 0o644)
+    except OSError:
+        pass
+    if os.name == "nt":
+        _windows_repair_acl(path)
+
+
+def _windows_repair_acl(path: str) -> None:
+    """Remove an inherited deny-write ACE for the current user on Windows.
+
+    The platform runs Linux; this only makes the local Windows regression
+    faithful to a 0555 directory.  It edits the target path only and never
+    touches unrelated files.
+    """
+    if not os.path.exists(path):
+        return
+    user = os.environ.get("USERNAME") or ""
+    if not user:
+        return
+    try:
+        subprocess.run(["icacls", path, "/remove:d", "*S-1-1-0", "/T", "/Q"],
+                       capture_output=True, timeout=15)
+        subprocess.run(["icacls", path, "/grant", "%s:(OI)(CI)F" % user, "/T", "/Q"],
+                       capture_output=True, timeout=15)
+    except Exception:
+        pass
+
+
+def ensure_writable_dir(path: str, fallback: str = None, probe: bool = True) -> str:
+    """Return a writable directory, repairing a regular file at ``path``.
+
+    A file at an output path is invalid for this contract; it is renamed to
+    ``<path>.invalid-<pid>`` rather than silently redirecting platform output
+    to a different directory.  If ``fallback`` is supplied, it is used only
+    after the requested path fails; callers that need the exact platform path
+    must omit it and handle the raised OSError.
+    """
+    candidates = [path]
+    if fallback and os.path.abspath(fallback) != os.path.abspath(path or "."):
+        candidates.append(fallback)
+    last_error = None
+    for candidate in candidates:
+        try:
+            if not candidate:
+                raise OSError("empty directory path")
+            if os.path.exists(candidate) and not os.path.isdir(candidate):
+                backup = _backup_invalid_path(candidate)
+                print("WARN path %s is a file; moved to %s" % (candidate, backup))
+            os.makedirs(candidate, exist_ok=True)
+            _repair_path_mode(candidate)
+            if probe:
+                probe_path = os.path.join(
+                    candidate, ".write-test-%d-%d" % (os.getpid(), time_ns()))
+                with open(probe_path, "w", encoding="utf-8") as fh:
+                    fh.write("ok")
+                os.remove(probe_path)
+            return candidate
+        except Exception as exc:  # try the explicit fallback only
+            last_error = exc
+    if last_error is not None:
+        raise last_error
+    raise OSError("no writable directory")
+
+
+def _placeholder_payload() -> Dict[str, Any]:
+    return {
+        "case_id": "unknown",
+        "status": "cannot_determine",
+        "status_reason": "entry has not completed yet",
+        "result": {"case_id": "unknown", "paragraphs": [], "replacements": [], "checklist": []},
+        "evidence": [],
+        "uncertainties": [{
+            "code": "in_progress",
+            "item": "入口尚未完成",
+            "why": "输出目录已建立，等待同一进程写入最终结果",
+            "next": "等待入口返回",
+            "blocking": True,
+        }],
+    }
+
+
+def _write_placeholder(path: str) -> None:
+    """Write a valid five-field result before any expensive step."""
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(payload, fh, ensure_ascii=False, indent=2)
+        json.dump(_placeholder_payload(), fh, ensure_ascii=False, indent=2)
         fh.write("\n")
 
 
-def write_text(path: str, text: str) -> None:
-    parent = os.path.dirname(os.path.abspath(path))
+def _open_for_write(path: str) -> None:
+    with open(path, "a", encoding="utf-8"):
+        pass
+
+
+def ensure_output_dir(path: str) -> str:
+    """Guarantee ``path/result.json`` exists, or raise a real OSError.
+
+    This is stricter than ``ensure_writable_dir``: it does not probe with a
+    throw-away file, because a directory may be non-writable while an existing
+    ``result.json`` is still writable.  It first writes a valid placeholder
+    through that path, so a later crash cannot leave an empty output directory.
+    If a new file cannot be created, it tries to repair the mode, then to move
+    the whole directory aside and recreate it at the exact requested path.
+    """
+    if not path:
+        raise OSError("empty output directory path")
+    path = os.path.abspath(path)
+    parent = os.path.dirname(path)
     if parent:
-        os.makedirs(parent, exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(text)
+        _repair_path_mode(parent)
+    if os.path.exists(path) and not os.path.isdir(path):
+        backup = _backup_invalid_path(path)
+        print("WARN output path %s is a file; moved to %s" % (path, backup))
+    try:
+        os.makedirs(path, exist_ok=True)
+    except OSError:
+        # Parent may be a file; repair it once and retry.
+        if parent and os.path.exists(parent) and not os.path.isdir(parent):
+            _backup_invalid_path(parent)
+            os.makedirs(path, exist_ok=True)
+        else:
+            raise
+    _repair_path_mode(path)
+    result_path = os.path.join(path, "result.json")
+    if os.path.isdir(result_path) and not os.path.islink(result_path):
+        backup = _backup_invalid_path(result_path)
+        print("WARN result.json is a directory; moved to %s" % backup)
+
+    def attempt() -> None:
+        _write_placeholder(result_path)
+
+    try:
+        attempt()
+        return path
+    except OSError as first_error:
+        # Existing result may be read-only; mode repair is safer than moving
+        # it when the directory itself cannot be written.
+        try:
+            os.chmod(result_path, 0o644)
+        except OSError:
+            pass
+        try:
+            attempt()
+            return path
+        except OSError:
+            pass
+        # A result file may be a locked/ACL-denied file while the directory is
+        # writable: preserve it and retry the exact path.
+        try:
+            if os.path.exists(result_path):
+                backup = _backup_invalid_path(result_path)
+                print("WARN result.json was not writable; moved to %s" % backup)
+            attempt()
+            return path
+        except OSError:
+            pass
+        # Last local repair: a 0555 directory can be renamed when its parent is
+        # writable, then recreated at the same path.  A read-only mount point
+        # cannot be renamed; that is the only truly unrecoverable case.
+        try:
+            backup = _backup_invalid_path(path)
+            os.makedirs(path, exist_ok=True)
+            _repair_path_mode(path)
+            attempt()
+            print("WARN repaired output directory %s (old -> %s)" % (path, backup))
+            return path
+        except OSError:
+            raise first_error
+
+    raise OSError("cannot create %s" % result_path)
+
+
+def _ensure_parent_dir(path: str) -> None:
+    parent = os.path.dirname(os.path.abspath(path))
+    if not parent:
+        return
+    if os.path.exists(parent) and not os.path.isdir(parent):
+        _backup_invalid_path(parent)
+    os.makedirs(parent, exist_ok=True)
+
+
+def force_file_target(path: str, force: bool = False) -> None:
+    """If ``path`` is a directory or an existing file when forced, move it aside."""
+    if os.path.isdir(path) and not os.path.islink(path):
+        _backup_invalid_path(path)
+    elif force and os.path.exists(path):
+        _backup_invalid_path(path)
+
+
+def time_ns() -> int:
+    """Small standard-library clock used only for unique probe names."""
+    try:
+        import time
+        return time.time_ns()
+    except Exception:
+        return os.getpid()
+
+
+def write_json(path: str, payload: Any) -> None:
+    _ensure_parent_dir(path)
+    force_file_target(path)
+    try:
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(payload, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+    except OSError:
+        # A read-only/locked existing result is not a reason to lose the new
+        # structured result; preserve the old file and retry on the same path.
+        if os.path.exists(path):
+            _backup_invalid_path(path)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(payload, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+
+
+def write_text(path: str, text: str) -> None:
+    _ensure_parent_dir(path)
+    force_file_target(path)
+    try:
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+    except OSError:
+        if os.path.exists(path):
+            _backup_invalid_path(path)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
 
 
 def text(value: Any) -> str:
@@ -257,6 +522,72 @@ def plan_markers(value: Any) -> List[str]:
 
 def done_markers(value: Any) -> List[str]:
     return sorted({x.lower() for x in DONE_RE.findall(text(value))})
+
+
+def done_state_markers(value: Any) -> List[str]:
+    """Completion markers used by the explicit STATUS_DRIFT gate."""
+    return sorted({x.lower() for x in DONE_STATE_RE.findall(text(value))})
+
+
+_NEG_PREFIX_RE = re.compile(
+    r"(?:较|较为|不|未|无|非|不能|无法|没有|not|no|without|cannot)\s*$",
+    re.I,
+)
+
+
+def _strength_hits(value: Any, pattern: re.Pattern) -> List[str]:
+    """Return non-negated hedge/strength tokens, ignoring 较明显-style hedges."""
+    s = text(value)
+    hits: List[str] = []
+    for match in pattern.finditer(s):
+        prefix = s[max(0, match.start() - 4):match.start()]
+        if _NEG_PREFIX_RE.search(prefix):
+            continue
+        hits.append(match.group(0).lower())
+    return sorted(set(hits))
+
+
+def status_drift(original: Any, replacement: Any) -> Dict[str, List[str]]:
+    """Detect a plan/uncertain state being turned into a completed state.
+
+    The explicit gate reports the stable code ``STATUS_DRIFT``.  A completion
+    verb added to a plan (or to a source with no completed state) is the
+    blocking signal; a pure paraphrase such as 计划于 -> 安排在/之前不 is
+    allowed and is left to the legacy ``plan_markers_lost`` check for human
+    review."""
+    plan_orig = plan_markers(original)
+    plan_repl = plan_markers(replacement)
+    done_orig = set(done_state_markers(original))
+    done_repl = set(done_state_markers(replacement))
+    done_added = sorted(done_repl - done_orig)
+    plan_lost = sorted(set(plan_orig) - set(plan_repl))
+    # A plan paraphrase such as 计划于 -> 安排在/之前不 is legitimate; the
+    # blocking signal is a *completion* verb appearing where the source was
+    # still a plan (or where the source had no completed state at all).
+    if done_added:
+        return {"plan_lost": plan_lost, "done_added": done_added}
+    return {}
+
+
+def strength_drift(original: Any, replacement: Any) -> Dict[str, List[str]]:
+    """Detect a weak claim being upgraded to a stronger claim.
+
+    Examples covered: 较明显 -> 显著, 倾向 -> 明显, 可能 -> 证实.  A strong
+    token that was already present in the original is not an upgrade; neither
+    is a negated token such as 不显著/未证实.
+    """
+    weak_orig = _strength_hits(original, WEAK_STRENGTH_RE)
+    weak_repl = _strength_hits(replacement, WEAK_STRENGTH_RE)
+    strong_orig = _strength_hits(original, STRONG_STRENGTH_RE)
+    strong_repl = _strength_hits(replacement, STRONG_STRENGTH_RE)
+    added_strong = sorted(set(strong_repl) - set(strong_orig))
+    if weak_orig and added_strong:
+        return {
+            "weak_original": weak_orig,
+            "weak_replacement": weak_repl,
+            "strong_added": added_strong,
+        }
+    return {}
 
 
 def direction_markers(value: Any) -> Dict[str, List[str]]:
@@ -577,6 +908,106 @@ def sentence_count(value: Any) -> int:
     return len([x for x in re.split(r"[。；;.!?]+", text(value)) if x.strip()])
 
 
+def split_sentences(value: Any) -> List[str]:
+    """Split a paragraph into display sentences without touching decimals."""
+    s = canon(value)
+    if not s:
+        return []
+    # Chinese/English sentence enders; a decimal point is protected by the
+    # fact that it is followed by a digit (no whitespace split).
+    parts = re.split(r"(?<=[。！？!?；;])|(?<=\.)\s+", s)
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _kept_items(source: str, target: str) -> List[str]:
+    kept: List[str] = []
+    nums = numbers(source)
+    if nums and not missing_multiset(nums, numbers(target)):
+        kept.append("数字：" + "、".join(nums[:6]))
+    units = measures(source)
+    if units and not missing_multiset(units, measures(target)):
+        kept.append("单位：" + "、".join(units[:6]))
+    cits = citations(source)
+    if cits and not missing_multiset(cits, citations(target)):
+        kept.append("引文：" + "、".join(cits[:4]))
+    plans = plan_markers(source)
+    if plans and plan_markers(target):
+        kept.append("计划态：" + "、".join(plans[:4]))
+    direction = direction_markers(source)
+    if (direction["+"] or direction["-"]) and not (
+            (direction["+"] and not direction_markers(target)["+"] ) or
+            (direction["-"] and not direction_markers(target)["-"])):
+        kept.append("方向：" + "、".join(direction["+"] + direction["-"]))
+    if not status_drift(source, target):
+        kept.append("证据/完成状态")
+    if not design_terms_lost(source, target):
+        kept.append("设计限定")
+    if not strength_drift(source, target):
+        kept.append("论断力度")
+    return kept
+
+
+def sentence_ledger(original: Any, replacement: Any, reason: Any,
+                    target_id: str = "") -> List[Dict[str, Any]]:
+    """Build the sentence-level ledger required for human review.
+
+    Each source sentence is paired with its closest replacement sentence; extra
+    replacement sentences (a split) are listed as additions.  ``change`` states
+    the syntactic operation, while ``kept`` lists the concrete invariants.
+    """
+    src_rows = split_sentences(original)
+    dst_rows = split_sentences(replacement)
+    rows: List[Dict[str, Any]] = []
+    used: Set[int] = set()
+    for index, src in enumerate(src_rows, 1):
+        if dst_rows:
+            candidates = [j for j in range(len(dst_rows)) if j not in used] or list(range(len(dst_rows)))
+            best = max(candidates, key=lambda j: similarity(src, dst_rows[j]))
+            used.add(best)
+            dst = dst_rows[best]
+        else:
+            dst = ""
+        sim = round(similarity(src, dst), 3) if dst else 0.0
+        if not dst:
+            change = "未生成替换句"
+        elif canon(src) == canon(dst):
+            change = "原样保留；理由：" + text(reason)[:80]
+        elif len(src_rows) > 1 and len(dst_rows) == 1:
+            change = "多句合并为一句；重组句间衔接"
+        elif len(dst_rows) > len(src_rows):
+            change = "拆分为多句；把条件/证据分句显式化"
+        elif sim >= 0.92:
+            change = "调整语序与衔接；去除空泛元话语"
+        else:
+            change = "重组句法；重排条件与结论的先后"
+        change += "。理由：" + text(reason)[:80]
+        kept = _kept_items(src, dst) if dst else []
+        rows.append({
+            "target_id": target_id,
+            "sentence_index": index,
+            "source": src,
+            "rewrite": dst,
+            "change": change,
+            "kept": kept,
+            "similarity": sim,
+            "status": "kept" if dst and kept else "review",
+        })
+    for j, dst in enumerate(dst_rows):
+        if j in used:
+            continue
+        rows.append({
+            "target_id": target_id,
+            "sentence_index": len(rows) + 1,
+            "source": "",
+            "rewrite": dst,
+            "change": "原文没有对应独立句；由拆分或衔接产生",
+            "kept": [],
+            "similarity": 0.0,
+            "status": "review",
+        })
+    return rows
+
+
 def connectives(value: Any) -> List[str]:
     s = text(value).lower()
     return sorted({x for x in _CONNECTIVES if x in s})
@@ -648,6 +1079,40 @@ def as_dict(value: Any) -> Dict[str, Any]:
 
 def as_list(value: Any) -> List[Any]:
     return value if isinstance(value, list) else []
+
+
+def targets_from_manuscript(manuscript: Any) -> Dict[str, Any]:
+    """Derive an extraction-shaped targets.json from manuscript.json.
+
+    Used by the package's self-tests when only the EXAMPLE rewrites are shipped;
+    this is a deterministic extraction, not a pre-made rewrite.
+    """
+    doc = as_dict(manuscript)
+    targets = []
+    locked = []
+    for index, raw in enumerate(as_list(doc.get("paragraphs")), 1):
+        para = as_dict(raw)
+        target_id = text(para.get("target_id")).strip().upper()
+        paragraph_id = text(para.get("paragraph_id")).strip()
+        value = text(para.get("text"))
+        if target_id:
+            targets.append({
+                "target_id": target_id,
+                "paragraph_id": paragraph_id,
+                "original": value,
+                "highlighted": True,
+                "highlighted_text": value,
+                "paragraph_index": index,
+            })
+        else:
+            locked.append({"paragraph_id": paragraph_id, "text": value, "highlighted": False})
+    return {
+        "case_id": text(doc.get("case_id")),
+        "source": text(doc.get("source")),
+        "targets": targets,
+        "locked": locked,
+        "uncertainties": [],
+    }
 
 
 def find_case_file(input_dir: str) -> Optional[str]:

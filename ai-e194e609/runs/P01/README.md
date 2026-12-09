@@ -32,8 +32,8 @@ M02 要求用公开开发案例 P01 的真实材料跑“提取 → 改写 → �
 ## 材料到位后的复现命令
 
 ```bash
-python scripts/run.py --input "<P01目录>" --work "<work>" --out "<out>"
-python scripts/selfcheck.py --result "<out>/result.json" --targets "<work>/targets.json"
+python3 scripts/run.py --input "<P01目录>" --work "<work>" --out "<out>"
+python3 scripts/selfcheck.py --result "<out>/result.json" --targets "<work>/targets.json"
 ```
 
 预期：`EXTRACT targets=9`（题面 P01 为 9 处；以实际提取为准）、`ASSEMBLE success`、`SUMMARY fail=0`。若目标数不是 9，按实际提取结果记录，不凑段。
@@ -43,3 +43,4 @@ python scripts/selfcheck.py --result "<out>/result.json" --targets "<work>/targe
 - P01 的 `.docx` 原稿，或包含原稿的案例目录；
 - P01 的 `case.json`（若有 `case_id`、`output_contract`）；
 - 平台对 P01 的预期目标数（题面为 9）和评分口径（若与 C01—C03 不同）。
+

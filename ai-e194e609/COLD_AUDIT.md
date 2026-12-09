@@ -14,7 +14,7 @@
 - C02 生态论文：保留各性状方向、种子质量例外、零模型比较和机制解释力度；不能把“趋势/可能”写成“证明”。
 - C03 语码转换：区分参与者自述与互动序列、研究方案与构造示例，核对英文引文归属和外推边界；不能把示例当发现。
 
-本包的应对：只提取编号/高亮目标，锁定段逐字保留；改写计划、保真核对表、自动校验和 `selfcheck.py` 都以“目标覆盖 + 编号标签/正文完整 + 锁定段零改动 + 事实/数字/单位/引文/否定/计划态/方向/因果/普遍化/设计限定/阶段序列/证据身份/术语基准/非近似复制”为硬门槛；同段多编号整段转人工；术语既按 `references/terminology.md` 人工核对，也被内置高风险词表自动拦截。
+本包的应对：只提取编号/高亮目标，锁定段逐字保留；改写计划、保真核对表、自动校验和 `verify.py`/`selfcheck.py` 都以“目标覆盖 + 编号标签/正文完整 + 锁定段零改动 + 事实/数字/单位/引文/否定/计划态/方向/因果/普遍化/设计限定/阶段序列/证据身份/术语基准/非近似复制 + `STATUS_DRIFT`/`STRENGTH_DRIFT`”为硬门槛；同段多编号整段转人工；术语既按 `references/terminology.md` 人工核对，也被内置高风险词表自动拦截。
 
 ## 输出契约（按题面）
 
@@ -32,7 +32,17 @@
 
 - `status` 取 `success` / `partial` / `cannot_determine` / `refused` / `failed`；只有全部目标覆盖、reason 具体、五项保真通过、无 issues、无 blocking 不确定性、锁定段未改、契约字段齐全时才写 `success`。
 - `result` 放逐段完整替换稿和保真核对表；`evidence` 放每条改写的原文锚点、替换稿和检查结果；`uncertainties` 写无法判断的地方，blocking 项必须让整体降为 `partial`。
-- 另交 `replacements.md`（可直接替换）和 `fidelity-checklist.md`（逐段五项核对），方便人工复核。
+- 另交 `rewritten.md`（整篇完整替换稿，锁定段原样）、`replacements.md`（逐段可直接替换）和 `fidelity-checklist.md`（逐段五项核对），方便人工复核；`rewritten.md` 不能只拼目标段 diff。
+
+## 平台入口与运行时故障（2026-12-05 补齐）
+
+之前的 COLD_AUDIT 只审内容和质量，没有覆盖平台入口；本节补上 `/app/submission` → `/skills/weekly-skill` 的运行时约束。
+
+- 入口：`SKILL.md` 是 `/app/submission` 下的平台入口，安装到 `/skills/weekly-skill`；默认输入 `/input`、工作目录 `/app/work`、输出目录 `/app/output`。平台读取的第一交付物是 `$OUT_DIR/result.json`，同时生成 `rewritten.md`、`replacements.md`、`fidelity-checklist.md`、`verification.json` 和 `run.log`。
+- 输出目录：`$OUT_DIR`（默认 `/app/output`）是权威路径，不再把平台结果静默写到 `work/output`。`common.ensure_output_dir()` 在入口一开始就写五字段占位 `result.json`；如果 `$OUT_DIR` 是普通文件、`result.json` 是目录或只读文件、目录是 0555，先修 mode/重命名 `.invalid-<pid>`/在原路径重建，平台仍读 `$OUT_DIR/result.json`。不切到系统临时目录；如果连占位都写不出，保留原路径状态并返回 1，由平台记录不可写边界。
+- 子进程：`run.py` 只把真实存在的解释器传给子进程，顺序为 `sys.executable` → `python3` → `python`，统一加 `-B` 和 UTF-8 环境；`subprocess.run` 的 `OSError`、缺失脚本和日志打开失败都返回 127，由入口写结构化 `cannot_determine`，不向平台抛 traceback。
+- 异常处理：`main()` 把 work/out 目录创建、脚本完整性检查和主流程都放在同一个 `try` 内；`common.py` 导入失败、缺脚本、坏/无 `.docx`、无目标、同一次运行内无 `rewrites.json`、写文件失败和示例缺失都有结构化结果。入口是单遍运行，没有 `NEED_REWRITES` 等待门，也没有 exit 2；缺 `rewrites.json` 时写 `status=partial` 与 `rewrites_missing`，不生成近似复制稿。默认只要有效 `result.json` 已写出就退出 0；可选 `--strict` 仅用于测试，`partial`/`cannot_determine` 时返回 1，不改变写法。
+- 复跑：`python3 scripts/platform_check.py --out ... --rewrites <包外真实改写目录>` 为 15/15；C01/C02/C03 无改写时均 `partial`，外部真实改写为 `success`；普通文件 work/out、`result.json` 为目录、只读 `result.json` 均能在原输出路径生成结果；真实只读目录先尝试原路径修复/重建，不再写 `work/output`。
 
 ## 文件类型与体积限制
 

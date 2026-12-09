@@ -110,6 +110,10 @@ def check_result(result: Any, expected_doc: Any = None) -> List[Tuple[str, bool,
             "计划态丢失/新增: lost=%s added=%s" % (lost_plan, added_plan))
         added_done = sorted(set(common.done_markers(replacement)) - set(common.done_markers(original)))
         add("done_%s" % tid, not added_done, "完成态新增: %s" % added_done)
+        add("status_drift_%s" % tid, not common.status_drift(original, replacement),
+            "计划态被写成完成态: %s" % common.status_drift(original, replacement))
+        add("strength_drift_%s" % tid, not common.strength_drift(original, replacement),
+            "弱论断被升级为强论断: %s" % common.strength_drift(original, replacement))
         cit_ctx = common.citation_context_issues(original, replacement)
         add("citation_context_%s" % tid, not cit_ctx, "引文落点变化: %s" % cit_ctx)
         added_neg = sorted((set(common.negations(replacement)) - set(common.negations(original)))
@@ -200,26 +204,44 @@ def check_result(result: Any, expected_doc: Any = None) -> List[Tuple[str, bool,
     return rows
 
 
-def _fixture_dir() -> str:
-    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "examples", "C01")
+def _fixture_dir(fixtures_dir: str = "") -> str:
+    if fixtures_dir:
+        return os.path.join(fixtures_dir, "C01")
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "examples", "C01")
 
 
-def _fixture_result(tmp: str) -> Tuple[Dict[str, Any], Dict[str, Any]]:
-    src = _fixture_dir()
+def _fixture_result(tmp: str, fixtures_dir: str = ""):
+    src = _fixture_dir(fixtures_dir)
+    needed = ("manuscript.json", "rewrites.json")
+    if not all(os.path.isfile(os.path.join(src, name)) for name in needed):
+        return None
     work = os.path.join(tmp, "work")
     out = os.path.join(tmp, "out")
     os.makedirs(work, exist_ok=True)
-    for name in ("manuscript.json", "targets.json", "rewrites.json"):
+    for name in needed:
         shutil.copyfile(os.path.join(src, name), os.path.join(work, name))
+    targets_src = os.path.join(src, "targets.json")
+    if os.path.isfile(targets_src):
+        shutil.copyfile(targets_src, os.path.join(work, "targets.json"))
+    else:
+        common.write_json(
+            os.path.join(work, "targets.json"),
+            common.targets_from_manuscript(common.read_json(os.path.join(src, "manuscript.json"), {})),
+        )
     case = os.path.join(src, "case.json")
     result = assemble.build_result(work, out, case, src)
     return result, common.read_json(os.path.join(work, "targets.json"), {})
 
 
-def _selftest() -> int:
+def _selftest(fixtures_dir: str = "") -> int:
     rows: List[Tuple[str, bool, str]] = []
     tmp = tempfile.mkdtemp(prefix="ai194-selfcheck-")
-    baseline, targets = _fixture_result(tmp)
+    fixture = _fixture_result(tmp, fixtures_dir)
+    if fixture is None:
+        print("SELFTEST skipped: no fixture answers; pass --fixtures <dir>")
+        return 0
+    baseline, targets = fixture
     baseline_rows = check_result(baseline, targets)
     failed = [r for r in baseline_rows if not r[1]]
     rows.append(("baseline", not failed,
@@ -286,9 +308,11 @@ def main(argv=None) -> int:
     ap.add_argument("--result", default="")
     ap.add_argument("--targets", default="")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--fixtures", default="",
+                    help="包外夹具目录；examples 不再携带预制答案时用于自测")
     args = ap.parse_args(argv)
     if args.selftest:
-        return _selftest()
+        return _selftest(args.fixtures)
     if not args.result or not os.path.isfile(args.result):
         print("FAIL result_not_found: %s" % args.result)
         return 1

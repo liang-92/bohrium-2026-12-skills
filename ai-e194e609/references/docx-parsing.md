@@ -39,9 +39,9 @@
 ## 5. 可复现命令
 
 ```bash
-python scripts/extract_docx.py --input "$INPUT_DIR" --work "$WORK_DIR"
-python scripts/extract_docx.py --selftest
-python scripts/make_fixture_docx.py --selftest
+python3 scripts/extract_docx.py --input "$INPUT_DIR" --work "$WORK_DIR"
+python3 scripts/extract_docx.py --selftest
+python3 scripts/make_fixture_docx.py --selftest
 ```
 
 Windows 本地调试时用 PowerShell 的 `$env:TEMP` 等环境变量传目录；作品内不写作者机器的绝对路径。
@@ -49,3 +49,4 @@ Windows 本地调试时用 PowerShell 的 `$env:TEMP` 等环境变量传目录�
 ## 6. 为什么用标准库
 
 `zipfile` + `xml.etree.ElementTree` 足以读取固定案例的段落、文本和高亮，避免引入 `python-docx` 依赖，符合离线、轻量、可复现要求。若真实 DOCX 使用其他底纹颜色或结构（内容控件、文本框、跨单元格合并），当前版本不保证识别；应在 `uncertainties` 说明并请求人工确认，而不是静默漏改。
+

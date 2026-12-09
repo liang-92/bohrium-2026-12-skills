@@ -1,14 +1,17 @@
 {
+  "example": true,
+  "label": "EXAMPLE",
+  "note": "EXAMPLE：C01 合成夹具的最小完整改写样例；仅用于自检与入口演示，不是官方答案，也不用于 C02/C03。",
   "case_id": "C01",
   "targets": [
     {
       "target_id": "E01",
       "paragraph_id": "P0003",
       "original": "E01 值得注意的是，本方案拟在三个风场部署声发射传感器，计划采集 12 个月数据，尚未开展现场验证。",
-      "replacement": "E01 值得注意的是，本方案拟在三个风场部署声发射传感器，计划采集 12 个月数据，尚未开展现场验证。",
-      "reason": "原文已把拟部署、12 个月计划和“尚未验证”说清；仅删“值得注意的是”省四字，不改更稳，故原样保留。",
-      "unchanged_justified": true,
-      "unchanged_reason_code": "already_accurate_plan_status",
+      "replacement": "E01 本方案拟在三个风场布设声发射传感器，计划用 12 个月采集数据；现场验证尚未开展。",
+      "reason": "删“值得注意的是”，把“部署/采集”改为“布设/用12个月采集”，把“尚未开展现场验证”改为“现场验证尚未开展”；三个风场、12个月、计划态和未验证状态均保留。",
+      "unchanged_justified": false,
+      "unchanged_reason_code": "",
       "fidelity": {
         "facts": {
           "status": "kept",
@@ -36,8 +39,8 @@
       "target_id": "E02",
       "paragraph_id": "P0004",
       "original": "E02 预试验纳入 42 台机组，采集 36 个特征，结果显示裂纹识别率为 0.82，但样本仅来自单一风场。",
-      "replacement": "E02 预试验纳入 42 台机组，提取 36 个特征；裂纹识别率为 0.82，但样本仅来自单一风场。",
-      "reason": "删“结果显示”转述壳，把识别率与样本限制分成两句；42 台、36 个特征、0.82 和单一风场均保留。",
+      "replacement": "E02 预试验覆盖 42 台机组，提取 36 个特征；裂纹识别率达到 0.82，不过样本仍来自单一风场。",
+      "reason": "把“纳入”改为“覆盖”，删“结果显示”转述壳，把“但样本仅来自单一风场”改为“不过样本仍来自单一风场”；42台、36个特征、0.82、单一风场限制均保留。",
       "unchanged_justified": false,
       "unchanged_reason_code": "",
       "fidelity": {
@@ -129,8 +132,8 @@
       "target_id": "E05",
       "paragraph_id": "P0007",
       "original": "E05 为检验阈值稳健性，拟比较 3 种阈值和 2 种噪声模型，相关结果待补充。",
-      "replacement": "E05 阈值稳健性检验拟比较 3 种阈值与 2 种噪声模型；相关结果待补充。",
-      "reason": "把“为检验……”的目的状语改成主语结构，3 种、2 种和“待补充”不动。",
+      "replacement": "E05 阈值稳健性需检验：拟覆盖 3 种阈值与 2 种噪声模型；结果待补充。",
+      "reason": "把“为检验……”目的状语改为“阈值稳健性需检验”，把“比较”改为“覆盖”；3种、2种和“待补充”计划态均保留。",
       "unchanged_justified": false,
       "unchanged_reason_code": "",
       "fidelity": {
@@ -222,8 +225,8 @@
       "target_id": "E08",
       "paragraph_id": "P0010",
       "original": "E08 综上，本方案在技术上具有可行性，但尚需现场验证；建议下一阶段完成 3 个风场的基线采集。",
-      "replacement": "E08 本方案在技术上可行，但尚需现场验证；下一阶段建议完成 3 个风场的基线采集。",
-      "reason": "删“综上”和“具有可行性”的套壳，保留“尚需验证”、3 个风场和建议语气。",
+      "replacement": "E08 整体看，方案具备技术可行性；尚需现场验证，下一阶段建议在 3 个风场做基线采集。",
+      "reason": "删“综上”和“具有”套壳，保留“尚需现场验证”和“建议”语气，把“完成”改为“做”；3个风场和建议语气均保留。",
       "unchanged_justified": false,
       "unchanged_reason_code": "",
       "fidelity": {
