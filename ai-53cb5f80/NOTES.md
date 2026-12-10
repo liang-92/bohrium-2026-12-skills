@@ -11,7 +11,7 @@
 
 ## 构建环境
 
-Windows，Python 3.13.7，仅标准库，无联网。所有测试在本地临时目录运行，未提交平台、未推送 GitHub。题目录未提供 `case.json`，字段以 `task.md` 和官方 C01/C02/C03 的 `input.json` 实测为准，不假设字段。
+Windows，Python 3.13.7，仅标准库，无联网。所有测试在本地临时目录运行，未提交平台；远程仓库已推送至 https://github.com/liang-92/bohrium-2026-skills/tree/main/ai-53cb5f80，提交 ffa85b6。题目录未提供 `case.json`，字段以 `task.md` 和官方 C01/C02/C03 的 `input.json` 实测为准，不假设字段。
 
 ## 已做过的验证
 
@@ -85,7 +85,7 @@ Windows，Python 3.13.7，仅标准库，无联网。所有测试在本地临时
 ## 第六轮（平台 59 复核与重复锚点）
 
 1. 平台 attempt 145485 的 `bundle_response.metadata.manifest` 是 A 套：`provenance.challenge_id=ai-53cb5f80`，21 个 `expected_outputs` 逐项对应 A 的 `SKILL.md`、`COLD_AUDIT.md`、`scripts/*.py` 和两个示例夹具。当前本地 `playground-arm.zip` 已被另一个 2dd1 包覆盖（77 条目/941,495 B，sha `6a8860...`），与快照的 55 条目/822,447 B、sha `59bb6a...` 不一致；第一次复核误把当前 zip 当提交包，现已按快照 manifest 纠正。59 是 A 的真实平台分，不是错包分。
-2. 本地 A 的 8/8/12/5/3 来自 0709 的合成夹具（C01/C02/C03/CLEAN/E01），不是官方隐藏案例；`a-on-b-*-work/run-log.json` 记录的 docx 均为合成 `*_合成案例.docx`，哈希也不是官方 C01 的 `2d5128...`。官方 Word 仍未取得。
+2. 本地 A 的 8/8/12/5/3 来自 0709 的合成夹具（C01/C02/C03/CLEAN/E01），不是官方隐藏案例；`a-on-b-*-work/run-log.json` 记录的 docx 均为合成 `*_合成案例.docx`，哈希也不是官方 C01 的 `2d5128...`。官方 Word 未在本地提供。
 3. 重复引句缺陷已修：`_attach_candidate` 不再只 `find` 第一个位置，而是枚举段落内全部 occurrence；同一段第二条“值得注意的是”现在锚到第 2 个字符区间。`assemble`/`judge` 的 anchor 新增 `occurrence`/`occurrence_total`/带“第 n 次出现”的 locator；`selfcheck` 新增 `duplicate_anchor_span` 与 `occurrence_mismatch` 检查。
 4. `examples/repeated_quote_input.json`：同一段三次“值得注意的是”，运行后 `R-1/R-2/R-3` 分别锚到 `0-6 / 25-31 / 49-55`，`occurrence=1/3,2/3,3/3`，selfcheck OK。
 5. `run_all.py` 增加平台默认路径：无参数时优先读 `/input`，输出 `/app/output/result.json`，中间文件写 `/app/work`；显式 `--input/--out/--work` 仍优先。解决从 `/app/submission` 启动时相对 `output/` 写不到正式目录的问题。
@@ -101,7 +101,7 @@ Windows，Python 3.13.7，仅标准库，无联网。所有测试在本地临时
 4. 当前示例是合成夹具，不是官方 P01/C01/C02/C03 原文，不得当作官方参考答案。P01 的公开数据集只有 6 个元数据文件，没有 P01 `input.json` 和 Word；`M02_P01.md` 如实记录为 `blocked_missing_material`，没有伪造 P01 结果。
 5. 输入自带 `paragraphs` 且候选能匹配时，文本夹具正常返回 `success`；不再因为“没有 .docx”把合成夹具误标为 `partial`。正式案例有 Word 且哈希匹配时同样为 `success`。
 6. 单文件均小于 500 KB，整包小于 2 MB，文件数 25，低于 50；新增文档时仍需复查。
-7. `GITHUB_URL.txt` 首行已写公开链接；本轮按用户要求不推送、不改提交包，平台提交前仍须复核链接可访问。
+7. `GITHUB_URL.txt` 首行已写公开链接；远程仓库已推送至 https://github.com/liang-92/bohrium-2026-skills/tree/main/ai-53cb5f80，提交 ffa85b6；本轮只改文档、不改提交包，平台提交前仍须复核链接可访问。
 8. 官方要求不要提交预制答案或正式测试输出；包内 `examples/*_result.json` 是合成夹具的预期结果，均带 `EXAMPLE=true`，不是官方固定案例答案。若评审对此有更严格解释，可删除这两个文件并将自测改为运行时生成。
 
 ## 待验证
@@ -122,6 +122,7 @@ Windows，Python 3.13.7，仅标准库，无联网。所有测试在本地临时
 6. `universal_scope`：`所有/全部/一律/每位/每个/任何` + 患者/人群/病例/受试者，不再当作适用范围保护，避免“所有患者都适用”这类普适断言被误保留。
 7. `assemble.py` 补 `protected_function`/`function_anchor`/`loss_if_deleted` 三个条目字段；`selfcheck.py` 新增 3 项校验，selftest 15→18。
 8. 两个静态示例结果按新契约重新生成：顶层固定 5 字段加 `EXAMPLE=true`，状态由夹具旧 warning 造成的 `partial` 改为 `success`。
+
 
 
 

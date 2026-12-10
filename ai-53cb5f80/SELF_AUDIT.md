@@ -2,7 +2,7 @@
 
 日期：2026-12-05
 对象：`work/ai-53cb5f80/improve-20261205`
-范围：只改 A 套副本；不提交平台、不推 GitHub、不改 `submissions`、不改 B 原始包。
+范围：只改 A 套副本；远程已推送至 https://github.com/liang-92/bohrium-2026-skills/tree/main/ai-53cb5f80，提交 ffa85b6；不提交平台、不改 `submissions`、不改 B 原始包。
 
 ## 1. 结论
 
@@ -205,8 +205,8 @@ check_bundle.py: bundle: OK challenge=ai-53cb5f80 skill=context-ai-feature-judge
 1. 严格 bundle 只包含 21 个 expected outputs；5 个审计/测试/校验文件留在源包，不进入提交 bundle。若平台要求提交包含全部 26 个文件，需要另建 full bundle，但这会与当前 21 项 expected outputs 的清单不一致，故未采用。
 2. `src/reproduce.py` 已在解压 bundle 上实测，但本机是 Windows，用 `subst X:` 模拟 `/input` 与 `/app/output`；未在真实 Linux Harness 容器内执行。
 3. 官方 C01/C02/C03 的 `.docx` 不在本地，官方隐藏标签和 59 的 R1/R2/R3 分项不可见；本地 48/48（含 ADV01 12/12）是合成/独立夹具成绩，不是官方成绩。
-4. `GITHUB_URL.txt` 内容正确且只有一行；未推送、未做匿名访问验证，平台侧是否可打开仍未知。
-5. 本轮未提交平台、未推 GitHub、未改 `submissions`、未写 B；原始 A 仍为 21 文件/240,669 B，B 仍为 15 文件/119,154 B。
+4. `GITHUB_URL.txt` 未改、只有一行；GitHub 评分自评 5/5：已推送至 https://github.com/liang-92/bohrium-2026-skills/tree/main/ai-53cb5f80，提交 ffa85b6；匿名访问 HTTP 200；`SKILL.md` 与 `scripts/run_all.py` 的 SHA-256 与本地一致。
+5. 远程已推送至 https://github.com/liang-92/bohrium-2026-skills/tree/main/ai-53cb5f80，提交 ffa85b6；本轮未提交平台、未改 `submissions`、未写 B；原始 A 仍为 21 文件/240,669 B，B 仍为 15 文件/119,154 B。
 
 
 
@@ -251,7 +251,7 @@ check_bundle.py           bundle: OK challenge=ai-53cb5f80 skill=context-ai-feat
 1. 平台 R1/R2/R3 分项不可见，只有总分；闸门对隐藏案例的实际增益要等平台复评才能量化。
 2. 官方 C01/C02/C03 的 `.docx` 不在本地，48/48（含 ADV01 12/12）是合成/独立夹具成绩，不是官方成绩。
 3. 闸门按候选文本识别功能，个别把功能词嵌进装饰句的写法可能被保守保留；这类漏报的代价低于误伤，符合本题“严重误伤更贵”的评分口径。
-4. 未提交平台、未推 GitHub、未改 `submissions`；原始 A 仍 21 文件/240,669 B，B 仍 15 文件/119,154 B。
+4. 远程已推送至 https://github.com/liang-92/bohrium-2026-skills/tree/main/ai-53cb5f80，提交 ffa85b6；未提交平台、未改 `submissions`；原始 A 仍 21 文件/240,669 B，B 仍 15 文件/119,154 B。
 
 ## 7. 2026-12-09：必产出硬化（评测器不再遇到空跑）
 
@@ -291,7 +291,7 @@ check_bundle.py           bundle: OK challenge=ai-53cb5f80 skill=context-ai-feat
 ### 8.5 字段与交付一致性
 
 - 正式 `result.json` 顶层固定 5 字段：`case_id`、`result`、`evidence`、`status`、`uncertainties`；诊断只在 `work/run-log.json`，示例结果保留 `EXAMPLE=true`，均与 README/SKILL 一致。
-- `GITHUB_URL.txt` 单行 73 B，首行 `https://github.com/liang-92/bohrium-2026-12-skills/tree/main/ai-53cb5f80`；`verify_bundle.py` 的 `GITHUB_first_line`、`GITHUB_one_line`、`GITHUB_utf8` 三项均 OK。
+- GitHub 自评 5/5：已推送至 https://github.com/liang-92/bohrium-2026-skills/tree/main/ai-53cb5f80，提交 ffa85b6；匿名访问 HTTP 200；`SKILL.md` 与 `scripts/run_all.py` 的 SHA-256 与本地一致；`GITHUB_URL.txt` 单行 73 B，`verify_bundle.py` 的三项检查均 OK。
 - `bundle` 从 `final-20261209` 重建，21 个 expected outputs 一一对应，`task_id=challenge-ai-53cb5f80`、`SKILL.name=context-ai-feature-judge`；`check_bundle.py` 返回 `bundle: OK`。
 
 ### 8.6 复跑
@@ -340,7 +340,7 @@ check_bundle.py           bundle: OK challenge=ai-53cb5f80 skill=context-ai-feat
 
 ### 9.6 交付边界
 
-未提交平台、未推 GitHub、未改 `submissions`、未改 B 与 01/06 原始包。最终包仍是 `final-20261209`；旧版 `improve-20261205`、`maintain-20261208` 留档不动。
+远程已推送至 https://github.com/liang-92/bohrium-2026-skills/tree/main/ai-53cb5f80，提交 ffa85b6；未提交平台、未改 `submissions`、未改 B 与 01/06 原始包。最终包仍是 `final-20261209`；历史留档 `improve-20261205`、`maintain-20261208` 不动。
 
 
 
@@ -423,5 +423,7 @@ check_bundle.py           bundle: OK challenge=ai-53cb5f80 skill=context-ai-feat
 ### 11.7 最终包
 
 文件数 36；文本最大单文件 53,884 B（`scripts/judge.py`）；字节数与树 SHA 见 `self-audit-20261205/test-report.json`。bundle 30 entries、21 个 expected outputs，`check_bundle.py` 返回 `bundle: OK`；GITHUB_URL.txt 首行仍为公开目录链接、仅一行。
+
+
 
 

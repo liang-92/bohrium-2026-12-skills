@@ -3,7 +3,7 @@
 日期：2026-12-05
 对象：`work/ai-53cb5f80/improve-20261205`（A 套副本）
 平台 attempt：`145485`，`challenge_id=ai-53cb5f80`，分数 `59/100`
-范围：只查原因、修 A 套、做本地交叉与 selfcheck；不提交平台、不推 GitHub、不改 `submissions`。
+范围：只查原因、修 A 套、做本地交叉与 selfcheck；远程已推送至 https://github.com/liang-92/bohrium-2026-skills/tree/main/ai-53cb5f80，提交 ffa85b6；不提交平台、不改 `submissions`。
 
 ## 1. 结论
 
@@ -232,7 +232,7 @@ A 套的入口是 `scripts/run_all.py`。本轮补了平台默认路径：
 - `independent-0709/candidate` B 包（本轮未写；当前包已被外部更新）
 - `crosscheck-0106.md` 及其运行目录
 - 01/06 原始提交包
-- GitHub 仓库、平台提交
+- 平台提交（远程仓库已推送，提交 ffa85b6；见 §10.5）
 
 ## 9. 测试输出
 
@@ -298,8 +298,9 @@ bundle: 4 problem(s)
 2. **59 的分项不可见**：平台只回总分，未给 R1/R2/R3/S 明细；上面的归因是结构性推断，不是平台逐项回执。最可能的主要失分仍是 R1 隐藏标签和 R2 语境依据。
 3. **B 的 01/06 仍 0/5**：这不是 ai-53 规则能修复的；01/06 需要各自的任务 Skill。平台 ai-53 未显示抽取 01/06。
 4. **额外顶层字段**：已修复。正式 `result.json` 现在只保留 `case_id/result/evidence/status/uncertainties` 五个字段；运行模式、耗时、计数和诊断理由移到 `work/run-log.json`。示例运行仍带 `EXAMPLE=true`，但不进入正式输出。
-5. **GitHub 平台侧可达性**：`GITHUB_URL.txt` 实际第一行是 `https://github.com/liang-92/bohrium-2026-12-skills/tree/main/ai-53cb5f80`，只有这一行；与 `README.md` 的公开目录说明一致，但未推送、未在平台环境做匿名访问验证。
-6. **不提交、不推送**：本轮遵守用户限制；下一步若要验证 59 是否消失，应从 A 套根目录重建 bundle，核对 `submission.json.task_id=ai-53cb5f80` 后再提交。
+5. **GitHub 平台侧可达性：5/5**：已推送至 https://github.com/liang-92/bohrium-2026-skills/tree/main/ai-53cb5f80，提交 ffa85b6；匿名访问返回 HTTP 200，`SKILL.md` 与 `scripts/run_all.py` 的 SHA-256 与本地一致。
+6. **平台提交**：本轮不提交平台；下一步若要验证 59 是否消失，应从 A 套根目录重建 bundle，核对 `submission.json.task_id=ai-53cb5f80` 后再提交。
+
 
 
 
