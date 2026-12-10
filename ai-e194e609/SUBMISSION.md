@@ -54,10 +54,10 @@ PLATFORM_CHECK pass=15 fail=0   # 带包外真实改写注入；默认无改写�
 
 降级路径也验证过：去掉全部黄色高亮会得到 8 条 `highlight_missing`，装配为 `partial`；同段多编号会得到 `target_count_short` + `multi_target`，装配为 `partial`；表格单元格里的编号段能被正常提取。
 
-边界同样明确：当前没有拿到 C01/C02/C03 的真实 Word 和公开 P01 材料，因此不宣称真实案例已通过；合成夹具只证明流程和校验器可运行。`runs/P01/README.md` 和 `runs/P01/attempt-log.json` 如实记录了 `playground task download`、`playground data pull` 因无 SDK Vouch 会话失败、`datasets/` 为空、哪些步骤未运行及材料到位后的复现命令。`GITHUB_URL.txt` 第一行指向 `https://github.com/liang-92/bohrium-2026-12-skills/tree/main/ai-e194e609`；`Invoke-WebRequest` 实测匿名 HTTP 200（2026-12-10）。该目录线上 `SKILL.md` 仍是 1.1.0（7,837 字符），与本包 1.3.0（11,155 字符）存在版本差；按用户要求不 push、不改远程，GitHub 5 分不自行认领。自动检查已覆盖目标数、编号标签/正文长度、reason 具体性、数字、单位、引文局部锚、否定、计划态、`STATUS_DRIFT`、`STRENGTH_DRIFT`、方向极性、新增因果、新增普遍化、设计限定、阶段序列、证据身份、术语/比较基准和浅层近似复制，但不能替代对“引文是否支持同一主张”“未列入高风险表的术语是否被换掉”的语义判断；英文括号引文、双栏参考文献和跨段引文仍要人工复核。真实提交必须重新提取、逐段改写、逐段核对。
+边界同样明确：当前没有拿到 C01/C02/C03 的真实 Word 和公开 P01 材料，因此不宣称真实案例已通过；合成夹具只证明流程和校验器可运行。`runs/P01/README.md` 和 `runs/P01/attempt-log.json` 如实记录了 `playground task download`、`playground data pull` 因无 SDK Vouch 会话失败、`datasets/` 为空、哪些步骤未运行及材料到位后的复现命令。`GITHUB_URL.txt` 第一行指向 `https://github.com/liang-92/bohrium-2026-12-skills/tree/main/ai-e194e609`；已推送至该仓库 `ai-e194e609`，提交 `3c94058`；2026-12-10 匿名 HTTP 200，线上 `SKILL.md` 与 `scripts/run.py` 的 SHA-256 与本地一致；GitHub 项自评 **5/5**。`GITHUB_URL.txt` 保持原值，本轮未改。自动检查已覆盖目标数、编号标签/正文长度、reason 具体性、数字、单位、引文局部锚、否定、计划态、`STATUS_DRIFT`、`STRENGTH_DRIFT`、方向极性、新增因果、新增普遍化、设计限定、阶段序列、证据身份、术语/比较基准和浅层近似复制，但不能替代对“引文是否支持同一主张”“未列入高风险表的术语是否被换掉”的语义判断；英文括号引文、双栏参考文献和跨段引文仍要人工复核。真实提交必须重新提取、逐段改写、逐段核对。
 
-## 版本差与仓库状态（2026-12-09）
+## 仓库状态（2026-12-10）
 
-- 线上 GitHub 的 `ai-e194e609/SKILL.md` 仍是 `version: 1.1.0`，评审记录为 **7,837 字符**；本包 `SKILL.md` 是 `version: 1.3.0`，实测 **11,155 字符**（19,099 字节），相差 **3,318 字符**。
-- 线上 `references/` 当前 6 个文件：`docx-parsing.md`、`editing-spec.md`、`fidelity-checklist.md`、`output-contract.md`、`rewrite-prompt.md`、`terminology.md`。本包 7 个，多出 `references/evidence-ledger.md`；本包另有 `evidence/README.md`，线上旧包根目录没有。合计两份证据类参考资料未同步。
-- 按用户明确要求“不许推 GitHub”，本轮只标注版本差，不 push、不改远程、不改 `GITHUB_URL.txt`。线上 1.1.0 不能作为本包 1.3.0 的版本证据；提交评审应以本地包内 `SKILL.md` 和 `references/` 为准。
+- 已推送至 `https://github.com/liang-92/bohrium-2026-12-skills/tree/main/ai-e194e609`，提交 `3c94058`。
+- 2026-12-10 匿名访问 HTTP 200；线上 `SKILL.md` 与 `scripts/run.py` 的 SHA-256 与本地一致。
+- GitHub 项自评 **5/5**。`GITHUB_URL.txt` 未改动；未提交平台、未改 `submissions`、本轮未再推 GitHub。

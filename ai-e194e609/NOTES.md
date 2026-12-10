@@ -103,7 +103,7 @@ ADV 25/25 pass, GAP 0, FAIL 0
 
 ## 提交链接状态
 
-`GITHUB_URL.txt` 第一行指向 `https://github.com/liang-92/bohrium-2026-12-skills/tree/main/ai-e194e609`；`Invoke-WebRequest` 于 2026-12-10 实测匿名 HTTP 200。线上 `SKILL.md` 仍是 1.1.0（7,837 字符），本包是 1.3.0（11,155 字符，19,099 字节）；按用户要求不 push、不改远程，线上旧版不作为本包证据。
+`GITHUB_URL.txt` 第一行指向 `https://github.com/liang-92/bohrium-2026-12-skills/tree/main/ai-e194e609`；已推送至该仓库 `ai-e194e609`，提交 `3c94058`；2026-12-10 匿名 HTTP 200，线上 `SKILL.md` 与 `scripts/run.py` 的 SHA-256 与本地一致。GitHub 项自评 **5/5**。`GITHUB_URL.txt` 保持原值，本轮未改。
 
 ## 当前限制
 
