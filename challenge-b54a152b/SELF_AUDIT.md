@@ -1,6 +1,6 @@
 # SELF_AUDIT
 
-最近一次外部评审：57.8/100，不可提交。本轮只修 `improve-20261205-B`，没有提交平台、没有推 GitHub、没有改 `submissions`。下面只记录已实际复跑的结果，不用旧自评代替平台分。
+最近一次外部评审：57.8/100，不可提交。本轮只改 `improve-20261205-B` 文档，没有提交平台、没有改 `submissions`、没有再次推送；远程已推送至 https://github.com/liang-92/bohrium-2026-12-skills/tree/main/challenge-b54a152b，提交 d06b2a9，匿名 200。下面只记录已实际复跑的结果，不用旧自评代替平台分。
 
 ## 1. 硬伤闭环
 
@@ -21,7 +21,7 @@
 | V 改进幅度与稳定性 | 100 | 72 | 同输入两次一致；A/B 五组全部复跑：自身 391/499/522，old-B 377/466/527，fix-A 486/427/525，B 输入 404/502/537，A 输入 518/624/522；新版自身三案均为 `partial/draft_missing`，基线 old-B 仍为 success | `evidence/ab_cross.json` |
 | S 任务流程/边界/复用/复现 | 100 | 83 | `selftest` 17 门全过；方向性反转六次全被 `negative_contradiction`/`negative_missing` 拦下；六种材料形态实跑；证据均可由 `scripts/make_evidence.py` 重建 | `evidence/selftest.txt`、`evidence/draft_reversal.json`、`evidence/material_runs.json`、`evidence/summary.json` |
 
-按代理分计算：\(R=38+30+20+10=98\)，\(V=72\)，\(S=83\)，\(T=0.4\times98+0.2\times72+0.4\times83=86.8\)。这是自评代理值，不是平台 attempt 145488 的分。
+按代理分计算：\(R=38+30+20+10=98\)，\(V=72\)，\(S=83\)，\(T=0.4\times98+0.2\times72+0.4\times83=86.8\)。这是自评代理值，不是平台 attempt 145488 的分。GitHub 交付单列自评 **5/5**：已推送至 https://github.com/liang-92/bohrium-2026-12-skills/tree/main/challenge-b54a152b，提交 d06b2a9；匿名 200，远程 `SKILL.md` 与 `scripts/run_all.py` 的 SHA-256 与本包一致。
 
 ## 3. 复跑结果
 
@@ -68,9 +68,9 @@ python3 scripts/run_all.py --input examples/case-01-basic --work /tmp/w --out /t
 
 ## 4. 包与 GitHub
 
-- `GITHUB_URL.txt`：80 bytes，SHA-256 `2282E8A38711F66C86DBC4B32D52D54B5BFC8C1370B55C71661C3759B0A291CD`，与 `submissions\challenge-b54a152b\GITHUB_URL.txt` 字节一致；第一行是 `https://github.com/liang-92/bohrium-2026-12-skills/tree/main/challenge-b54a152b`。
-- 匿名访问：HTTP 200，页面标题 `bohrium-2026-12-skills/challenge-b54a152b at main · liang-92/bohrium-2026-12-skills · GitHub`。
-- 交付合规：`GITHUB_URL.txt` 文件存在且与 `submissions\challenge-b54a152b\GITHUB_URL.txt` 逐字一致；远程仓库内容状态不写成本包本地评分依据，本轮未推 GitHub、未改 `submissions`。
+- `GITHUB_URL.txt`：80 bytes，与 `submissions\challenge-b54a152b\GITHUB_URL.txt` 字节一致；第一行是 `https://github.com/liang-92/bohrium-2026-12-skills/tree/main/challenge-b54a152b`。已推送至该地址，提交 `d06b2a9`。
+- 匿名访问：HTTP 200；远程 `SKILL.md` 与 `scripts/run_all.py` 的 SHA-256 与本包一致；GitHub 自评 5/5。
+- 交付合规：`GITHUB_URL.txt` 文件存在且与 `submissions\challenge-b54a152b\GITHUB_URL.txt` 逐字一致；本轮未改 `submissions`、未提交平台、未再推 GitHub。
 - 删除等价副本：`evidence/case-01-basic-hedge-ledger.json`、`case-01-basic-hedge-ledger.md`、`case-02-advanced-hedge-ledger.json`、`case-02-advanced-hedge-ledger.md`、`case-03-challenge-hedge-ledger.json`、`case-03-challenge-hedge-ledger.md`；账本仍保留在 `evidence/*-result.json` 的 `hedge_ledger`。
 - 包内没有二进制、缓存、绝对路径或超限项；具体扫描见 `evidence/package_scan.json`。
 

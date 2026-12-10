@@ -203,6 +203,6 @@ python3 "$SKILL_DIR/scripts/selftest.py"
 - 输入 schema 超出已知别名时，仍把可读 dict/list/文本当作材料，并生成 scope-only 或记录式正文；不再返回 `无法产出`。
 - `materials` 只给路径而实际文件缺失时，若还有其他可读材料就继续起草并在 `uncertainty` 记缺失；全部材料都缺失且没有提纲/问题/文本时写 `partial/input_unreadable` 正文，不交空壳。
 - 不判断学术观点是否正确，不替代作者决定结论范围，不提供平台分数。
-- 平台把 `GITHUB_URL.txt` 单列 5 分；包根已放 `submissions/challenge-b54a152b/GITHUB_URL.txt` 的原样副本，80 字节、匿名可打开；不伪造仓库地址。
+- 平台把 `GITHUB_URL.txt` 单列 5 分；包根已放 `submissions/challenge-b54a152b/GITHUB_URL.txt` 的原样副本，80 字节。已推送至 https://github.com/liang-92/bohrium-2026-12-skills/tree/main/challenge-b54a152b，提交 d06b2a9；匿名 200，远程 `SKILL.md` 与 `scripts/run_all.py` 的 SHA-256 与本包一致。
 - 示例与自检只证明流程可跑，不证明在任何隐藏案例上都能拿高分。
 

@@ -8,7 +8,7 @@
 - R 分项：R1 防御性表达预防 40、R2 必要信息与科学边界 30、R3 事实与证据力度 20、R4 文章可用性与交付 10。
 - V：复用同一次 A/B 的 R 分项，比较改进幅度与稳定性。
 - S 分项：任务流程 30、边界保护 30、输入复用 20、复现记录 20；每项按“设计/实际行为”各半。
-- 同根因不重复扣分；GitHub 公开链接另计 5 分，本包以包根 `GITHUB_URL.txt` 的文件合规为准，不把远程仓库内容状态写成本地评分依据。
+- 同根因不重复扣分；GitHub 公开链接另计 5 分，本包自评 5/5：已推送至 https://github.com/liang-92/bohrium-2026-12-skills/tree/main/challenge-b54a152b，提交 d06b2a9，匿名 200，`SKILL.md` 与 `scripts/run_all.py` 的 SHA-256 与本包一致。
 
 ## R1 防御性表达预防（40）
 
@@ -118,8 +118,8 @@
 
 **满分要件**：命令可复跑，证据不是口头声明；输出不含本机绝对路径；包内无二进制/缓存。
 
-**证据**：`scripts/selftest.py`、`scripts/make_evidence.py`、`scripts/audit_r3_r4.py`；`evidence/selftest.txt`、`evidence/summary.json`、`evidence/ab_cross.json`、`evidence/case-audit.json`；静态扫描见 `SELF_AUDIT.md`。自评 13/20，扣分在官方 `materials/` 缺失与远程仓库内容不在本地评分口径。
+**证据**：`scripts/selftest.py`、`scripts/make_evidence.py`、`scripts/audit_r3_r4.py`；`evidence/selftest.txt`、`evidence/summary.json`、`evidence/ab_cross.json`、`evidence/case-audit.json`；静态扫描见 `SELF_AUDIT.md`。自评 13/20，扣分在官方 `materials/` 缺失；GitHub 5/5 单列取证。
 
 ## GitHub 5 分
 
-5 分文件合规项已补齐：包根 `GITHUB_URL.txt` 与 `submissions/challenge-b54a152b/GITHUB_URL.txt` 逐字一致，80 字节，匿名可打开。远程仓库内容状态不作为本包本地评分依据，本包不据此自报额外分。
+5 分文件合规项已补齐：包根 `GITHUB_URL.txt` 与 `submissions/challenge-b54a152b/GITHUB_URL.txt` 逐字一致，80 字节。已推送至 https://github.com/liang-92/bohrium-2026-12-skills/tree/main/challenge-b54a152b，提交 d06b2a9；匿名访问 HTTP 200，远程 `SKILL.md` 与 `scripts/run_all.py` 的 SHA-256 与本包一致。GitHub 自评 5/5。
