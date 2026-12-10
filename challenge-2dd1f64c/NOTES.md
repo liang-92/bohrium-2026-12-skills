@@ -137,12 +137,12 @@ absolute path hits in .py/.md/.json: none
 
 - [x] `SKILL.md` 有合法 YAML frontmatter（`name` / `description` / `version` / `license`）
 - [x] 只用标准库，无 pip、无网络、无绝对路径、无符号链接
-- [x] 文件数 50 ≤ 50；单文件 80,400 B ≤ 500KB；整包精确字节数见 `audit/package.json`，≤ 2MB
+- [x] 文件数 47 ≤ 50；单文件 80,400 B ≤ 500KB；整包精确字节数见 `audit/package.json`，≤ 2MB
 - [x] 包内无 `.docx/.pdf/.zip`
 - [x] 五个基础 fixture 均产出完整 `result.json`，`selfcheck.py` exit 0；case-05/case-06 全同分与逐级破平两遍一致
 - [x] `selftest.py` PASS，两次运行字节一致
 - [x] `examples/` 全部标明 EXAMPLE，无正式案例答案
-- [x] `GITHUB_URL.txt` 已存在，单行指向 `https://github.com/liang-92/bohrium-2026-12-skills/tree/main/challenge-2dd1f64c`；本轮按指令未推送，仓库保留上一轮同步版本
+- [x] `GITHUB_URL.txt` 已存在（本轮未改动文件）；GitHub 已推送至 `https://github.com/liang-92/bohrium-2026-skills/tree/main/challenge-2dd1f64c`，提交 `e05c64b`，匿名访问 200
 - [ ] 平台提交：本轮不提交，提交权归主控
 - [ ] 正式案例首跑后回看三件事：`input.unrecognised` 是否为空、`contract.unmapped_fields` 是否为空、`counts.pending` 占比是否过高
 
