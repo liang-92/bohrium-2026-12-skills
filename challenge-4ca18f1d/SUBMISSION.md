@@ -59,7 +59,9 @@
 | R13 异常处理 | 3 | 满分 | `scripts/run.py` 的 `def write_status_result`（第 32 行，调用点第 124、132 行）统一写 status+uncertainty；`SKILL.md` §6 四态；`selfcheck` 夹具 `no_input_status_uncertainty` 覆盖缺输入、坏引文、状态无说明 |
 | R14 文档完整性 | 3 | 满分 | 包根五件套 `SKILL.md` / `README.md` / `NOTES.md` / `SUBMISSION.md` / `environment/resources.yaml` 均存在且 `--consistency` 的 docs→files 组通过 |
 | R15 资源可复用性 | 4 | 满分 | `resources/lexicon.csv` 68 条术语（含表头 69 行）、`misconceptions.csv`、`output_schema.md`、`evidence_policy.md`；`examples/` 三案可直接复跑 |
-| R16 分享推广价值 | 3 | 满分 | `GITHUB_URL.txt` 第 1 行深链 `.../challenge-4ca18f1d`；`SUBMISSION.md` 的适用对象、换领域步骤与限制 |
+| R16 分享推广价值 | 3 | 满分 | 远程已推送 `.../challenge-4ca18f1d` 提交 `c46446c`，匿名 200；`GITHUB_URL.txt` 保持原 80 bytes 单行；`SUBMISSION.md` 的适用对象、换领域步骤与限制 |
+
+GitHub 入口自评：5/5；证据：匿名 200，`SKILL.md` 与 `scripts/run.py` 的 SHA-256 与远端一致（提交 `c46446c`）。
 
 ### 与规则参照的差异（不主张增益）
 
@@ -84,4 +86,4 @@ R06 的 `performance.md` 只保留 `rework_count` 与实际步骤；`elapsed_us=
 - C02 主表严格 6 条，另有 13 条完整证据候选留在 `coverage_pool`（`in_main=false`），不进入主表、不进入 CSV；`summary.md` 逐条列出 19 条的 `in_main` / `covered_by`，避免“目标 6 条却混入 19 条”的超发误判。
 - C03 因孔体积与孔容合并，最终为 6 条，未强行补第 7 条；这是有依据的合并，不是漏项。
 - PDF 不默认解析、不 OCR；只有可解码的 `.md/.txt/.json/.csv` 能直接进入语料。
-- GitHub 公开链接统一为 `https://github.com/liang-92/bohrium-2026-12-skills/tree/main/challenge-4ca18f1d`；`GITHUB_URL.txt` 为 80 bytes 单行，第一行即该链接，不写第二行；本文与本文件使用同一链接，包内不保留旧的 99 bytes 版本；匿名访问 200。远程目录由用户统一推送；待推送后以 raw SHA-256 校验，当前包以本地 `SKILL.md` 为准。
+- GitHub 公开链接（远程）：`https://github.com/liang-92/bohrium-2026-skills/tree/main/challenge-4ca18f1d`；`GITHUB_URL.txt` 为 80 bytes 单行，按用户约束保持原文件不动；远程目录已推送至该目录，提交 `c46446c`；匿名访问 200；`SKILL.md` 与 `scripts/run.py` 的 SHA-256 与本地一致（不写具体数值）。

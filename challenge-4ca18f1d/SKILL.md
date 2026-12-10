@@ -137,7 +137,7 @@ python scripts/selfcheck.py --result /app/output/result.json --formal
 ## 8. 提交与运行
 
 - `GITHUB_URL.txt` 第一行是本作品公开目录；当前为单行深链，平台允许第二行可选文件路径。
-- 远程目录由用户统一推送；待推送后以 raw SHA-256 校验，当前包以本地 `SKILL.md` 为准。
+- 远程目录已推送至 `https://github.com/liang-92/bohrium-2026-skills/tree/main/challenge-4ca18f1d`，提交 `c46446c`；匿名访问 200；`SKILL.md` 与 `scripts/run.py` 的 SHA-256 与本地一致（不写具体哈希值，避免下次改动失效）。
 - 包内 50 个文件，单文件不超过 500KB，整包不超过 2MB；只依赖 Python 标准库，不联网、不调外部模型。
 - 快速开始与完整运行说明都在本文件；`README.md` / `SUBMISSION.md` 是辅助入口，内容与本文件同步。
 

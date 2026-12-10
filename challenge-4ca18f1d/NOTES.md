@@ -39,8 +39,8 @@
 - C02 的 19 条全部有证据；只有 6 条进入主表，13 条在覆盖池。若评审只看 `terms.json`，看到的是严格 6 条；若评审需要扩展证据，可查 `coverage_pool` 与 `summary.md`。
 - C03 的 RQ06 是“未取得全文”的说明请求，没有修改记录，以带 `request_id` 的 `uncertainty` 收口；这是有依据的处置，不是漏项。
 - 规则参照不是同模型对照；它只用于检查字段差异，不用于 R05 质量增益。
-- `GITHUB_URL.txt` 为 80 bytes 单行，第一行为 `https://github.com/liang-92/bohrium-2026-12-skills/tree/main/challenge-4ca18f1d`，不写第二行；包内文档统一使用该链接，不保留旧的 99 bytes 版本；未提交平台、未推 GitHub；`submissions` 正本未改，仍为 45 文件版本。
-- 远程目录由用户统一推送；待推送后以 raw SHA-256 校验，当前包以本地 `SKILL.md` 为准。
+- `GITHUB_URL.txt` 为 80 bytes 单行，按用户约束保持原文件不动；远程目录已推送至 `https://github.com/liang-92/bohrium-2026-skills/tree/main/challenge-4ca18f1d`，提交 `c46446c`；匿名访问 200；未提交平台；`submissions` 正本未改，仍为 45 文件版本。
+- 远程目录已推送至 `https://github.com/liang-92/bohrium-2026-skills/tree/main/challenge-4ca18f1d`，提交 `c46446c`；匿名访问 200；`SKILL.md` 与 `scripts/run.py` 的 SHA-256 与本地一致（不写具体哈希值，避免下次改动失效）。
 ## 6. 文献来源
 
 - S01：Thommes et al., Pure and Applied Chemistry 87(9-10): 1051-1069, 2015, DOI `10.1515/pac-2014-1117`。
