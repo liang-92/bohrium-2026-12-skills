@@ -39,10 +39,11 @@
 3. **Word 材料读取 3/3**：运行时生成的最小 docx 能按段落取出中文文本；txt 正常读取；pdf 被明确拒绝而不是当文本硬读。
 4. **守卫正负样例 5 个**：干净忠实译文 0 误报；清稿化译文命中 `NEGATION_LOST` 与 `EDIT_LEAK`；首句任务交三段命中 `SCOPE_EXPANDED`；用 v1 数字译 v2 命中 `NUMBER_DRIFT`；改动一个词的摘录命中 `VERBATIM_ALTERED`。另测语言不符能拦住、11.90 与 11.9 不误报数字漂移、only/仅 限定丢失命中 `LIMIT_LOST`。
 5. **规划器负例 5 个**：忠实件套清稿规则、局部授权扩到全文、指定 v2 却用旧源、澄清轮先交稿、交付件用了不在本轮附件中的来源，均被校验拦下。
-6. **包体**：44 个文件、约 217 KB，全部 UTF-8 文本，无 pdf/docx/zip、无符号链接、无本机绝对路径，满足 50 文件 / 500 KB / 2 MB 上限。
+6. **包体**：44 个文件、约 218 KB，全部 UTF-8 文本，无 pdf/docx/zip、无符号链接、无本机绝对路径，满足 50 文件 / 500 KB / 2 MB 上限。
 7. **result.json 五字段与三案正文**：`python3 scripts/test_result_contract.py` 实测 `full_case: exists=True fields=5 status=ready turns=3 bytes=3005`；`empty_dir: exists=True fields=5 status=needs_clarification turns=0 bytes=197`，exit 0。`examples/C01/result.json`、`C02/result.json`、`C03/result.json` 的 `result` 每轮 `body` 非空，共 10/10；C03 第 2 轮是 `needs_clarification`，正文为 A/B 选项澄清，不是空响应。10 轮正文源在 `examples/bodies.json`，按 `--bodies-json examples/bodies.json` 复跑三案，输出 `result.json` 的 SHA-256 与包内同名文件逐字节相同。
 8. **正文层样例**：C02-T2 真实请求 + `source-en.txt`，正文 `examples/body-sample/C02-T2.body.md`；`guard.py` 输出 `findings: 0 | errors: 0`，`write_result.py` 输出 `status=ready` 且 `body` 已写入 result.json。三案逐轮校验：C02-T1 原样、C02-T2 忠实、C02-T3 解释、C01-T1 A 原样/B 清稿、C01-T2 判断、C01-T3 首句局部改、C03-T1 A 忠实/B 清稿、C03-T2 澄清、C03-T3/T4 忠实，守卫与差异检查均 0 error。
 9. **六对本地 A/B**：`python3 scripts/run_ab.py --a-root ../fix-20261205` 生成 `V_AGENT.md` / `AB_RAW.csv`，六对 R1–R4 原始分、模型/顺序/种子/时延齐全；Δ1=0.00、Δ2=7.50、Δ3=0.00、V4=0.00（R4 差值）、V_raw=7.50、V=7.50，与 V_agent 表逐行加回，不含题面未定义的 V4 项。
+10. **GitHub 公开作品链接自评 5/5**：已推送至 https://github.com/liang-92/bohrium-2026-skills/tree/main/challenge-7817b701，提交 92cc91f；匿名目录页、`SKILL.md`、`SUBMISSION.md` 均返回 200，`SKILL.md` 与 `scripts/boundary.py` 的 SHA-256 与本地一致（不写具体数值）。`GITHUB_URL.txt` 文件未动，该项按满分记。
 
 复现命令（在包根目录，Python 3.10+，只用标准库）：
 
